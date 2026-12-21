@@ -59,7 +59,7 @@ def log(message):
 
 
 # ---------------------------------------------------------------------------
-# gh helpers
+# gh helpers with retry / resume (PC-sleep / network-drop safe)
 # ---------------------------------------------------------------------------
 
 def gh(args, check=True, input_text=None, timeout=1800):
@@ -73,6 +73,49 @@ def gh(args, check=True, input_text=None, timeout=1800):
             f"{(result.stderr or result.stdout)[:1200]}"
         )
     return result
+
+
+def gh_retry(args, *, retries=4, base_delay=5, timeout=1800, check=True,
+             input_text=None, retryable_codes=None):
+    """Run a `gh` command, retrying with backoff on transient failure.
+
+    A network drop or PC sleep mid-`gh run watch`/`gh run download` is
+    recoverable: we re-attempt the same command so an overnight disconnect
+    does not lose the render run.
+    """
+    retryable_codes = retryable_codes or set()
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            result = subprocess.run(
+                ["gh", *args], capture_output=True, text=True, input=input_text,
+                timeout=timeout, encoding="utf-8", errors="replace",
+            )
+            if result.returncode == 0:
+                return result
+            last_err = RuntimeError(
+                f"gh {' '.join(args)} failed ({result.returncode}): "
+                f"{(result.stderr or result.stdout)[:1200]}"
+            )
+        except (subprocess.TimeoutExpired, OSError) as exc:
+            last_err = exc
+        if attempt < retries:
+            delay = base_delay * attempt
+            log(f"gh {' '.join(args)} attempt {attempt}/{retries} failed; "
+                f"retrying in {delay}s")
+            time.sleep(delay)
+    if check:
+        raise last_err
+    return None
+
+
+def run_status(slug, run_id):
+    """Return the status/conclusion of a run via the API (works after reconnect)."""
+    result = gh([
+        "api", f"repos/{slug}/actions/runs/{run_id}",
+        "--jq", "{status:.status, conclusion:.conclusion}",
+    ], timeout=120)
+    return json.loads(result.stdout)
 
 
 def repo_slug():
@@ -105,7 +148,7 @@ def trigger_render(manifest_path, quality="360p"):
     log(f"Dispatched {WORKFLOW} ({quality}); manifest payload {len(payload)} b64 chars")
 
     run_id = None
-    for _ in range(12):
+    for _ in range(24):  # up to ~2 minutes to surface the dispatched run
         time.sleep(5)
         run_id = latest_run_id()
         if run_id:
@@ -117,9 +160,45 @@ def trigger_render(manifest_path, quality="360p"):
 
 
 def watch_run(run_id, timeout=5400):
+    """Block on a cloud render run, retrying through network drops / PC sleep.
+
+    If `gh run watch` is interrupted (e.g. the PC disconnects overnight), we
+    re-check the run status via the API and resume watching once reconnected,
+    so an overnight disconnect never loses track of an in-flight cloud render.
+    """
+    slug = repo_slug()
     log(f"Blocking on gh run watch {run_id} (cloud render + QA)")
-    gh(["run", "watch", str(run_id), "--exit-status"], timeout=timeout)
-    log(f"Run {run_id} finished successfully")
+    start = time.time()
+    deadline = start + timeout
+    while time.time() < deadline:
+        try:
+            gh_retry(
+                ["run", "watch", str(run_id), "--exit-status"],
+                retries=3, base_delay=8, timeout=min(900, int(deadline - time.time())),
+            )
+            log(f"Run {run_id} finished successfully")
+            return
+        except RuntimeError as exc:
+            # Re-check status via the API: if the cloud run already completed
+            # successfully, treat the watch as done even if `gh run watch`
+            # itself errored (e.g. a network blip at the very end).
+            remaining = int(deadline - time.time())
+            if remaining <= 0:
+                raise
+            try:
+                status = run_status(slug, run_id)
+                if status.get("conclusion") == "success":
+                    log(f"Run {run_id} already completed successfully via API")
+                    return
+                if status.get("conclusion") == "failure":
+                    raise RuntimeError(
+                        f"Run {run_id} finished with conclusion=failure")
+            except Exception as api_exc:
+                log(f"API status check failed ({api_exc}); will retry watch")
+            log(f"Watch interrupted ({exc}); retrying in 10s "
+                f"({remaining}s remaining)")
+            time.sleep(10)
+    raise RuntimeError(f"Run {run_id} did not finish within {timeout}s")
 
 
 def artifact_ids(slug):
@@ -178,7 +257,7 @@ def download_artifacts(run_id):
     for name in ARTIFACTS:
         args.extend(["-n", name])
     args.extend(["-D", str(OUT)])
-    gh(args, timeout=1800)
+    gh_retry(args, retries=4, base_delay=8, timeout=1800)
     moved = flatten_downloads()
     log(f"Downloaded artifacts to {OUT}: {', '.join(moved) or '(none)'}")
 
@@ -422,7 +501,22 @@ def run_loop(max_passes=MAX_PASSES):
     for pass_index in range(1, max_passes + 1):
         log(f"=== Self-audit pass {pass_index}/{max_passes} (360p cloud draft) ===")
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        run_id = trigger_render(MANIFEST, "360p")
+
+        # Resume support: if a previous run is already in flight (e.g. the PC
+        # slept mid-watch or mid-download overnight), re-attach to it instead
+        # of dispatching a duplicate render. Artifacts are only considered
+        # present once download_artifacts has lifted them into ./out/.
+        run_id = None
+        state = load_state()
+        prior_run_id = state.get("run_id")
+        prior_clean = state.get("clean")
+        artifacts_present = all((OUT / name).is_file() for name in ARTIFACTS)
+        if prior_run_id and not prior_clean and not artifacts_present:
+            run_id = str(prior_run_id)
+            log(f"Resuming interrupted run {run_id} (artifacts not yet downloaded)")
+        else:
+            run_id = trigger_render(MANIFEST, "360p")
+
         watch_run(run_id)
         download_artifacts(run_id)
         delete_remote_artifacts()

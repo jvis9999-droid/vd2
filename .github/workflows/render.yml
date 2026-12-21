@@ -275,7 +275,8 @@ jobs:
           total_frames = int(manifest.get('totalFrames') or 0)
           assert total_frames > 0, 'totalFrames is 0'
           chunk = ${{ matrix.chunk }}
-          chunks = 4
+          chunks = 2  # matches the 2-worker matrix (chunk: [0, 1]); keeps
+                      # 8 concurrent repos under GitHub's 20-job concurrency cap
           per = math.ceil(total_frames / chunks)
           start = chunk * per
           end = min(start + per, total_frames)
