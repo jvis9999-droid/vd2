@@ -1,0 +1,127 @@
+# Style Blueprint — "Sinking Assets" / "Broken Estate"
+
+**Video:** vidrush documentary — forensic real-estate / AI-infrastructure estate collapse series.
+**Core mechanic:** investigative documentary pacing, primary-source evidence, maps, financial charts, archival Ken Burns zooms (preserved from the `property disaster` engine in `remotion-template/src/`).
+**Visual identity:** high-contrast dark slate/charcoal UI, crisp amber/crimson financial warning accents, clean condensed sans-serif headers, architectural blueprint grid overlays, sharp lower-thirds.
+
+---
+
+## 1. PALETTE — Deep Obsidian + Electric Cyan (GoMotion Brand)
+
+| Role | Hex | Usage |
+|------|-----|-------|
+| Background | `#0B0E14` | Root canvas, full-canvas deep obsidian |
+| Surface panel | `#131822` | Cards, stat boxes, lower-third containers |
+| Border / hairline | `#202938` | CAD grid lines, panel borders |
+| Primary text | `#F8FAFC` | Headlines, body copy |
+| Muted text | `#94A3B8` | Subtitles, captions, metadata |
+| **Electric Cyan accent** | `#00D2FF` | Map beacons, route arcs, stat highlights, connector lines |
+| **Crimson accent** | `#FB7185` | Danger / distress signals, "sinking" flags, delinquency |
+| Grid ink | `rgba(0,210,255,0.075)` | Subtle CAD grid overlay |
+| Accent glow | `rgba(0,210,255,0.35)` | Cyan neon glow behind key numbers |
+
+## 2. TYPOGRAPHY — Geometric Sans-Serif + Sharp Lower-Thirds
+
+- **Headers:** Geometric sans-serif (Inter / Avenir Next / Segoe UI), `fontWeight: 800-900`, `letterSpacing: -0.02em`, uppercase, `textTransform: uppercase`.
+  - Chapter title: `72px-96px`, primary `#F8FAFC`, text-shadow `0 4px 18px rgba(0,0,0,0.85)`.
+  - Section header / stat label: `48px-64px`, primary `#F8FAFC`.
+- **Body:** `28px-36px`, `#F8FAFC`, max-width 82%, center or left-aligned.
+- **Stat numbers:** `>= 56px`, bold, Electric Cyan `#00D2FF` for headline metrics, crimson `#FB7185` for distress metrics.
+- **Lower-thirds:** Sharp, rectangular, no rounded excess. Dark surface `#131822` with a `4px solid #00D2FF` left accent bar, `#F8FAFC` headline `30px-36px`, `#94A3B8` subline `24px`, left-aligned, safe-margin inset.
+- **Serif reserved:** Legal/quote evidence callouts only (Georgia), `28px-36px`, italic.
+
+
+## 3. CAD GRID OVERLAY (GoMotion Brand)
+
+- Base canvas `1920x1080 @ 30fps`, root `width: '100%', height: '100%'`, background `#0B0E14`.
+- CAD grid: `linear-gradient(rgba(0,210,255,.075) 1px, transparent 1px)` ×2, `backgroundSize: 48px 48px`, `opacity: 0.075`, `pointerEvents: none`, `zIndex: 0`. Full-canvas, subtle — reads as architectural drafting paper.
+- Vignette: `radial-gradient(circle, transparent 45%, rgba(11,14,20,0.5) 100%)`, subtle, over media.
+
+## 4. MAP ENGINE (Ready-Made, Accurate)
+
+- **City / Strait / Regional (`mode: "beacon"` / `"route"`):** MapLibre GL JS with Carto Dark Matter / OpenFreeMap dark vector tiles, styled to Deep Obsidian + Electric Cyan. Real lat/lng coordinates (Forest City `[103.591, 1.336]`, Singapore `[103.819, 1.352]`). Smooth camera `flyTo` zoom, pulsing cyan beacon, bright glowing cyan dashed route arc with distance callout (`FOREST CITY, JOHOR ─── 2.1 KM ─── SINGAPORE`). Never black route lines.
+- **Country Silhouette (`mode: "country"`):** `world-atlas` (`countries-50m.json`) + `d3-geo` for crisp national/regional outlines with zero network dependency.
+
+## 5. SCENE / TEMPLATE MECHANICS (GoMotion Archetypes)
+
+All templates in `remotion-template/src/` with the new palette:
+- `ThesisStatementCard` — full-screen dark editorial punch card, Electric Cyan highlight block on key phrases. Replaces bottom subtitles (bottom captions `false` by default).
+- `PunchInStatCounter` — rolling number over Ken Burns real photos/clips, `>=56px`.
+- `TranslucentZoneOverlay` — semi-transparent Electric Cyan highlight box + white label card over aerial imagery.
+- `SilhouetteTerritoryMap` — accurate map engine (see Section 4).
+- `ActorNodeBoard` — obsidian canvas linking 2–4 actors with crisp right-angle cyan connector lines, framed portrait cards, uppercase name/role labels (badges above labels, zero overlap).
+- `SplitChecklistPanel` — 40/60 split: dark glass checklist left, full-bleed Ken Burns right.
+- `TelemetryCurveAndGauge` — glowing milestone line chart + animated radial donut ring (`0% → 100%`).
+- `KineticQuoteCard`, `InteractiveMapPin`, `AnimatedBarChart`, `LegalDocHighlight` — legacy components retained for compatibility.
+
+### 5.1 Beat -> archetype routing (enforced before media selection)
+
+| Beat category | Archetype | Notes |
+|---|---|---|
+| Geographic / city / border / island / corridor | `SilhouetteTerritoryMap` | `beacon` or `route`, real vector silhouettes, ~15% of runtime |
+| Statistics / financial figures / percentages / timelines | `PunchInStatCounter` / `TelemetryCurveAndGauge` | numbers >= 56px, timeline beats use the curve+gauge |
+| Multi-actor relationships / institutions / deals | `ActorNodeBoard` | 2–4 framed actors, right-angle cyan connectors |
+| Policy contrasts / checklists / multi-factor | `SplitChecklistPanel` | 40/60 glass checklist + Ken Burns evidence |
+| Core thesis / chapter pivot | `ThesisStatementCard` | bottom captions `false` by default |
+| Concrete physical action / place / infrastructure / archival | Real media | `slowZoom`/`slowPan` or `TranslucentZoneOverlay` |
+
+`scripts/editorial_routing.py` classifies each beat and `enforce_routing_rules()` raises before rendering when a geographic beat has no map, two full-screen graphics sit back-to-back, graphics exceed 25%, or a real-media beat lacks a camera-literal query + 2–3 fallbacks. `GOMOTION_ROUTING_STRICT=1` also fails on archetype drift.
+
+## 6. PACING & DOCUMENTARY RULES
+
+- Canvas `1920x1080 @ 30fps`.
+- Labels `>= 36px`, stat numbers `>= 56px`, thesis punchlines `>= 72px`.
+- Mix: **75% real photos/videos** / **25% motion graphics**. Every `"type": "broll"` scene downloads actual `.mp4` video.
+- Cut cadence: `0:00-0:30` every `2.0-3.0s`; `0:30-1:00` every `3.0-4.5s`; `1:00+` every `4.5-6.5s`.
+- Cold open hook (scenes 1-3): shocking figure / contradiction, never a greeting.
+- Pattern interrupts every `45-60s`.
+- **Buffer Rule (enforced):** NEVER place two full-screen infographics back-to-back; require at least **2 real media scenes** between any two full-screen graphics.
+- **Media split (enforced):** real media >= 75% of runtime, full-screen graphics <= 25% by runtime **and** scene count.
+- **Location-First Rule (enforced):** Whenever narration introduces a new city, border, island, capital, or spatial relationship, insert a 4–5s `SilhouetteTerritoryMap` (`beacon` or `route`) to anchor geographically. Map runtime must stay between **8% and 22%** (target ~15%).
+- **Cut rhythm (enforced):** 4–6s average scenes (hard rail 2–8s), transition mix **70% snap / 20% cross-dissolve / 10% directional wipe**; `validate_routing` fails renders outside the mix.
+- Ken Burns: image `scale 1 → 1.10` over scene duration.
+- Audio: `edge-tts` (`en-US-AndrewMultilingualNeural`, `rate="-4%"`) with TTS pronunciation overrides, mixed over `-24 dB` dark ambient score and `-18 dB` transition whoosh/tick SFX.
+
+## 7. MEDIA SELECTION & LICENSE (monetization-safe, mandatory)
+
+### 7.1 License & source whitelist
+- Only Pexels API, Pixabay API, Wikimedia Commons: `CC0`, `Public Domain`, `CC-BY-3.0`, `CC-BY-4.0` (plus the native Pexels / Pixabay licenses). Reject `NC`, `ND`, `SA`, `All Rights Reserved`, watermarked stock domains.
+- Every selected asset writes `License`, `Author` and `Source` into `ATTRIBUTION.txt` (repo root and `out/`).
+
+### 7.2 Camera-literal query rule (anti-mismatch)
+- Every `media_query` in `project/manifest.json` MUST describe a **concrete, filmable subject or location**: a thing the camera can physically point at.
+  - GOOD: `"kuala lumpur government building"`, `"modern waterfront apartment towers"`, `"johor coastline aerial"`, `"construction site cranes"`.
+  - BAD: `"policy uncertainty"`, `"market sentiment"`, `"the business-model flaw"`, `"capital flight"` — these are narration ideas, not shots.
+- 2–3 concrete nouns only (topic + location). Never pass full sentences to stock APIs.
+- **Mandatory per-scene `fallback_queries`: 2–3 ordered entries** stepping from specific location + subject to broader visual-literal equivalents:
+  `"kuala lumpur parliament building exterior"` → `"government building exterior"` → `"city skyline aerial"`.
+  `ensure_query_contract()` rewrites abstract primaries, strips filler words/duplicates and fills the ladder; `validate_routing` fails any real-media beat with fewer than 2 usable fallbacks. A real-media scene without a camera-literal query cannot render.
+
+### 7.3 Multi-candidate scoring (automatic, in `scripts/cloud_pipeline.py`)
+For each scene the pipeline fetches the **top 8 candidates per query** from Pexels, Pixabay and Wikimedia Commons **plus matching `project/assets/` local-archive files**, scores them **before** downloading, and never reuses a clip:
+- **Landscape + HD enforcement:** reject any asset where `width <= height`; require `width >= 1280px` (documented `960px` relaxed tier only when no HD candidate exists).
+- **Subject matching:** reward overlap with scene narration, `visual_subject`, `location`/`region`, and query terms; boost series locations (Johor / Malaysia / Singapore / Forest City / Causeway).
+- **Hard rejects:** space/NASA/astronaut/Mars imagery, moon-landing or rocket-launch footage, anime/cartoon/unicorn, watermarked domains, **wrong-country flags and foreign landmarks when a country/city is anchored**, and **crystal/particle/abstract loops on concrete place or infrastructure beats**.
+- **Soft penalties:** abstract loops on abstract beats, unknown dimensions, low resolution, portrait-ish assets.
+- **Duplicate guard (episode-wide):** the same asset id, download URL or long title can never appear twice in the whole video; the previous scene's clip is always excluded.
+- If the best score is below the relevance threshold, the pipeline retries the ordered `fallback_queries` ladder and auto-generated simpler terms before settling for the closest match; a scene never goes blank.
+
+### 7.4 Delivery format
+- Real video: transcode fetched `.webm`/`.ogg`/`.mov` to H.264 30fps via `ffmpeg` for Remotion `<OffthreadVideo>`; always extract a `_poster.jpg`.
+- At least 30–40% of real B-roll scenes use actual moving video clips; every `"type": "broll"` scene must download a real `.mp4`/`.webm`.
+- Lower-third source tags on every real-media scene (Wikimedia Commons / Pexels / Pixabay / LOCAL ARCHIVE).
+- Thumbnail: the `thumbnail.image` must be an existing verified still (`.jpg/.jpeg/.png/.webp`) or an extracted `*_poster.jpg` frame — never a video path; `prepare()` clears non-still values before render.
+
+
+## 8. AUTONOMOUS QA — 360p DRAFT -> VISION SELF-AUDIT -> 1080p GATE
+
+- Rendering is 100% cloud (`render.yml` via `manifest_gz_b64`); the laptop never encodes.
+- `scripts/qa_self_audit.py run` dispatches a **360p** draft, blocks on one `gh run watch`, downloads `DRAFT_360p.mp4`, `qa_grid.jpg`, `THUMBNAIL.png`, `ATTRIBUTION.txt` into `./out/`, then deletes every remote Actions artifact (storage ~0 MB).
+- A vision-capable model audits **every** panel of `qa_grid.jpg` against its narration. Grid cell `S{n}` maps to scene `n+1`.
+- Only the flagged scenes are rewritten in `project/manifest.json` (`media_query` + 2–3 camera-literal `fallback_queries`); a clean scene is never touched.
+- Up to **3 audit passes**. State lives in `build/qa_audit_state.json`.
+- 1080p promotion is blocked until a 360p audit returns zero mismatched panels; `qa_self_audit.py promote` enforces the gate and performs the same watch/download/delete cycle.
+
+---
+
+**Build id:** Sinking Assets v2 (editorial routing + autonomous QA) — `project/manifest.json` is the single source of truth; no `.tsx` edits during production; render 100% via GitHub Actions (`./out/`).

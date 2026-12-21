@@ -1,0 +1,159 @@
+{
+  "render_mode": "draft",
+  "audio_engine": "edge-tts",
+  "engine_version": "gomotion-2",
+  "episode_id": "sinking-assets-forest-city-001",
+  "title": "Forest City, Johor",
+  "subtitle": "How a $100 Billion Artificial Island Became a Ghost Metropolis",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "target_duration_sec": 40,
+  "bottom_captions": false,
+  "thumbnail": {
+    "image": "media/scene_01.jpg",
+    "headline_lines": [
+      "$100 BILLION ISLAND",
+      "GHOST METROPOLIS"
+    ],
+    "location": "FOREST CITY, JOHOR",
+    "stat": "$100B",
+    "stat_label": "COMMITTED"
+  },
+  "location_library": {
+    "Forest City": {
+      "location": "FOREST CITY, JOHOR",
+      "region": "JOHOR STRAIT",
+      "mode": "beacon",
+      "lat": 1.336,
+      "lng": 103.591,
+      "sentence": "Forest City, Johor. Promised as a futuristic megacity. Now nearly empty."
+    },
+    "Johor Strait": {
+      "location": "JOHOR STRAIT",
+      "mode": "route",
+      "fromLabel": "FOREST CITY, JOHOR",
+      "toLabel": "SINGAPORE",
+      "lat": 1.336,
+      "lng": 103.591,
+      "centerLat": 1.344,
+      "centerLng": 103.705,
+      "distance": "FOREST CITY, JOHOR ─── 2.1 KM ─── SINGAPORE",
+      "relationship": "INTERNATIONAL BORDER",
+      "sentence": "Johor Strait. The island floats between two nations."
+    }
+  },
+  "theme": {
+    "background": "#0B0E14",
+    "surface": "#131822",
+    "primary": "#F8FAFC",
+    "muted": "#94A3B8",
+    "accentWarning": "#00D2FF",
+    "accentDanger": "#FB7185",
+    "gridInk": "rgba(0,210,255,0.075)"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "component": "ThesisStatementCard",
+      "title": "THE HOOK",
+      "sentence": "One hundred billion dollars. An artificial island off the Johor Strait. A ghost metropolis.",
+      "highlight": "ghost metropolis",
+      "durationInFrames": 180,
+      "media_query": "empty skyscrapers",
+      "media_type": "graphic"
+    },
+    {
+      "id": "scene-2",
+      "component": "SilhouetteTerritoryMap",
+      "location_trigger": "Forest City",
+      "sentence": "Forest City, Johor. Promised as a futuristic megacity. Now nearly empty.",
+      "durationInFrames": 135,
+      "media_type": "graphic"
+    },
+    {
+      "id": "scene-3",
+      "component": "PunchInStatCounter",
+      "title": "PROMISED VS REALITY",
+      "sentence": "One hundred billion dollars committed. Barely five percent occupied.",
+      "fromValue": 0,
+      "toValue": 100,
+      "prefix": "$",
+      "suffix": "B",
+      "decimals": 2,
+      "label": "CAPITAL COMMITTED",
+      "durationInFrames": 135,
+      "media_query": "marina skyline",
+      "media_type": "photo"
+    },
+    {
+      "id": "scene-4",
+      "component": "TranslucentZoneOverlay",
+      "title": "SITE ZONE",
+      "sentence": "The boundary was drawn before anyone ever moved in.",
+      "label": "DEVELOPMENT ZONE",
+      "detail": "PLANNED MEGACITY BOUNDARY",
+      "durationInFrames": 135,
+      "media_query": "artificial island",
+      "media_type": "photo"
+    },
+    {
+      "id": "scene-5",
+      "component": "AnimatedBarChart",
+      "title": "OCCUPANCY COLLAPSE",
+      "sentence": "Ninety percent of units unsold. Occupancy collapsed. Values sinking.",
+      "data": [
+        {"label": "PROMISED", "value": 100, "source": "Master plan"},
+        {"label": "SOLD", "value": 12, "source": "Sales registry"},
+        {"label": "OCCUPIED", "value": 5, "source": "Utility records"}
+      ],
+      "durationInFrames": 135,
+      "media_query": "empty skyscrapers",
+      "media_type": "graphic"
+    },
+    {
+      "id": "scene-6",
+      "component": "ActorNodeBoard",
+      "title": "THE ACTOR NETWORK",
+      "sentence": "A web of capital, land titles, and empty promises.",
+      "actors": [
+        {"name": "DEVELOPER", "role": "MASTER PLAN"},
+        {"name": "INVESTORS", "role": "CAPITAL"},
+        {"name": "RESIDENTS", "role": "OCCUPANCY"}
+      ],
+      "durationInFrames": 135,
+      "media_query": "business district",
+      "media_type": "graphic"
+    },
+    {
+      "id": "scene-7",
+      "component": "SplitChecklistPanel",
+      "title": "EVIDENCE CHECK",
+      "sentence": "Three claims survived. Only one structure stands.",
+      "items": ["MASTER PLAN", "CAPITAL FLOWS", "OCCUPANCY"],
+      "durationInFrames": 135,
+      "media_query": "construction site",
+      "media_type": "photo"
+    },
+    {
+      "id": "scene-8",
+      "component": "TelemetryCurveAndGauge",
+      "title": "PROJECT TELEMETRY",
+      "sentence": "The telemetry curve flattens long before occupancy arrives.",
+      "data": [8, 24, 42, 68, 100],
+      "endLabel": "REMAINS UNSOLD",
+      "gaugeValue": 95,
+      "durationInFrames": 135,
+      "media_query": "city skyline",
+      "media_type": "graphic"
+    },
+    {
+      "id": "scene-9",
+      "component": "SilhouetteTerritoryMap",
+      "location_trigger": "Johor Strait",
+      "sentence": "Johor Strait. The island floats between two nations.",
+      "durationInFrames": 135,
+      "media_type": "graphic"
+    }
+  ]
+}

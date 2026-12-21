@@ -1,0 +1,28 @@
+{
+  "name": "property-disaster-remotion",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "remotion dev",
+    "build": "remotion build"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/studio": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "d3": "^7.9.2",
+    "d3-geo": "^3.1.2",
+    "maplibre-gl": "^4.7.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.548",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "^7.0.2"
+  }
+}

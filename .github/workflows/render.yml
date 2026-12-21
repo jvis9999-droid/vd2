@@ -1,0 +1,492 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_gz_b64:
+        description: 'gzip-compressed + base64-encoded project/manifest.json (passed silently, never committed)'
+        required: true
+      quality:
+        description: 'render quality: 360p (15fps) default, or 1080p (30fps)'
+        required: false
+        default: '360p'
+        type: choice
+        options:
+          - '360p'
+          - '1080p'
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    name: Prepare (npm ci + TTS + media prep)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    outputs:
+      quality: ${{ steps.set-quality.outputs.quality }}
+      width: ${{ steps.set-quality.outputs.width }}
+      height: ${{ steps.set-quality.outputs.height }}
+      fps: ${{ steps.set-quality.outputs.fps }}
+      crf: ${{ steps.set-quality.outputs.crf }}
+      preset: ${{ steps.set-quality.outputs.preset }}
+      canvas_width: ${{ steps.set-quality.outputs.canvas_width }}
+      canvas_height: ${{ steps.set-quality.outputs.canvas_height }}
+      out: ${{ steps.set-quality.outputs.out }}
+      out_name: ${{ steps.set-quality.outputs.out_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.18.0
+          cache-dependency-path: remotion-template/package-lock.json
+
+      - name: Cache npm + Remotion Chromium
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/puppeteer
+            ~/.cache/remotion
+          key: ${{ runner.os }}-remotion-prepare-${{ hashFiles('remotion-template/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-remotion-prepare-
+
+      - name: Install ffmpeg
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg already present: $(ffmpeg -version | head -1)"
+          else
+            echo "ffmpeg not found; installing ffmpeg via apt"
+            sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+            echo "ffmpeg installed: $(ffmpeg -version | head -1)"
+          fi
+
+      - name: Install edge-tts
+        run: |
+          if command -v edge-tts >/dev/null 2>&1; then
+            echo "edge-tts already present: $(edge-tts --version)"
+          else
+            echo "Installing edge-tts Python package"
+            pip install edge-tts
+            echo "edge-tts installed: $(edge-tts --version)"
+          fi
+
+      - name: Decode manifest_gz_b64 into project/manifest.json (in memory, silent)
+        shell: bash
+        env:
+          MANIFEST_GZ_B64: ${{ inputs.manifest_gz_b64 }}
+        run: |
+          set +x
+          mkdir -p project
+          # For workflow_dispatch runs, decode the gzipped manifest input.
+          # For push/scheduled runs (no manifest_gz_b64 input), keep the
+          # already-committed project/manifest.json untouched.
+          if [ -n "$MANIFEST_GZ_B64" ]; then
+            printf '%s' "$MANIFEST_GZ_B64" | base64 -d | gzip -d > project/manifest.json
+            echo "decoded project/manifest.json ($(wc -c < project/manifest.json) bytes)"
+          else
+            echo "no manifest_gz_b64 input; keeping committed project/manifest.json"
+          fi
+
+      - name: Set render settings by quality
+        id: set-quality
+        shell: bash
+        run: |
+          if [ "${{ inputs.quality }}" = "1080p" ]; then
+            echo "quality=1080p" >> $GITHUB_OUTPUT
+            echo "width=1920" >> $GITHUB_OUTPUT
+            echo "height=1080" >> $GITHUB_OUTPUT
+            echo "fps=30" >> $GITHUB_OUTPUT
+            echo "crf=18" >> $GITHUB_OUTPUT
+            echo "preset=slow" >> $GITHUB_OUTPUT
+            echo "canvas_width=1920" >> $GITHUB_OUTPUT
+            echo "canvas_height=1080" >> $GITHUB_OUTPUT
+            echo "out=DRAFT_1080p.mp4" >> $GITHUB_OUTPUT
+            echo "out_name=DRAFT_1080p" >> $GITHUB_OUTPUT
+            echo "LABEL=1080p final" >> $GITHUB_ENV
+          else
+            echo "quality=360p" >> $GITHUB_OUTPUT
+            echo "width=640" >> $GITHUB_OUTPUT
+            echo "height=360" >> $GITHUB_OUTPUT
+            echo "fps=15" >> $GITHUB_OUTPUT
+            echo "crf=30" >> $GITHUB_OUTPUT
+            echo "preset=ultrafast" >> $GITHUB_OUTPUT
+            echo "canvas_width=640" >> $GITHUB_OUTPUT
+            echo "canvas_height=360" >> $GITHUB_OUTPUT
+            echo "OUT=DRAFT_360p.mp4" >> $GITHUB_OUTPUT
+            echo "out_name=DRAFT_360p" >> $GITHUB_OUTPUT
+            echo "LABEL=360p draft" >> $GITHUB_ENV
+          fi
+
+      - name: Prepare synced manifest (edge-tts audio + Wikimedia media)
+        run: python scripts/cloud_pipeline.py prepare
+        env:
+          CANVAS_WIDTH: ${{ steps.set-quality.outputs.canvas_width }}
+          CANVAS_HEIGHT: ${{ steps.set-quality.outputs.canvas_height }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+
+      - name: Stage synced manifest, generated scene data, and media
+        run: |
+          mkdir -p public/_meta public/media
+          cp build/synced_manifest.json public/_meta/synced_manifest.json
+          cp remotion-template/src/manifest-data.ts public/_meta/manifest-data.ts
+          cp -r remotion-template/public/media/. public/media/
+          test -s public/_meta/manifest-data.ts
+
+      - name: Upload prepared bundle (public/ with synced manifest + media + assets)
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepared-bundle
+          path: public/
+          retention-days: 7
+
+  render:
+    name: Render chunk ${{ matrix.chunk }}
+    needs: prepare
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        chunk: [0, 1]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.18.0
+          cache-dependency-path: remotion-template/package-lock.json
+
+      - name: Cache npm + Remotion Chromium
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/puppeteer
+            ~/.cache/remotion
+          key: ${{ runner.os }}-remotion-render-${{ matrix.chunk }}-${{ hashFiles('remotion-template/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-remotion-render-${{ matrix.chunk }}-
+            ${{ runner.os }}-remotion-render-
+
+      - name: Install ffmpeg
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg already present: $(ffmpeg -version | head -1)"
+          else
+            echo "ffmpeg not found; installing ffmpeg via apt"
+            sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+            echo "ffmpeg installed: $(ffmpeg -version | head -1)"
+          fi
+
+      - name: Decode manifest_gz_b64 into project/manifest.json (in memory, silent)
+        shell: bash
+        env:
+          MANIFEST_GZ_B64: ${{ inputs.manifest_gz_b64 }}
+        run: |
+          set +x
+          mkdir -p project
+          # For workflow_dispatch runs, decode the gzipped manifest input.
+          # For push/scheduled runs (no manifest_gz_b64 input), keep the
+          # already-committed project/manifest.json untouched.
+          if [ -n "$MANIFEST_GZ_B64" ]; then
+            printf '%s' "$MANIFEST_GZ_B64" | base64 -d | gzip -d > project/manifest.json
+            echo "decoded project/manifest.json ($(wc -c < project/manifest.json) bytes)"
+          else
+            echo "no manifest_gz_b64 input; keeping committed project/manifest.json"
+          fi
+
+      - name: Set render settings by quality
+        shell: bash
+        run: |
+          if [ "${{ needs.prepare.outputs.quality }}" = "1080p" ]; then
+            echo "FPS=30" >> $GITHUB_ENV
+            echo "WIDTH=1920" >> $GITHUB_ENV
+            echo "HEIGHT=1080" >> $GITHUB_ENV
+            echo "CANVAS_WIDTH=1920" >> $GITHUB_ENV
+            echo "CANVAS_HEIGHT=1080" >> $GITHUB_ENV
+            echo "SCALE=1" >> $GITHUB_ENV
+            echo "CRF=18" >> $GITHUB_ENV
+            echo "PRESET=slow" >> $GITHUB_ENV
+            echo "OUT=DRAFT_1080p.mp4" >> $GITHUB_ENV
+          else
+            echo "FPS=15" >> $GITHUB_ENV
+            echo "WIDTH=640" >> $GITHUB_ENV
+            echo "HEIGHT=360" >> $GITHUB_ENV
+            echo "CANVAS_WIDTH=640" >> $GITHUB_ENV
+            echo "CANVAS_HEIGHT=360" >> $GITHUB_ENV
+            echo "SCALE=1" >> $GITHUB_ENV
+            echo "CRF=30" >> $GITHUB_ENV
+            echo "PRESET=ultrafast" >> $GITHUB_ENV
+            echo "OUT=DRAFT_360p.mp4" >> $GITHUB_ENV
+          fi
+
+      - name: Download prepared bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared-bundle
+          path: public/
+
+      - name: Restore synced manifest and generated scene data
+        run: |
+          mkdir -p build
+          cp public/_meta/synced_manifest.json build/synced_manifest.json
+          cp public/_meta/synced_manifest.json remotion-template/src/current_manifest.json
+          cp public/_meta/manifest-data.ts remotion-template/src/manifest-data.ts
+
+      - name: Copy static assets and fetched media into Remotion public/
+        run: |
+          mkdir -p remotion-template/public/assets remotion-template/public/media
+          cp -r public/assets/. remotion-template/public/assets/
+          cp -r public/media/. remotion-template/public/media/
+
+      - name: Verify non-empty scene data and local media before rendering
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          manifest = json.loads(Path('build/synced_manifest.json').read_text())
+          scenes = manifest.get('scenes', [])
+          assert scenes, 'No scenes in synced manifest'
+          total_frames = int(manifest.get('totalFrames') or 0)
+          assert total_frames > 0, 'totalFrames is 0'
+          chunk = ${{ matrix.chunk }}
+          chunks = 4
+          per = math.ceil(total_frames / chunks)
+          start = chunk * per
+          end = min(start + per, total_frames)
+          print(f"Chunk {chunk}: frames {start}-{end} of {total_frames}")
+          with open('build/chunk_range.json', 'w') as f:
+              json.dump({'chunk': chunk, 'chunks': chunks, 'startFrame': start, 'endFrame': end, 'totalFrames': total_frames}, f)
+          for index, scene in enumerate(scenes, 1):
+              assert scene.get('component'), f'Scene {index} has no component'
+              graphic = scene.get('component') in {'SilhouetteTerritoryMap', 'ThesisStatementCard', 'ActorNodeBoard', 'TelemetryCurveAndGauge', 'KineticQuoteCard', 'InteractiveMapPin', 'AnimatedBarChart', 'LegalDocHighlight'} or scene.get('media_type') == 'graphic'
+              if not graphic:
+                  media = str(scene.get('media', '')).replace('\\', '/').removeprefix('public/')
+                  assert media, f'Scene {index} has no media'
+                  media_path = Path('remotion-template/public') / media
+                  assert media_path.is_file() and media_path.stat().st_size > 1000, f'Missing media: {media_path}'
+          print(f'Validated {len(scenes)} non-empty scenes with local media')
+          PY
+
+      - name: Install Remotion dependencies
+        working-directory: remotion-template
+        run: npm ci
+
+      - name: Render ${{ env.LABEL }} chunk ${{ matrix.chunk }}
+        working-directory: remotion-template
+        run: |
+          # Start virtual display for headless Chromium
+          Xvfb :99 -screen 0 1920x1080x24 &
+          sleep 2
+          export DISPLAY=:99
+          # Use a unique entrypoint path each render to bypass path-based cache keys
+          TS=$(date +%s%N)
+          cp src/index.ts "src/render_entry_${TS}.ts"
+          # Compute frame range robustly from the per-chunk range file written at prepare time
+          RANGE_JSON='../build/chunk_range.json'
+          if [ ! -f "$RANGE_JSON" ]; then echo "ERROR: $RANGE_JSON not found"; exit 1; fi
+          START=$(python -c "import json; print(json.load(open('$RANGE_JSON'))['startFrame'])")
+          END=$(python -c "import json; print(json.load(open('$RANGE_JSON'))['endFrame'])")
+          echo "Rendering frames ${START}-${END}"
+          [ -n "$START" ] && [ -n "$END" ] || { echo "ERROR: empty START/END"; exit 1; }
+          [ "$START" -eq "$START" ] 2>/dev/null && [ "$END" -eq "$END" ] 2>/dev/null || { echo "ERROR: START/END not integers"; exit 1; }
+          # Remotion CLI renders the video directly to build/chunk_N.mp4
+          npx remotion render "src/render_entry_${TS}.ts" MainDoc build/chunk_${{ matrix.chunk }} \
+            --props ../build/synced_manifest.json \
+            --width $WIDTH --height $HEIGHT --fps $FPS --scale=$SCALE --crf=$CRF --x264-preset=$PRESET \
+            --frames="${START}-${END}" --concurrency=2 --timeout=120000
+          [ -s "build/chunk_${{ matrix.chunk }}.mp4" ] || { echo "ERROR: chunk mp4 not produced"; exit 1; }
+        env:
+          RENDER_MODE: ${{ needs.prepare.outputs.quality }}
+          REMOTION_PUPPETEER_TIMEOUT: 120000
+          REMOTION_CHROME_ARGS: "--no-sandbox --disable-dev-shm-usage"
+
+      - name: Upload chunk video
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: remotion-template/build/chunk_${{ matrix.chunk }}.mp4
+          retention-days: 7
+
+  merge:
+    name: Merge (stitch + audio + qa_grid + upload)
+    needs: [prepare, render]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.18.0
+          cache-dependency-path: remotion-template/package-lock.json
+
+      - name: Install ffmpeg
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg already present: $(ffmpeg -version | head -1)"
+          else
+            echo "ffmpeg not found; installing ffmpeg via apt"
+            sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+            echo "ffmpeg installed: $(ffmpeg -version | head -1)"
+          fi
+
+      - name: Install Pillow (QA contact sheet)
+        run: pip install Pillow
+
+      - name: Decode manifest_gz_b64 into project/manifest.json (in memory, silent)
+        shell: bash
+        env:
+          MANIFEST_GZ_B64: ${{ inputs.manifest_gz_b64 }}
+        run: |
+          set +x
+          mkdir -p project
+          # For workflow_dispatch runs, decode the gzipped manifest input.
+          # For push/scheduled runs (no manifest_gz_b64 input), keep the
+          # already-committed project/manifest.json untouched.
+          if [ -n "$MANIFEST_GZ_B64" ]; then
+            printf '%s' "$MANIFEST_GZ_B64" | base64 -d | gzip -d > project/manifest.json
+            echo "decoded project/manifest.json ($(wc -c < project/manifest.json) bytes)"
+          else
+            echo "no manifest_gz_b64 input; keeping committed project/manifest.json"
+          fi
+
+      - name: Set render settings by quality
+        shell: bash
+        run: |
+          if [ "${{ needs.prepare.outputs.quality }}" = "1080p" ]; then
+            echo "WIDTH=1920" >> $GITHUB_ENV
+            echo "HEIGHT=1080" >> $GITHUB_ENV
+            echo "CANVAS_WIDTH=1920" >> $GITHUB_ENV
+            echo "CANVAS_HEIGHT=1080" >> $GITHUB_ENV
+            echo "CRF=18" >> $GITHUB_ENV
+            echo "PRESET=slow" >> $GITHUB_ENV
+            echo "OUT=DRAFT_1080p.mp4" >> $GITHUB_ENV
+          else
+            echo "WIDTH=640" >> $GITHUB_ENV
+            echo "HEIGHT=360" >> $GITHUB_ENV
+            echo "CANVAS_WIDTH=640" >> $GITHUB_ENV
+            echo "CANVAS_HEIGHT=360" >> $GITHUB_ENV
+            echo "CRF=30" >> $GITHUB_ENV
+            echo "PRESET=ultrafast" >> $GITHUB_ENV
+            echo "OUT=DRAFT_360p.mp4" >> $GITHUB_ENV
+          fi
+
+      - name: Download prepared bundle (audio + attribution)
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared-bundle
+          path: public/
+
+      - name: Download render chunk 0
+        uses: actions/download-artifact@v4
+        with:
+          name: chunk-0
+          path: build/chunks
+      - name: Download render chunk 1
+        uses: actions/download-artifact@v4
+        with:
+          name: chunk-1
+          path: build/chunks
+      - name: List downloaded chunks
+        run: |
+          mkdir -p build/chunks
+          find build/chunks -name 'chunk_*.mp4' 2>/dev/null | sort -V || echo "WARN: no chunk files found"
+
+      - name: Stitch chunks into final video
+        run: |
+          mkdir -p output
+          WORK="$(pwd)/build/chunks"
+          > build/chunks.txt
+          # Dynamically concatenate whatever chunk_*.mp4 files were downloaded (sorted by version)
+          for f in $(find "$WORK" -name 'chunk_*.mp4' 2>/dev/null | sort -V); do
+            echo "file '$f'" >> build/chunks.txt
+          done
+          cat build/chunks.txt
+          [ -s build/chunks.txt ] || { echo "ERROR: no chunks found"; exit 1; }
+          ffmpeg -y -f concat -safe 0 -i build/chunks.txt -c copy output/$OUT
+          echo "Stitched $(wc -l < build/chunks.txt) chunks into output/$OUT"
+
+      - name: Mux narration + SFX into final video
+        run: |
+          AUDIO=""
+          if [ -f public/assets/full_mix.mp3 ]; then
+            AUDIO="public/assets/full_mix.mp3"
+          elif [ -f public/assets/full_narration.mp3 ]; then
+            AUDIO="public/assets/full_narration.mp3"
+          fi
+          if [ -n "$AUDIO" ] && [ -f output/$OUT ]; then
+            ffmpeg -y -i output/$OUT -i "$AUDIO" -c:v copy -c:a aac -shortest output/${OUT}_with_audio.mp4
+            mv output/${OUT}_with_audio.mp4 output/$OUT
+            echo "Muxed final sound design into output/$OUT"
+          else
+            echo "No narration track found; keeping render without audio"
+          fi
+
+      - name: Produce qa_grid.jpg from _poster.jpg thumbnails
+        run: python scripts/visual_qa.py
+
+      - name: Copy thumbnail + attribution into output
+        run: |
+          cp remotion-template/build/THUMBNAIL.png output/THUMBNAIL.png 2>/dev/null || true
+          cp ATTRIBUTION.txt output/ATTRIBUTION.txt 2>/dev/null || true
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.out_name }}
+          path: output/${{ needs.prepare.outputs.out }}
+          retention-days: 7
+
+      - name: Upload qa_grid.jpg
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa_grid
+          path: output/qa_grid.jpg
+          retention-days: 7
+
+      - name: Upload THUMBNAIL.png
+        uses: actions/upload-artifact@v4
+        with:
+          name: THUMBNAIL
+          path: output/THUMBNAIL.png
+          retention-days: 7
+
+      - name: Upload ATTRIBUTION.txt
+        uses: actions/upload-artifact@v4
+        with:
+          name: ATTRIBUTION
+          path: output/ATTRIBUTION.txt
+          retention-days: 7

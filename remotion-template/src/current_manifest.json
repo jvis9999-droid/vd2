@@ -1,0 +1,436 @@
+{
+  "chunk": "part1",
+  "audio": "D:/property disaster/assets/part1.mp3",
+  "theme": "yellow_pink",
+  "fps": 30,
+  "durationInFrames": 1770,
+  "scenes": [
+    {
+      "scene_id": "scene_1",
+      "component": "OutlineMap",
+      "title": "VOTERS REJECT AI",
+      "subtitle": "December 2026 ballot rejections",
+      "start_sec": 0.0,
+      "duration_sec": 2.3,
+      "media": "voters_reject_ai_fix0.jpg",
+      "search_queries": [
+        "usa map state outlines",
+        "voting ballot box"
+      ],
+      "visual_subject": "Map of the US highlighting ten states with ballot box icons",
+      "accentColor": "##FACC15",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_title": "Voters Reject AI",
+      "media_width": 1920,
+      "media_height": 1080,
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_2",
+      "component": "AnnotatedBrollFrame",
+      "title": "40 OUT OF 41",
+      "subtitle": "Unanimous pushback on data centers",
+      "start_sec": 2.3,
+      "duration_sec": 2.2,
+      "media": "40_out_of_41_rep1.jpg",
+      "search_queries": [
+        "industrial data center exterior",
+        "warehouse building exterior"
+      ],
+      "visual_subject": "Massive modern windowless warehouse building exterior",
+      "accentColor": "##FF2E93",
+      "media_type": "broll",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_source": "pixabay",
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_3",
+      "component": "Ken Burns photo",
+      "title": "HIDDEN REAL ESTATE TRAP",
+      "subtitle": "Behind every billion-dollar AI warehouse",
+      "start_sec": 4.5,
+      "duration_sec": 4.7,
+      "media": "aerial_view_of_suburban_homes_located_di_pixabay_pixabay_2211335.jpg",
+      "search_queries": [
+        "suburban neighborhood aerial view",
+        "houses near industrial plant"
+      ],
+      "visual_subject": "Aerial view of suburban homes located directly adjacent to a massive industrial park",
+      "accentColor": "##FACC15",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_source": "pixabay",
+      "media_title": "PublicCo",
+      "media_width": 3890,
+      "media_height": 2949,
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_4",
+      "component": "HighlightBox",
+      "title": "FIVE MILE RADIUS",
+      "subtitle": "Impact zone for homeowners",
+      "start_sec": 9.2,
+      "duration_sec": 3.5,
+      "media": "coastal_erosion.jpg",
+      "search_queries": [
+        "suburban street single family homes",
+        "residential neighborhood houses"
+      ],
+      "visual_subject": "Quiet residential street with single family homes and mature trees",
+      "accentColor": "##FF2E93",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_5",
+      "component": "RadialGauge",
+      "title": "5 MILLION GALLONS",
+      "subtitle": "Daily water consumption for cooling",
+      "start_sec": 12.7,
+      "duration_sec": 4.8,
+      "media": "gap_timeline_2024.jpg",
+      "search_queries": [
+        "industrial cooling towers water",
+        "server farm cooling system"
+      ],
+      "visual_subject": "Large industrial cooling towers venting steam outside a server complex",
+      "accentColor": "##FACC15",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_6",
+      "component": "AnnotatedBrollFrame",
+      "title": "WATER TABLES DROP",
+      "subtitle": "Private residential wells go dry",
+      "start_sec": 17.5,
+      "duration_sec": 5.4,
+      "media": "water_tables_drop_fix5.jpg",
+      "search_queries": [
+        "water well pump dry",
+        "cracked dry dirt ground"
+      ],
+      "visual_subject": "Dry cracked earth and an abandoned residential water well pump",
+      "accentColor": "##FF2E93",
+      "media_type": "broll",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_source": "pixabay",
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_7",
+      "component": "Ken Burns photo",
+      "title": "MASSIVE TRANSFORMER BANKS",
+      "subtitle": "Pulling hundreds of megawatts",
+      "start_sec": 22.9,
+      "duration_sec": 4.6,
+      "media": "cliffside_mansion.jpg",
+      "search_queries": [
+        "electrical substation transformers",
+        "power grid high voltage equipment"
+      ],
+      "visual_subject": "Industrial electrical substation with heavy steel pylons and transformers",
+      "accentColor": "##FACC15",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_title": "Photomat",
+      "media_width": 3649,
+      "media_height": 2433,
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_8",
+      "component": "SimpleLineChart",
+      "title": "GRID STRAIN",
+      "subtitle": "Voltage sags and soaring electric bills",
+      "start_sec": 27.5,
+      "duration_sec": 5.1,
+      "media": "gap_infographic_fema.jpg",
+      "search_queries": [
+        "electric utility power lines",
+        "suburban power poles transformers"
+      ],
+      "visual_subject": "Overhead power lines and wooden utility poles against a suburban sky",
+      "accentColor": "##FF2E93",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_9",
+      "component": "DossierChecklist",
+      "title": "ZERO INSURANCE COVERAGE",
+      "subtitle": "Standard policies cover none of it",
+      "start_sec": 32.6,
+      "duration_sec": 4.4,
+      "media": "grid_strain_rep7.jpg",
+      "search_queries": [
+        "home insurance policy documents",
+        "signed real estate paperwork"
+      ],
+      "visual_subject": "Close-up of printed insurance policy terms and exclusion clauses on a desk",
+      "accentColor": "##FACC15",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_title": "Tumisu",
+      "media_width": 3263,
+      "media_height": 2295,
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_10",
+      "component": "AnnotatedBrollFrame",
+      "title": "SLASHED VALUES",
+      "subtitle": "Appraisers target homes near rezoned walls",
+      "start_sec": 37.0,
+      "duration_sec": 4.2,
+      "media": "slashed_values_rep9.jpg",
+      "search_queries": [
+        "real estate for sale sign",
+        "house for sale lawn sign"
+      ],
+      "visual_subject": "For Sale real estate sign standing on front lawn of a suburban house",
+      "accentColor": "##FF2E93",
+      "media_type": "broll",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_source": "pixabay",
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_11",
+      "component": "Ken Burns photo",
+      "title": "INDUSTRIAL WALLS",
+      "subtitle": "Trapping residential properties",
+      "start_sec": 41.2,
+      "duration_sec": 4.1,
+      "media": "massive_concrete_industrial_boundary_wal_pixabay_pixabay_768826.jpg",
+      "search_queries": [
+        "concrete industrial wall exterior",
+        "commercial fence boundary wall"
+      ],
+      "visual_subject": "Massive concrete industrial boundary wall towering over a suburban backyard fence",
+      "accentColor": "##FACC15",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_source": "pixabay",
+      "media_title": "JayMantri",
+      "media_width": 1920,
+      "media_height": 1280,
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_12",
+      "component": "ThesisBanner",
+      "title": "TAX-ABATED FORTRESS",
+      "subtitle": "Big tech gets the gold, neighbors get the burden",
+      "start_sec": 45.3,
+      "duration_sec": 4.0,
+      "media": "ocean_cliff_property.jpg",
+      "search_queries": [
+        "modern corporate tech campus",
+        "luxury office building exterior"
+      ],
+      "visual_subject": "Sleek modern corporate tech campus with glass facade and security gates",
+      "accentColor": "##FF2E93",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_13",
+      "component": "AnnotatedBrollFrame",
+      "title": "DRY WELLS & BROWNOUTS",
+      "subtitle": "The true cost of local AI infrastructure",
+      "start_sec": 49.3,
+      "duration_sec": 3.8,
+      "media": "cliffside_mansion.jpg",
+      "search_queries": [
+        "home exterior residential window",
+        "suburban house front yard"
+      ],
+      "visual_subject": "Standard suburban home exterior with flickering porch light during a brownout",
+      "accentColor": "##FACC15",
+      "media_type": "broll",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_source": "pixabay",
+      "media_license": "cc0",
+      "media_is_video": false
+    },
+    {
+      "scene_id": "scene_14",
+      "component": "PinboardCompare",
+      "title": "UNSELLABLE EQUITY",
+      "subtitle": "Trapped beside industrial zones",
+      "start_sec": 53.1,
+      "duration_sec": 3.4,
+      "media": "coastal_bluff_erosion.jpg",
+      "search_queries": [
+        "abandoned empty residential street",
+        "for sale sign overgrown lawn"
+      ],
+      "visual_subject": "Abandoned residential street with an empty house and neglected front yard",
+      "accentColor": "##FF2E93",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_is_video": false,
+      "media_license": "cc0"
+    },
+    {
+      "scene_id": "scene_15",
+      "component": "NodeFlow",
+      "title": "THE REAL ESTATE TRAP",
+      "subtitle": "Protect your property before rezoning begins",
+      "start_sec": 56.5,
+      "duration_sec": 2.5,
+      "media": "coastal_erosion.jpg",
+      "search_queries": [
+        "city hall zoning meeting",
+        "community protest town hall"
+      ],
+      "visual_subject": "Crowded community town hall meeting room discussing local zoning permits",
+      "accentColor": "##FACC15",
+      "media_type": "photo",
+      "exclude_terms": [
+        "illustration",
+        "cartoon",
+        "vector",
+        "watermark",
+        "ai",
+        "3d render",
+        "portrait"
+      ],
+      "media_is_video": false,
+      "media_license": "cc0"
+    }
+  ],
+  "generated_at": "2025-02-20T12:00:00.000Z"
+}
