@@ -23,6 +23,9 @@ import { ActorNodeBoard } from "./components/ActorNodeBoard";
 import { SplitChecklistPanel } from "./components/SplitChecklistPanel";
 import { TelemetryCurveAndGauge } from "./components/TelemetryCurveAndGauge";
 import { QrCard } from "./components/QrCard";
+import { ScaleComparisonOverlay } from "./components/ScaleComparisonOverlay";
+import { XRayFlowCutaway } from "./components/XRayFlowCutaway";
+import { MultiStageCycleDiagram } from "./components/MultiStageCycleDiagram";
 
 const STAGE_WIDTH = 1920;
 const STAGE_HEIGHT = 1080;
@@ -39,6 +42,9 @@ const components: Record<string, React.FC<any>> = {
   ActorNodeBoard,
   SplitChecklistPanel,
   TelemetryCurveAndGauge,
+  ScaleComparisonOverlay,
+  XRayFlowCutaway,
+  MultiStageCycleDiagram,
 };
 const FULLSCREEN_GRAPHICS = new Set([
   "SilhouetteTerritoryMap",

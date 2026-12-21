@@ -1,4 +1,4 @@
-# Production Rules — vidrush documentary ("Sinking Assets" / "Broken Estate")
+# Production Rules — vidrush documentary ("Extreme Logistics & Engineering Documentary")
 
 ## STRICT RULE 1 — 100% CLOUD RENDER (NEVER render locally)
 **Never run `npx remotion render` or local FFmpeg video encoding on this laptop. Zero laptop heat and CPU load.**
@@ -42,7 +42,7 @@ Whenever you dispatch a GitHub Actions render, you MUST:
 3. **Print clickable links** for `DRAFT_360p.mp4` (or `FINAL_1080p.mp4`) and `qa_grid.jpg` as markdown, pointing into `out/<project-slug>/`:
    - `[DRAFT_360p.mp4](file:///D:/vidrush%20documentary/out/rdj-malibu-dome/DRAFT_360p.mp4)`
    - `[qa_grid.jpg](file:///D:/vidrush%20documentary/out/rdj-malibu-dome/qa_grid.jpg)`
-4. **Delete remote artifacts** immediately after download via `gh api -X DELETE /repos/jvis9999-droid/vd1/actions/artifacts/<artifact_id>` so Actions storage stays ~0 MB.
+4. **Delete remote artifacts** immediately after download via `gh api -X DELETE /repos/jvis9999-droid/vd2/actions/artifacts/<artifact_id>` so Actions storage stays ~0 MB.
 
 This keeps the entire trigger → watch → download → link → delete loop inside OpenCode, one blocking `gh run watch` at a time.
 
@@ -59,18 +59,22 @@ project/<episode-name>/
 
 - `project/manifest.json` (legacy root-level) is kept for backward compatibility only. New episodes use `project/<episode-name>/manifest.json`.
 - `scripts/build_audio.py` accepts `--episode <name>` to target `project/<name>/manifest.json` and write per-scene audio + VTT into `project/<name>/out/`, plus a merged `project/<name>/out/voiceover_preview.mp3`. Without `--episode` it falls back to the legacy `project/manifest.json` + `public/assets/` layout.
-- Set `audio_engine`, `tts_voice`, `tts_rate`, `tts_pitch` in the episode `manifest.json` (edge-tts default: `en-US-AndrewMultilingualNeural`, `rate="+2%"`, `pitch="+0Hz"`).
+- Set `audio_engine`, `tts_voice`, `tts_rate`, `tts_pitch` in the episode `manifest.json` (edge-ttst default: `en-US-AndrewMultilingualNeural`, `rate="-4%"`, `pitch="+0Hz"`).
 - `build_audio.py` updates the episode manifest with `scenes[].audioFile`, cumulative `startFrame`, `durationInFrames` (from ffprobe), `totalFrames`, and the TTS voice/rate/pitch — so every scene is frame-synced to its narration.
 - Never dispatch a GitHub Actions render for voiceover generation; audio is built locally via `build_audio.py` (zero local video rendering).
 - `out/` and per-episode `out/` are gitignored — never commit generated audio or renders.
 
 ---
 
-## Visual Identity — GoMotion ("Sinking Assets" / "Broken Estate")
-See `STYLE_BLUEPRINT.md` for the complete aesthetic spec (Deep Obsidian `#0B0E14`, Electric Cyan `#00D2FF` / crimson `#FB7185` distress accents, geometric sans-serif headers, CAD grid overlays, sharp lower-thirds).
+## Visual Identity — HUD Brand ("Extreme Logistics & Engineering Documentary")
+See `STYLE_BLUEPRINT.md` for the complete aesthetic spec (Deep Obsidian `#0B0E14`, Slate Glass `#131822`, Electric Cyan `#00D2FF` / Safety Amber `#F59E0B` / Safety Red `#FF4D4D` telemetry accents, geometric sans-serif headers with `font-variant-numeric: tabular-nums`, CAD grid overlays, sharp lower-thirds).
 
-GoMotion engine (`remotion-template/src/`) — frozen during production except template upgrades:
-- 7 archetypes: `SilhouetteTerritoryMap` (MapLibre/d3-geo accurate maps), `PunchInStatCounter`, `TranslucentZoneOverlay`, `ThesisStatementCard`, `ActorNodeBoard`, `SplitChecklistPanel`, `TelemetryCurveAndGauge`.
+**Typography & Multi-Language HUD:** Bold geometric sans-serif (`Inter` / `Montserrat`) with `font-variant-numeric: tabular-nums`. Zero continuous bottom captions—use minimal universal numeric badges (`28 d`, `300 m`, `31 bar`, `4°C`, `98% He / 2% O2`), date stamps (`14.12.2013`), and map pins only.
+
+**Pacing & Audio:** 4–6 second scene cuts (~220–250 scenes per 22-minute episode), `-24 dB` ambient bed, `-18 dB` mechanical foley SFX, uncontracted spoken English narration (`en-US-AndrewMultilingualNeural` at `rate="-4%"`).
+
+HUD engine (`remotion-template/src/`) — frozen during production except template upgrades:
+- 10 archetypes: `SilhouetteTerritoryMap` (MapLibre/d3-geo accurate maps), `PunchInStatCounter`, `TranslucentZoneOverlay`, `ThesisStatementCard`, `ActorNodeBoard`, `SplitChecklistPanel`, `TelemetryCurveAndGauge`, `ScaleComparisonOverlay`, `XRayFlowCutaway`, `MultiStageCycleDiagram`.
 - Accurate map setup: `maplibre-gl` + Carto Dark Matter for `beacon`/`route`; `world-atlas` + `d3-geo` for `country` silhouettes.
 - Real-video rule: fetch `.webm`/`.mp4` from Wikimedia/Pexels/Pixabay, transcode to H.264 30fps via `ffmpeg` for Remotion `<OffthreadVideo>`.
 - Thumbnail: cloud-rendered `1280x720` `THUMBNAIL.png` (`BREAKING [LOCATION]` badge, 2-line headline).
@@ -87,23 +91,26 @@ GoMotion engine (`remotion-template/src/`) — frozen during production except t
 | Policy contrasts / checklists / multi-factor breakdowns | `SplitChecklistPanel` |
 | Core thesis / chapter pivot | `ThesisStatementCard` (`bottom_captions: false` by default) |
 | Concrete physical action / place / infrastructure / archival evidence | Real media (75% of runtime) + Ken Burns `slowZoom`/`slowPan` or `TranslucentZoneOverlay` |
+| Chamber / vessel vs familiar object scale | `ScaleComparisonOverlay` |
+| Cutaway flow / pressure / telemetry | `XRayFlowCutaway` |
+| Airlock / equalization / filtration cycle | `MultiStageCycleDiagram` |
 
 Enforced invariants (`enforce_routing_rules`, hard failure):
 - Real media >= 75% of runtime; full-screen graphics <= 25% by runtime **and** by scene count.
 - Map runtime 8-22% of runtime (target ~15%); a geographic beat may not render as a generic stock clip.
 - Never two full-screen graphics back-to-back: at least **2 real-media scenes** between infographics.
-- 4-6s cut rhythm (hard rail 2-8s); transition mix **70% snap / 20% cross-dissolve / 10% directional wipe**.
+- **4-6s cut rhythm (hard rail 2-8s)**; transition mix **70% snap / 20% cross-dissolve / 10% directional wipe**.
 - Every real-media beat carries a camera-literal `media_query` **plus 2–3 ordered `fallback_queries`**.
 `GOMOTION_ROUTING_STRICT=1` promotes archetype-drift warnings (a map beat rendered as stock footage, a physical beat rendered as a full-screen card) into hard failures.
 
 ## Monetization-Safe Media, Camera-Literal Queries & Video Quota (mandatory for every fetch)
 - License filter: only Pexels API, Pixabay API, or Wikimedia Commons where license is `Public domain`, `CC0`, `CC-BY-3.0`, or `CC-BY-4.0`. Reject `CC-BY-SA`, `NC`, `ND`, `All Rights Reserved`, and watermarked stock domains.
 - Attribution: every selected asset must record license + author + source URL; `scripts/cloud_pipeline.py` writes `ATTRIBUTION.txt` (repo root and `out/`) and the cloud run publishes it as an artifact.
-- **Camera-literal query rule:** every `media_query` in `project/manifest.json` must name a concrete, filmable subject/location (`"kuala lumpur government building"`, `"modern waterfront apartment towers"`, `"johor coastline aerial"`, `"coastal cliff waves"`, `"concrete rebar construction"`, `"suburban house"`, `"wildfire burn scar"`), never an abstract concept (`"policy uncertainty"`, `"market sentiment"`, `"business-model flaw"`). **Banned abstract search terms:** `RED TAGS`, `LEGAL TRAP`, `INSURANCE TRAP`, `MASTER PLAN`, `VERIFIED`, `ATTRIBUTED`, `ANALYSIS` — these never reach a stock API; `is_abstract_query()` rewrites them to concrete physical B-roll. 2–3 concrete nouns only; never full sentences.
-- **Mandatory per-scene `fallback_queries`:** every real-media scene carries 2–3 ordered fallbacks stepping from specific location + subject to broader visual-literal equivalents (e.g. `"kuala lumpur parliament building exterior"` → `"government building exterior"` → `"city skyline aerial"`). `ensure_query_contract` rewrites abstract primaries and fills the ladder automatically; `validate_routing` fails the render if a real-media beat has fewer than 2 usable fallbacks.
+- **Camera-literal query rule:** every `media_query` in `project/manifest.json` must name a concrete, filmable subject/location (`"industrial pressure vessel"`, `"cryogenic storage tank"`, `"shipyard crane"`, `"factory control room"`, `"subsea pipeline"`), never an abstract concept (`"logistics efficiency"`, `"engineering breakthrough"`, `"supply chain optimization"`). **Banned abstract search terms:** `RED TAGS`, `LEGAL TRAP`, `INSURANCE TRAP`, `MASTER PLAN`, `VERIFIED`, `ATTRIBUTED`, `ANALYSIS` — these never reach a stock API; `is_abstract_query()` rewrites them to concrete physical B-roll. 2–3 concrete nouns only; never full sentences.
+- **Mandatory per-scene `fallback_queries`:** every real-media scene carries 2–3 ordered fallbacks stepping from specific location + subject to broader visual-literal equivalents (e.g. `"cryogenic storage tank exterior"` → `"industrial tank facility"` → `"industrial plant exterior"`). `ensure_query_contract` rewrites abstract primaries and fills the ladder automatically; `validate_routing` fails the render if a real-media beat has fewer than 2 usable fallbacks.
 - Multi-candidate scoring (`fetch_media_smart` in `scripts/cloud_pipeline.py`): the **top 5 candidates per query** from Pexels, Pixabay and Wikimedia Commons **plus matching `project/assets/` local-archive files**, scored **before** download.
   - Landscape only (`width > height`) for the 16:9 canvas — portrait/square assets are rejected.
-  - Minimum HD width `1280px` (documented relaxed tier `960px` only when no HD candidate exists), plus subject matching against narration, `visual_subject`, `location`/`region` and query terms; series locations (Johor / Malaysia / Singapore / Forest City / Causeway) boosted.
+  - Minimum HD width `1280px` (documented relaxed tier `960px` only when no HD candidate exists), plus subject matching against narration, `visual_subject`, `location`/`region` and query terms; series locations boosted.
   - Hard rejects: space/NASA/astronaut/Mars, moon-landing/rocket-launch, anime/cartoon, watermarked domains, **wrong-country flags and foreign landmarks when a country/city is anchored** (Eiffel Tower, Big Ben, Statue of Liberty, Burj Khalifa, Tokyo Tower …), **clips tagged flower/animal/deer/tank/skyscraper/city**, and **generic abstract/crystal/particle loops on concrete place or infrastructure beats**.
   - Hard duplicate guard: an asset id, download URL or long title can never repeat **anywhere in the episode**; the previous-scene clip is always excluded.
   - Below-threshold scores trigger the ordered `fallback_queries` ladder + auto-generated camera-literal terms; the closest match is used only as a logged last resort so no scene goes blank.
@@ -152,9 +159,9 @@ Every render compresses `project/manifest.json` to `manifest_gz_b64` and dispatc
 5. **Delete the remote artifact** immediately via `gh api` so storage stays at 0 MB:
    ```
    # list artifact IDs
-   gh api /repos/jvis9999-droid/vd1/actions/artifacts
+   gh api /repos/jvis9999-droid/vd2/actions/artifacts
    # delete each artifact after download
-   gh api -X DELETE /repos/jvis9999-droid/vd1/actions/artifacts/<artifact_id>
+   gh api -X DELETE /repos/jvis9999-droid/vd2/actions/artifacts/<artifact_id>
    ```
 
 ## Cloud Render Progress Monitoring
@@ -168,14 +175,14 @@ After every `gh workflow run render.yml` (and whenever asked to "render 1080p"),
 2. Watch the run via a single **blocking** `gh run watch <run_id> --exit-status` command (15-minute shell timeout) until completion — never open GitHub in a browser, never poll in a loop. Prefer `.\scripts\watch_render3.ps1 <run-id> <project-slug>`.
 3. If the run fails, auto-fetch the failed job logs, apply fixes, re-trigger, and re-watch the new run.
 4. Once the run succeeds, download artifacts to `./out/<project-slug>/` via `gh run download <run_id> -D ./out/<project-slug>/ --clobber`, then move any stale root-level files into `out/<project-slug>/` (overwriting stale files).
-5. **Immediately delete the remote artifact** via `gh api -X DELETE /repos/jvis9999-droid/vd1/actions/artifacts/<artifact_id>` so storage stays at 0 MB.
+5. **Immediately delete the remote artifact** via `gh api -X DELETE /repos/jvis9999-droid/vd2/actions/artifacts/<artifact_id>` so storage stays at 0 MB.
 6. Report the local paths of the downloaded artifacts (and print clickable `file:///D:/vidrush%20documentary/out/<project-slug>/...` links).
 
 This keeps the entire trigger → watch → download → delete loop inside OpenCode, one blocking `gh run watch` at a time.
 
 ## Repo Hygiene & Blueprint
 - `reference/` and `out/` are in `.gitignore`; never commit downloaded media or renders.
-- Save a complete `project/manifest_template.json` demonstrating all 7 archetypes (including `beacon` and `route` maps + `ActorNodeBoard`).
+- Save a complete `project/manifest_template.json` demonstrating all 10 archetypes (including `beacon` and `route` maps + `ActorNodeBoard`).
 - Future episodes ONLY edit `project/manifest.json`; `remotion-template/` is the frozen engine.
 
 ## AUTONOMOUS 360p -> qa_grid.jpg VISION SELF-AUDIT LOOP (never manual re-prompting)
@@ -205,5 +212,5 @@ Each pass MUST:
 ## Git credentials (avoid the account-selector popup)
 - `GITHUB_TOKEN` is **not** in `.env`; it comes from Git Credential Manager. To stop Windows Git Credential Manager popups on push:
   - `git config credential.helper ""` (locally, disables the popup)
-  - `git remote set-url origin https://jvis9999-droid:${GITHUB_TOKEN}@github.com/jvis9999-droid/vd1.git` (embed the PAT in the remote URL)
+  - `git remote set-url origin https://jvis9999-droid:${GITHUB_TOKEN}@github.com/jvis9999-droid/vd2.git` (embed the PAT in the remote URL)
 - When cloning fresh repos, add the same rule: disable `credential.helper` and embed the PAT in the origin URL so `gh`/`git` never prompts interactively on headless runners.
