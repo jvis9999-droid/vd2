@@ -71,7 +71,7 @@ See `STYLE_BLUEPRINT.md` for the complete aesthetic spec (Deep Obsidian `#0B0E14
 
 **Typography & Multi-Language HUD:** Bold geometric sans-serif (`Inter` / `Montserrat`) with `font-variant-numeric: tabular-nums`. Zero continuous bottom captions—use minimal universal numeric badges (`28 d`, `300 m`, `31 bar`, `4°C`, `98% He / 2% O2`), date stamps (`14.12.2013`), and map pins only.
 
-**Pacing & Audio:** 4–6 second scene cuts (~220–250 scenes per 22-minute episode), `-24 dB` ambient bed, `-18 dB` mechanical foley SFX, uncontracted spoken English narration (`en-US-AndrewMultilingualNeural` at `rate="-4%"`).
+**Pacing & Audio:** 4–6 second scene cuts (~220–250 scenes per 21–22 minute episode), `-24 dB` ambient bed, `-18 dB` mechanical foley SFX, uncontracted spoken English narration (`en-US-AndrewMultilingualNeural` at `rate="-4%"`). **Buffer Rule:** buffer every 2–3 real media scenes with a cutaway diagram (`XRayFlowCutaway`, `MultiStageCycleDiagram`, `ScaleComparisonOverlay`), a MapLibre map (`SilhouetteTerritoryMap`), or a numeric callout (`PunchInStatCounter`).
 
 HUD engine (`remotion-template/src/`) — frozen during production except template upgrades:
 - 10 archetypes: `SilhouetteTerritoryMap` (MapLibre/d3-geo accurate maps), `PunchInStatCounter`, `TranslucentZoneOverlay`, `ThesisStatementCard`, `ActorNodeBoard`, `SplitChecklistPanel`, `TelemetryCurveAndGauge`, `ScaleComparisonOverlay`, `XRayFlowCutaway`, `MultiStageCycleDiagram`.
@@ -79,6 +79,27 @@ HUD engine (`remotion-template/src/`) — frozen during production except templa
 - Real-video rule: fetch `.webm`/`.mp4` from Wikimedia/Pexels/Pixabay, transcode to H.264 30fps via `ffmpeg` for Remotion `<OffthreadVideo>`.
 - Thumbnail: cloud-rendered `1280x720` `THUMBNAIL.png` (`BREAKING [LOCATION]` badge, 2-line headline).
 - Audio: `edge-tts` + `-24 dB` dark ambient + `-18 dB` transition SFX mix.
+
+## EXTREME LOGISTICS & FAST-ITERATION RULES
+
+### Media Ratio & Pacing
+- **75% Real Media** (archival/public-domain/stock clips with Ken Burns) and **25% Motion Graphics & X-Ray Cutaways**.
+- **Cut every 4–6 seconds** (~220–250 scenes across 36,482 frames).
+- **Buffer every 2–3 real media scenes** with a cutaway diagram (`XRayFlowCutaway`, `MultiStageCycleDiagram`, `ScaleComparisonOverlay`), a MapLibre map (`SilhouetteTerritoryMap`), or a numeric callout (`PunchInStatCounter`).
+
+### Multi-Language Minimal-Text HUD
+- **Zero continuous bottom karaoke captions.**
+- Use only universal **numeric badges** (`28 d`, `300 m`, `31 bar`, `4°C`, `98% He / 2% O2`), **date stamps**, and **proper nouns / map pins** only.
+
+### Palette & Type
+- **Deep Obsidian** (`#0B0E14`), **Slate Glass** (`#131822`), **Electric Cyan** (`#00D2FF`), **Crisp White** (`#F8FAFC`), **Safety Amber** (`#F59E0B`) / **Safety Red** (`#FF4D4D`).
+- Geometric sans-serif (`Inter` / `Montserrat`) with `font-variant-numeric: tabular-nums`.
+
+### Fast Alteration & Partial Render Guardrails
+- **Never regenerate `voiceover.mp3`** when fixing visual scenes.
+- Patch **only visual fields** (`media_path`, `overlay`, `camera_motion`) on specific `scene_id` entries via `Edit` — never touch `start_frame`/`end_frame` or rewrite untouched scenes.
+- Support **single-frame PNG still checks**: `npx remotion still MainVideo out/check.png --frame=<FRAME> --scale=0.5`
+- Support **partial cloud slice renders**: `--frames=<START>-<END>` (dispatched via `render.yml` `frames` input).
 
 ## EDITORIAL SCENE-ROUTING JUDGMENT (beat -> visual archetype, before any media)
 `scripts/editorial_routing.py` classifies **every narration beat before media selection**. `scripts/cloud_pipeline.py prepare` runs `enforce_routing_rules()` first and refuses to render a manifest that breaks the contract.
@@ -99,6 +120,7 @@ Enforced invariants (`enforce_routing_rules`, hard failure):
 - Real media >= 75% of runtime; full-screen graphics <= 25% by runtime **and** by scene count.
 - Map runtime 8-22% of runtime (target ~15%); a geographic beat may not render as a generic stock clip.
 - Never two full-screen graphics back-to-back: at least **2 real-media scenes** between infographics.
+- **Buffer every 2–3 real media scenes** with a cutaway diagram (`XRayFlowCutaway`, `MultiStageCycleDiagram`, `ScaleComparisonOverlay`), a MapLibre map (`SilhouetteTerritoryMap`), or a numeric callout (`PunchInStatCounter`).
 - **4-6s cut rhythm (hard rail 2-8s)**; transition mix **70% snap / 20% cross-dissolve / 10% directional wipe**.
 - Every real-media beat carries a camera-literal `media_query` **plus 2–3 ordered `fallback_queries`**.
 `GOMOTION_ROUTING_STRICT=1` promotes archetype-drift warnings (a map beat rendered as stock footage, a physical beat rendered as a full-screen card) into hard failures.
@@ -208,6 +230,13 @@ Each pass MUST:
 - `approve` (draft): `python scripts/qa_self_audit.py run` — dispatch 360p, block on `gh run watch`, download artifacts to `./out/<project-slug>/`, delete remote artifacts, then run the vision self-audit and auto-repair loop (up to 3 passes). Load `GH_TOKEN` before every `gh` call.
 - `final` / `render 1080p`: `python scripts/qa_self_audit.py promote` — refused unless the last 360p `qa_grid.jpg` audit was clean; otherwise identical watch → download → delete flow with `quality=1080p` into `out/<project-slug>/`.
 - Raw fallback (only if the script is unavailable): load `GH_TOKEN` from `.env` (or `git remote -v`), then `gh workflow run render.yml -f manifest_gz_b64="$(gzip -c project/manifest.json | base64 -w0)" -f quality=360p`, block on `gh run watch <run_id> --exit-status`, download all four artifacts into `out/<project-slug>/`, delete them via `gh api`, and run the audit loop before any 1080p promotion.
+
+## Fast Alteration & Partial Render Guardrails
+
+- **Never regenerate `voiceover.mp3` when fixing visual scenes.** Patch only visual fields (`media_path`, `overlay`, `camera_motion`) on specific `scene_id` entries via `Edit` without touching `start_frame`/`end_frame` or rewriting untouched scenes.
+- **Never run full local `.mp4` renders on Windows.** Use single-frame PNG still checks (`npx remotion still MainVideo out/check.png --frame=<FRAME> --scale=0.5`) and partial cloud slice renders (`--frames=<START>-<END>`) for fast spot-fixes.
+- Partial frame-range renders are dispatched via `render.yml` with an optional `frames` input (e.g. `5700-5880`). When `frames` is blank, the full timeline renders by default.
+- All scene audio/timing (`startFrame`, `end_frame`, `durationInFrames`) remains frozen during visual-only patches; only visual fields are re-rendered.
 
 ## Git credentials (avoid the account-selector popup)
 - `GITHUB_TOKEN` is **not** in `.env`; it comes from Git Credential Manager. To stop Windows Git Credential Manager popups on push:

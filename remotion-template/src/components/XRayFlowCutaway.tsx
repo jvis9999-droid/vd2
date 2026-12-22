@@ -25,7 +25,7 @@ type Props = {
   duration?: number;
 };
 
-const arrowColor = (c: "cyan" | "amber") => (c === "amber" ? brand.danger.replace("#FB7185", "#F59E0B") : brand.cyan);
+const arrowColor = (c: "cyan" | "amber") => (c === "amber" ? brand.amber : brand.cyan);
 
 export const XRayFlowCutaway = ({
   title = "X-RAY FLOW CUTAWAY",
@@ -36,8 +36,8 @@ export const XRayFlowCutaway = ({
   const frame = useCurrentFrame();
   const reveal = interpolate(frame, [0, duration], [0, 1], clamp);
 
-  // Safety amber fallback for the danger brand color mapping
-  const AMBER = "#F59E0B";
+  // Safety amber for warn-state hotspots
+  const AMBER = brand.amber;
 
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: brand.obsidian, color: brand.white, fontFamily: brand.font }}>

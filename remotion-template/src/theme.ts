@@ -6,7 +6,8 @@ export const brand = {
   slate: "#202938",
   muted: "#94A3B8",
   grid: "rgba(0,210,255,0.075)",
-  danger: "#FB7185",
+  amber: "#F59E0B",
+  danger: "#FF4D4D",
   font: "Inter, Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif",
 } as const;
 

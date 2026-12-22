@@ -14,6 +14,10 @@ on:
         options:
           - '360p'
           - '1080p'
+      frames:
+        description: 'optional frame range (e.g. 5700-5880). When blank, the full timeline renders.'
+        required: false
+        default: ''
 
 concurrency:
   group: render-${{ github.ref }}
@@ -308,12 +312,22 @@ jobs:
           # Use a unique entrypoint path each render to bypass path-based cache keys
           TS=$(date +%s%N)
           cp src/index.ts "src/render_entry_${TS}.ts"
-          # Compute frame range robustly from the per-chunk range file written at prepare time
-          RANGE_JSON='../build/chunk_range.json'
-          if [ ! -f "$RANGE_JSON" ]; then echo "ERROR: $RANGE_JSON not found"; exit 1; fi
-          START=$(python -c "import json; print(json.load(open('$RANGE_JSON'))['startFrame'])")
-          END=$(python -c "import json; print(json.load(open('$RANGE_JSON'))['endFrame'])")
-          echo "Rendering frames ${START}-${END}"
+          # Determine frame range: use the optional `frames` input when provided
+          # (e.g. 5700-5880 for fast spot-fixes), otherwise fall back to the
+          # per-chunk range computed during prepare.
+          FRAMES_INPUT="${{ inputs.frames }}"
+          if [ -n "$FRAMES_INPUT" ]; then
+            START="${FRAMES_INPUT%%-*}"
+            END="${FRAMES_INPUT##*-}"
+            echo "Rendering frames ${START}-${END} (from frames input)"
+          else
+            # Compute frame range robustly from the per-chunk range file written at prepare time
+            RANGE_JSON='../build/chunk_range.json'
+            if [ ! -f "$RANGE_JSON" ]; then echo "ERROR: $RANGE_JSON not found"; exit 1; fi
+            START=$(python -c "import json; print(json.load(open('$RANGE_JSON'))['startFrame'])")
+            END=$(python -c "import json; print(json.load(open('$RANGE_JSON'))['endFrame'])")
+            echo "Rendering frames ${START}-${END} (chunk range)"
+          fi
           [ -n "$START" ] && [ -n "$END" ] || { echo "ERROR: empty START/END"; exit 1; }
           [ "$START" -eq "$START" ] 2>/dev/null && [ "$END" -eq "$END" ] 2>/dev/null || { echo "ERROR: START/END not integers"; exit 1; }
           # Remotion CLI renders the video directly to build/chunk_N.mp4

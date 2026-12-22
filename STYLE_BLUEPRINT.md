@@ -93,11 +93,12 @@ All templates in `remotion-template/src/` with the new palette:
 
 - Canvas `1920x1080 @ 30fps`.
 - Labels `>= 36px`, stat numbers `>= 56px`, thesis punchlines `>= 72px`.
-- Mix: **75% real photos/videos** / **25% motion graphics**. Every `"type": "broll"` scene downloads actual `.mp4` video.
-- Cut cadence: **4–6 second scene cuts** (~220–250 scenes per 22-minute episode).
+- Mix: **75% Real Media** (archival/public-domain/stock clips with Ken Burns) / **25% Motion Graphics & X-Ray Cutaways**. Every `"type": "broll"` scene downloads actual `.mp4` video.
+- Cut cadence: **4–6 second scene cuts** (~220–250 scenes across 36,482 frames).
+- **Buffer every 2–3 real media scenes** with a cutaway diagram (`XRayFlowCutaway`, `MultiStageCycleDiagram`, `ScaleComparisonOverlay`), a MapLibre map (`SilhouetteTerritoryMap`), or a numeric callout (`PunchInStatCounter`).
 - Cold open hook (scenes 1-3): shocking figure / contradiction, never a greeting.
 - Pattern interrupts every `45-60s`.
-- **Buffer Rule (enforced):** NEVER place two full-screen infographics back-to-back; require at least **2 real media scenes** between any two full-screen graphics.
+- **Buffer Rule (enhanced):** NEVER place two full-screen infographics back-to-back; require at least **2 real media scenes** between any two full-screen graphics. Additionally, **buffer every 2–3 real media scenes** with a cutaway diagram (`XRayFlowCutaway`, `MultiStageCycleDiagram`, `ScaleComparisonOverlay`), a MapLibre map (`SilhouetteTerritoryMap`), or a numeric callout (`PunchInStatCounter`).
 - **Media split (enforced):** real media >= 75% of runtime, full-screen graphics <= 25% by runtime **and** scene count.
 - **Location-First Rule (enforced):** Whenever narration introduces a new city, border, island, capital, or spatial relationship, insert a 4–5s `SilhouetteTerritoryMap` (`beacon` or `route`) to anchor geographically. Map runtime must stay between **8% and 22%** (target ~15%).
 - **Cut rhythm (enforced):** 4–6s average scenes (hard rail 2–8s), transition mix **70% snap / 20% cross-dissolve / 10% directional wipe**; `validate_routing` fails renders outside the mix.
@@ -148,5 +149,14 @@ For each scene the pipeline fetches the **top 8 candidates per query** from Pexe
 - 1080p promotion is blocked until a 360p audit returns zero mismatched panels; `qa_self_audit.py promote` enforces the gate and performs the same watch/download/delete cycle.
 
 ---
+
+---
+
+## 9. FAST ALTERATION & PARTIAL RENDER GUARDRAILS
+
+- **Never regenerate `voiceover.mp3` when fixing visual scenes.** Patch only visual fields (`media_path`, `overlay`, `camera_motion`) on specific `scene_id` entries via `Edit` without touching `start_frame`/`end_frame` or rewriting untouched scenes.
+- **Never run full local `.mp4` renders on Windows.** Use single-frame PNG still checks (`npx remotion still MainVideo out/check.png --frame=<FRAME> --scale=0.5`) and partial cloud slice renders (`--frames=<START>-<END>`) for fast spot-fixes.
+- Partial frame-range renders are dispatched via `render.yml` with an optional `frames` input (e.g. `5700-5880`). When `frames` is blank, the full timeline renders by default.
+- All scene audio/timing (`startFrame`, `end_frame`, `durationInFrames`) remains frozen during visual-only patches; only visual fields are re-rendered.
 
 **Build id:** Extreme Logistics & Engineering Documentary v1 (HUD telemetry + autonomous QA) — `project/manifest.json` is the single source of truth; no `.tsx` edits during production; render 100% via GitHub Actions (`./out/`).
