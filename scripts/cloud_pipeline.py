@@ -1176,12 +1176,29 @@ def fetch_one_scene(index, scene, used_ids, used_urls, used_titles):
     Returns (index, scene) with media fields populated, or raises on failure.
     Dedup state is mutated under _DOWNLOAD_LOCK so parallel workers never
     reuse the same asset.
+
+    If the scene already has a valid local media file (media field pointing to
+    an existing file >1KB in remotion-template/public/), the remote fetch is
+    skipped entirely — zero Wikimedia/Pexels API calls, no HTTP 429 risk.
     """
     if scene.get("component") in FULLSCREEN_GRAPHICS or scene.get("media_type") == "graphic":
         scene["media"] = ""
         scene["media_type"] = "graphic"
         scene["media_source"] = "ORIGINAL VECTOR / STUDIO"
         return index, scene
+
+    # Skip remote fetch when the scene already has a valid local media file.
+    existing_media = str(scene.get("media") or "").strip()
+    if existing_media:
+        media_path = ROOT / "remotion-template" / "public" / existing_media.replace("\\", "/")
+        if media_path.is_file() and media_path.stat().st_size > 1000:
+            log(
+                f"Scene {index}: local media already present ({existing_media}), "
+                f"skipping remote fetch"
+            )
+            scene.setdefault("media_source", "LOCAL ARCHIVE")
+            scene.setdefault("asset_id", f"local_{index:03d}")
+            return index, scene
 
     requested_video = (
         scene.get("media_kind") == "video"
@@ -1518,11 +1535,28 @@ def prepare(api_keys=None, frames=None):
 
     # b) Fetch licensed real media with multi-candidate scoring. Missing media
     #    fails loudly instead of producing irrelevant wireframes or blanks.
-    log("Fetching dynamic real media for all scenes (scored candidates)")
-    try:
-        fetch_media_smart(scenes)
-    except Exception as e:
-        raise RuntimeError(f"Real-media fetch failed; refusing a blank/procedural render: {e}") from e
+    #    When ALL real-media scenes already have valid local files in
+    #    remotion-template/public/, the entire remote fetch step is skipped —
+    #    zero Wikimedia/Pexels/Pixabay API calls, no HTTP 429 risk.
+    scenes_needing_remote = [
+        (i, s) for i, s in enumerate(scenes, 1)
+        if not (
+            s.get("component") in FULLSCREEN_GRAPHICS
+            or s.get("media_type") == "graphic"
+        ) and not (
+            str(s.get("media") or "").strip()
+            and (ROOT / "remotion-template" / "public" / str(s["media"]).replace("\\", "/")).is_file()
+            and (ROOT / "remotion-template" / "public" / str(s["media"]).replace("\\", "/")).stat().st_size > 1000
+        )
+    ]
+    if not scenes_needing_remote:
+        log("All real-media scenes already have valid local files — skipping remote media fetch entirely")
+    else:
+        log(f"Fetching dynamic real media for {len(scenes_needing_remote)} scenes needing remote fetch")
+        try:
+            fetch_media_smart(scenes)
+        except Exception as e:
+            raise RuntimeError(f"Real-media fetch failed; refusing a blank/procedural render: {e}") from e
 
     # Point the thumbnail at a real available STILL image so the 1280x720 still
     # never 404s and never hands an .mp4 to Remotion's <Img> (scene 1 is often a

@@ -146,10 +146,11 @@ jobs:
 
       - name: Stage synced manifest, generated scene data, and media
         run: |
-          mkdir -p public/_meta public/media
+          mkdir -p public/_meta public/media public/assets
           cp build/synced_manifest.json public/_meta/synced_manifest.json
           cp remotion-template/src/manifest-data.ts public/_meta/manifest-data.ts
           cp -r remotion-template/public/media/. public/media/
+          cp -r remotion-template/public/assets/. public/assets/ 2>/dev/null || true
           test -s public/_meta/manifest-data.ts
 
       - name: Upload prepared bundle (public/ with synced manifest + media + assets)
