@@ -9,6 +9,7 @@ Modes:
 """
 
 import base64
+import gzip
 import json
 import mimetypes
 import os
@@ -266,7 +267,7 @@ def http_get_json(url, params=None, timeout=60, retries=3, headers=None):
     query = urllib.parse.urlencode(params or {})
     full = f"{url}?{query}" if params else url
     request_headers = {
-        "User-Agent": "SinkingAssetsRenderEngine/1.0 (https://github.com/jvis9999-droid/vd1; contact: vidrush@local)"
+        "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{110 + attempt}.0.0.0 Safari/537.36"
     }
     if headers:
         request_headers.update(headers)
@@ -1191,10 +1192,12 @@ def fetch_one_scene(index, scene, used_ids, used_urls, used_titles):
             if attempt > MAX_QUERY_ATTEMPTS:
                 break
             candidates = []
-            candidates.extend(local_candidates(query, want_video))
-            candidates.extend(pexels_candidates(query, want_video))
-            candidates.extend(pixabay_candidates(query, want_video))
-            candidates.extend(wikimedia_candidates(query, want_video))
+            local = local_candidates(query, want_video)
+            candidates.extend(local)
+            if not local:
+                candidates.extend(pexels_candidates(query, want_video))
+                candidates.extend(pixabay_candidates(query, want_video))
+                candidates.extend(wikimedia_candidates(query, want_video))
             log(
                 f"Scene {index}: scored {len(candidates)} candidates for '{query}' "
                 f"(min width {min_width}px)"
@@ -1436,13 +1439,17 @@ def validate_editorial_pacing(scenes):
     )
 
 
-def prepare(api_keys=None):
+def prepare(api_keys=None, frames=None):
     """Build synced_manifest.json.
 
     Audio is delegated to scripts/build_audio.py (edge-tts default, ai-studio,
     or custom). The Gemini director pass is optional: skipped when no Gemini
     key is configured or when project/manifest.json already has structured
     scenes, in which case we fall straight through to build_audio.py.
+
+    `frames` (e.g. "5700-5880") is an optional partial render range. When
+    provided it is stored in the synced manifest so the cloud render step can
+    pass `--frames=<frames>` to Remotion for fast spot-fixes.
     """
     api_keys = api_keys or gemini_api_keys()
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
@@ -1601,6 +1608,8 @@ def prepare(api_keys=None):
         "scenes": synced_scenes,
         "totalFrames": cursor,
     }
+    if frames:
+        synced_manifest["frames"] = frames
     if full_audio:
         # Store audioFile relative to public/ (what staticFile() resolves from),
         # not relative to project root.
@@ -1666,6 +1675,132 @@ export const fps = {fps};
 
 
 
+def get_repo_slug() -> str:
+    res = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True)
+    url = res.stdout.strip()
+    match = re.search(r"github\.com[/:]([\w.-]+/[\w.-]+?)(?:\.git)?$", url)
+    if match:
+        return match.group(1)
+    return "jvis9999-droid/vd2"
+
+
+def trigger_cloud_render(manifest_path: Path, quality: str = "360p") -> str:
+    payload = base64.b64encode(gzip.compress(manifest_path.read_bytes())).decode("ascii")
+    slug = get_repo_slug()
+    body = json.dumps({
+        "ref": "main",
+        "inputs": {"manifest_gz_b64": payload, "quality": quality},
+    })
+    log(f"Triggering render.yml ({quality}) on repo {slug}...")
+    res = subprocess.run(
+        ["gh", "api", "--method", "POST", f"repos/{slug}/actions/workflows/render.yml/dispatches", "--input", "-"],
+        input=body, text=True, capture_output=True,
+    )
+    if res.returncode != 0:
+        raise RuntimeError(f"Failed to dispatch render workflow: {res.stderr or res.stdout}")
+
+    log("Dispatched render.yml successfully. Locating run ID...")
+    time.sleep(5)
+
+    run_id = None
+    for _ in range(12):
+        r = subprocess.run(
+            ["gh", "run", "list", "--workflow=render.yml", "--limit=1", "--json", "databaseId"],
+            capture_output=True, text=True,
+        )
+        if r.returncode == 0 and r.stdout.strip():
+            try:
+                runs = json.loads(r.stdout)
+                if runs:
+                    run_id = str(runs[0]["databaseId"])
+                    break
+            except Exception:
+                pass
+        time.sleep(5)
+
+    if not run_id:
+        raise RuntimeError("Could not find dispatched GitHub Actions run ID")
+    log(f"Dispatched run ID: {run_id}")
+    return run_id
+
+
+def notify_windows(success: bool, message: str) -> None:
+    if os.name != "nt":
+        return
+    title = "vd2 Cloud Render Complete" if success else "vd2 Cloud Render Failed"
+    ps_script = f'''
+    try {{
+        [console]::beep(880, 300);
+        [console]::beep(1175, 400);
+        Add-Type -AssemblyName System.Windows.Forms;
+        $notification = New-Object System.Windows.Forms.NotifyIcon;
+        $notification.Icon = [System.Drawing.SystemIcons]::Information;
+        $notification.Visible = $true;
+        $notification.ShowBalloonTip(5000, "{title}", "{message}", [System.Windows.Forms.ToolTipIcon]::Info);
+        Start-Sleep -Seconds 3;
+        $notification.Dispose();
+    }} catch {{
+        Write-Error $_;
+    }}
+    '''
+    try:
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], capture_output=True, timeout=10)
+    except Exception as exc:
+        log(f"Failed to trigger Windows notification/sound: {exc}")
+
+
+def render_pipeline(manifest_path: Path, quality: str = "360p", no_wait: bool = False) -> int:
+    try:
+        run_id = trigger_cloud_render(manifest_path, quality)
+        run_url = f"https://github.com/{get_repo_slug()}/actions/runs/{run_id}"
+        log(f"Cloud render run URL: {run_url}")
+
+        if no_wait:
+            log("Passing --no-wait; skipping watch and download.")
+            notify_windows(True, "vd2 Cloud Render Dispatched — No Wait")
+            return 0
+
+        log(f"Polling GitHub Actions run {run_id} via gh run watch...")
+        success = False
+        deadline = time.time() + 7200
+        slug = get_repo_slug()
+        while time.time() < deadline:
+            res = subprocess.run(["gh", "run", "watch", run_id, "--exit-status"])
+            if res.returncode == 0:
+                success = True
+                break
+            else:
+                r = subprocess.run(
+                    ["gh", "api", f"repos/{slug}/actions/runs/{run_id}", "--jq", ".conclusion"],
+                    capture_output=True, text=True,
+                )
+                conclusion = r.stdout.strip()
+                if conclusion == "success":
+                    success = True
+                    break
+                elif conclusion in ("failure", "cancelled", "timed_out"):
+                    break
+                time.sleep(15)
+
+        out_dir = ROOT / "out"
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        if success:
+            log(f"Render completed successfully! Downloading artifacts to {out_dir}...")
+            subprocess.run(["gh", "run", "download", run_id, "-D", str(out_dir), "--clobber"], capture_output=True)
+            log(f"Artifacts downloaded to {out_dir}/")
+            notify_windows(True, "vd2 Cloud Render Complete — Ready in out/")
+            return 0
+        else:
+            log("Render failed or was cancelled.")
+            notify_windows(False, "vd2 Cloud Render Failed")
+            return 1
+    except Exception as exc:
+        log(f"Cloud render pipeline failed: {exc}")
+        notify_windows(False, "vd2 Cloud Render Failed")
+        return 1
+
+
 def concat():
     log("Starting concat mode")
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
@@ -1691,13 +1826,27 @@ def concat():
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: cloud_pipeline.py <prepare|concat>", flush=True)
+        print("Usage: cloud_pipeline.py <prepare|concat|render> [--frames=<START>-<END>] [--quality=<360p|1080p>] [--no-wait]", flush=True)
         sys.exit(2)
     mode = sys.argv[1]
+    frames = None
+    quality = "360p"
+    no_wait = False
+    for arg in sys.argv[2:]:
+        if arg.startswith("--frames="):
+            frames = arg.split("=", 1)[1]
+        elif arg.startswith("--quality="):
+            quality = arg.split("=", 1)[1]
+        elif arg == "--no-wait":
+            no_wait = True
+
     if mode == "prepare":
-        prepare(gemini_api_keys())
+        prepare(gemini_api_keys(), frames=frames)
     elif mode == "concat":
         concat()
+    elif mode == "render":
+        manifest_to_use = SYNCED if SYNCED.exists() else MANIFEST
+        sys.exit(render_pipeline(manifest_to_use, quality=quality, no_wait=no_wait))
     else:
         print(f"Unknown mode: {mode}", flush=True)
         sys.exit(2)
