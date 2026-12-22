@@ -1205,7 +1205,6 @@ def fetch_one_scene(index, scene, used_ids, used_urls, used_titles):
             if not local:
                 candidates.extend(pexels_candidates(query, want_video))
                 candidates.extend(pixabay_candidates(query, want_video))
-                candidates.extend(wikimedia_candidates(query, want_video))
             log(
                 f"Scene {index}: scored {len(candidates)} candidates for '{query}' "
                 f"(min width {min_width}px)"
