@@ -274,9 +274,8 @@ def fetch_media_for_scene(scene, index, want_video, previous_media_id=None):
     all_candidates = []
 
     def try_wikimedia(q, is_video_search=False):
-        if is_video_search:
-            return wikimedia_video_asset(q, index)
-        return wikimedia_asset(q, index, landmark=landmark)
+        # Disabled Wikimedia to prevent HTTP 429 rate limits.
+        return None
 
     def try_providers(q, prefer_video):
         for provider in (pexels_asset, pixabay_asset):
@@ -486,57 +485,8 @@ def is_watermarked_domain(url):
 
 
 def wikimedia_asset(query, index, landmark=False):
-    try:
-        results = request_json(WIKIMEDIA_API, {
-            "action": "query", "list": "search", "srsearch": query,
-            "srnamespace": 6, "srlimit": 8, "format": "json",
-        }).get("query", {}).get("search", [])
-        landmark_terms = ("johor", "malaysia", "forest city", "causeway", "singapore")
-        titles = [
-            result["title"] for result in results
-            if result.get("title")
-            and not wikimedia_blocked(json.dumps(result, ensure_ascii=False))
-            and (not landmark or sum(term in result["title"].lower() for term in landmark_terms) >= 2)
-        ]
-        if not titles:
-            return None
-        pages = request_json(WIKIMEDIA_API, {
-            "action": "query", "titles": "|".join(titles), "prop": "imageinfo",
-            "iiprop": "url|size|extmetadata", "iiurlwidth": 1600, "format": "json",
-        }).get("query", {}).get("pages", {}).values()
-        candidates = []
-        for page in pages:
-            for info in page.get("imageinfo", []):
-                metadata = info.get("extmetadata", {})
-                relevance_text = json.dumps(
-                    {"title": page.get("title", ""), "metadata": metadata}, ensure_ascii=False,
-                )
-                if wikimedia_blocked(relevance_text):
-                    continue
-                license_name = metadata.get("LicenseShortName", {}).get("value", "")
-                if not license_allowed(license_name):
-                    continue
-                if info.get("width", 0) >= 960 and info.get("height", 0) > 0 and info["width"] >= info["height"]:
-                    candidates.append((info, page.get("title", "COMMONS"), license_name))
-        if not candidates:
-            return None
-        info, title, license_name = max(candidates, key=lambda item: item[0].get("width", 0))
-        url = info.get("thumburl") or info.get("url")
-        raw, content_type = request_bytes(url)
-        if len(raw) < 4096:
-            return None
-        extension = image_extension(content_type, url)
-        destination = MEDIA_DIR / f"scene_{index:02d}{extension}"
-        destination.write_bytes(raw)
-        clean_title = title.removeprefix("File:")[:86]
-        return {
-            "media": f"media/{destination.name}", "media_type": "photo",
-            "media_source": f"WIKIMEDIA COMMONS / {license_name.upper()} / {clean_title}",
-            "asset_id": f"wikimedia_{clean_title}",
-        }
-    except Exception as exc:
-        log(f"Wikimedia '{query}' unavailable: {exc}")
-        return None
+    # Disabled Wikimedia to prevent HTTP 429 rate limits.
+    return None
 
 
 def pexels_asset(query, index, want_video):
@@ -634,52 +584,8 @@ def pixabay_asset(query, index, want_video):
 
 def wikimedia_video_asset(query, index):
     """Zero-key Wikimedia Commons video search (filetype:video) for .webm/.mp4 clips."""
-    try:
-        results = request_json(WIKIMEDIA_API, {
-            "action": "query", "list": "search", "srsearch": f"{query} filetype:video",
-            "srnamespace": 6, "srlimit": 8, "format": "json",
-        }).get("query", {}).get("search", [])
-        titles = [
-            result["title"] for result in results
-            if result.get("title") and not wikimedia_blocked(json.dumps(result, ensure_ascii=False))
-        ]
-        if not titles:
-            return None
-        pages = request_json(WIKIMEDIA_API, {
-            "action": "query", "titles": "|".join(titles), "prop": "imageinfo",
-            "iiprop": "url|size|extmetadata", "iiurlwidth": 1600, "format": "json",
-        }).get("query", {}).get("pages", {}).values()
-        candidates = []
-        for page in pages:
-            for info in page.get("imageinfo", []):
-                url = (info.get("thumburl") or info.get("url") or "").lower()
-                if not url.endswith((".webm", ".mp4", ".ogg", ".ogv")):
-                    continue
-                metadata = info.get("extmetadata", {})
-                license_name = metadata.get("LicenseShortName", {}).get("value", "")
-                if not license_allowed(license_name):
-                    continue
-                if info.get("width", 0) >= 640 and info.get("height", 0) > 0:
-                    candidates.append((info, page.get("title", "COMMONS"), license_name))
-        if not candidates:
-            return None
-        info, title, license_name = max(candidates, key=lambda item: item[0].get("width", 0))
-        url = info.get("thumburl") or info.get("url")
-        raw, _ = request_bytes(url, timeout=180)
-        if len(raw) < 4096:
-            return None
-        ext = ".webm" if url.lower().endswith(".webm") else ".mp4"
-        destination = MEDIA_DIR / f"scene_{index:02d}{ext}"
-        destination.write_bytes(raw)
-        clean_title = title.removeprefix("File:")[:86]
-        return {
-            "media": f"media/{destination.name}", "media_type": "video",
-            "media_source": f"WIKIMEDIA COMMONS VIDEO / {license_name.upper()} / {clean_title}",
-            "asset_id": f"wikimedia_video_{clean_title}",
-        }
-    except Exception as exc:
-        log(f"Wikimedia video '{query}' unavailable: {exc}")
-        return None
+    # Disabled Wikimedia to prevent HTTP 429 rate limits.
+    return None
 
 
 def archive_org_video_asset(query, index):
