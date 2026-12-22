@@ -266,13 +266,13 @@ def http_get_json(url, params=None, timeout=60, retries=3, headers=None):
     """GET JSON with retry-with-backoff on HTTP 429 (Wikimedia rate limiting)."""
     query = urllib.parse.urlencode(params or {})
     full = f"{url}?{query}" if params else url
-    request_headers = {
-        "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{110 + attempt}.0.0.0 Safari/537.36"
-    }
-    if headers:
-        request_headers.update(headers)
     last_err = None
     for attempt in range(retries):
+        request_headers = {
+            "User-Agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{110 + attempt}.0.0.0 Safari/537.36"
+        }
+        if headers:
+            request_headers.update(headers)
         req = urllib.request.Request(full, headers=request_headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -991,27 +991,35 @@ def probe_media_dimensions(path):
 
 def local_candidates(query, want_video, limit=CANDIDATES_PER_QUERY):
     """Turn matching files in project/assets/ into scored media candidates."""
-    if not PROJECT_ASSETS.exists():
-        return []
-    query_tokens = media_tokens(query)
     found = []
-    for path in sorted(PROJECT_ASSETS.iterdir()):
-        if not path.is_file():
-            continue
-        suffix = path.suffix.lower()
-        if suffix not in IMAGE_SUFFIXES + VIDEO_SUFFIXES:
-            continue
-        is_video = suffix in VIDEO_SUFFIXES
-        if want_video and not is_video:
-            continue
-        if query_tokens and not (media_tokens(path.stem) & query_tokens):
-            continue
-        width, height = probe_media_dimensions(path)
-        found.append(_candidate(
-            "LOCAL ARCHIVE", "Local Archive", "vidrush archive", path.stem,
-            f"{path.stem} local archive {query}", width, height, is_video,
-            f"local_{path.name}", str(path), str(path),
-        ))
+    # Check both project assets and the existing media folder
+    search_paths = []
+    if PROJECT_ASSETS.exists():
+        search_paths.append(PROJECT_ASSETS)
+    if MEDIA_DIR.exists():
+        search_paths.append(MEDIA_DIR)
+        
+    query_tokens = media_tokens(query)
+    for folder in search_paths:
+        for path in sorted(folder.iterdir()):
+            if not path.is_file():
+                continue
+            suffix = path.suffix.lower()
+            if suffix not in IMAGE_SUFFIXES + VIDEO_SUFFIXES:
+                continue
+            is_video = suffix in VIDEO_SUFFIXES
+            if want_video and not is_video:
+                continue
+            if query_tokens and not (media_tokens(path.stem) & query_tokens):
+                continue
+            width, height = probe_media_dimensions(path)
+            found.append(_candidate(
+                "LOCAL ARCHIVE", "Local Archive", "vidrush archive", path.stem,
+                f"{path.stem} local archive {query}", width, height, is_video,
+                f"local_{path.name}", str(path), str(path),
+            ))
+            if len(found) >= limit:
+                break
         if len(found) >= limit:
             break
     return found
