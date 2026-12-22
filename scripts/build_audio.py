@@ -75,7 +75,8 @@ def episode_paths(episode):
     if episode:
         ep_dir = ROOT / "project" / episode
         return ep_dir / "manifest.json", ep_dir / "out", ep_dir
-    return ROOT / "project" / "manifest.json", ROOT / "public" / "assets", None
+    # Legacy layout
+    return ROOT / "project" / "manifest.json", ROOT / "public" / "assets", ROOT / "public" / "assets"
 
 
 def log(msg):
@@ -407,7 +408,7 @@ def build(manifest_path, assets_dir, out_dir, merge):
         f"({cursor/FPS:.1f}s @ {FPS}fps)")
 
     if merge and scene_mp3s:
-        merged = out_dir / "voiceover_preview.mp3"
+        merged = (out_dir or assets_dir) / "voiceover_preview.mp3"
         merge_audio(scene_mp3s, merged)
         total_dur = wav_duration(merged)
         log(f"voiceover_preview.mp3 total duration: {total_dur:.4f}s ({total_dur:.2f}s)")
