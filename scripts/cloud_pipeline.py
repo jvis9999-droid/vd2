@@ -1504,6 +1504,25 @@ def prepare(api_keys=None, frames=None):
         reason = "no Gemini API key configured" if not api_keys else "scenes already structured"
         log(f"Skipping Gemini director pass ({reason}); using local project/manifest.json scenes")
 
+    # Early skip: if ALL real-media scenes already have valid local files in
+    # remotion-template/public/, mark them and skip the entire remote fetch.
+    # This check runs BEFORE routing/normalization so we never touch scenes
+    # that are already complete.
+    all_media_present = True
+    for i, s in enumerate(scenes, 1):
+        if s.get("component") in FULLSCREEN_GRAPHICS or s.get("media_type") == "graphic":
+            continue
+        media = str(s.get("media") or "").strip()
+        if media:
+            media_path = ROOT / "remotion-template" / "public" / media.replace("\\", "/")
+            if media_path.is_file() and media_path.stat().st_size > 1000:
+                continue  # This scene is complete
+        all_media_present = False
+        break
+    
+    if all_media_present:
+        log("All real-media scenes already have valid local files — will skip remote media fetch")
+
     # Normalize editorial metadata, then enforce the master-template contract.
     scenes = apply_editorial_rules(manifest, scenes)
 
@@ -1538,21 +1557,10 @@ def prepare(api_keys=None, frames=None):
     #    When ALL real-media scenes already have valid local files in
     #    remotion-template/public/, the entire remote fetch step is skipped —
     #    zero Wikimedia/Pexels/Pixabay API calls, no HTTP 429 risk.
-    scenes_needing_remote = [
-        (i, s) for i, s in enumerate(scenes, 1)
-        if not (
-            s.get("component") in FULLSCREEN_GRAPHICS
-            or s.get("media_type") == "graphic"
-        ) and not (
-            str(s.get("media") or "").strip()
-            and (ROOT / "remotion-template" / "public" / str(s["media"]).replace("\\", "/")).is_file()
-            and (ROOT / "remotion-template" / "public" / str(s["media"]).replace("\\", "/")).stat().st_size > 1000
-        )
-    ]
-    if not scenes_needing_remote:
-        log("All real-media scenes already have valid local files — skipping remote media fetch entirely")
+    if all_media_present:
+        log("Skipping remote media fetch entirely — all scenes have local media")
     else:
-        log(f"Fetching dynamic real media for {len(scenes_needing_remote)} scenes needing remote fetch")
+        log("Some scenes need remote media fetch")
         try:
             fetch_media_smart(scenes)
         except Exception as e:
