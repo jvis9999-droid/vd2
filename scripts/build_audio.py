@@ -138,13 +138,17 @@ def tts_edge(text, out_mp3, out_vtt, voice=DEFAULT_VOICE, rate=DEFAULT_RATE, pit
     import edge_tts.exceptions as _e
 
     audio_chunks = []
+    # Attempt 1: Default voice. Attempt 2: Alternative voice. Attempt 3: Default voice again.
+    voices = [voice, "en-US-AvaMultilingualNeural", voice]
+    
     last_err = None
     for attempt in range(3):
         audio_chunks.clear()
-
+        current_voice = voices[attempt]
+        
         async def _run():
             communicate = edge_tts.Communicate(
-                narration_text(spoken_text(text)), voice, rate=rate, pitch=pitch
+                narration_text(spoken_text(text)), current_voice, rate=rate, pitch=pitch
             )
             async for event in communicate.stream():
                 if event["type"] == "audio":
@@ -154,9 +158,9 @@ def tts_edge(text, out_mp3, out_vtt, voice=DEFAULT_VOICE, rate=DEFAULT_RATE, pit
             asyncio.run(_run())
         except _e.ConnectionClosedBeforeAudio as e:
             last_err = e
-            log(f"edge-tts connection closed (attempt {attempt+1}/3), retrying")
+            log(f"edge-tts connection closed (attempt {attempt+1}/3) with voice {current_voice}, retrying")
             import time as _t
-            _t.sleep(2 * (attempt + 1))
+            _t.sleep(5 * (attempt + 1))
             continue
         except Exception as e:
             last_err = e
