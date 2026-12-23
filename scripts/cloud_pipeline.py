@@ -1188,6 +1188,7 @@ def fetch_one_scene(index, scene, used_ids, used_urls, used_titles):
         return index, scene
 
     # Skip remote fetch when the scene already has a valid local media file.
+    # Check this AFTER any routing/normalization that might have modified the scene.
     existing_media = str(scene.get("media") or "").strip()
     if existing_media:
         media_path = ROOT / "remotion-template" / "public" / existing_media.replace("\\", "/")
@@ -1604,53 +1605,99 @@ def prepare(api_keys=None, frames=None):
     # c) Audio generation via scripts/build_audio.py (edge-tts default).
     #    Generates public/assets/<scene-id>.mp3 + .vtt and updates
     #    project/manifest.json with audioFile, startFrame, durationInFrames.
-    log("Generating audio via scripts/build_audio.py")
-    build_audio = ROOT / "scripts" / "build_audio.py"
-    res = subprocess.run(
-        [sys.executable, str(build_audio)],
-        capture_output=True, text=True,
-    )
-    if res.stdout:
-        print(res.stdout, end="")
-    if res.returncode != 0:
-        print(res.stderr, end="")
-        raise RuntimeError(f"build_audio.py failed (exit {res.returncode})")
+    #    SKIP when remotion-template/public/assets/voiceover.mp3 already
+    #    exists: the full merged narration is pre-built, so we avoid re-running
+    #    edge-tts across all scenes (20+ min / timeouts).
+    def voiceover_prebuilt():
+        vo = ROOT / "remotion-template" / "public" / "assets" / "voiceover.mp3"
+        return vo.is_file() or os.environ.get("SKIP_TTS") == "1"
 
-    # Re-read the audio-synced manifest.
-    manifest = json.loads(MANIFEST.read_text())
-    synced_scenes = manifest.get("scenes", [])
-    if not synced_scenes:
-        raise RuntimeError("Audio sync produced no scenes; refusing to create a blank render")
-    cursor = int(manifest.get("totalFrames") or 0)
-    if cursor == 0 and synced_scenes:
-        cursor = sum(int(s.get("durationInFrames", 0)) for s in synced_scenes)
-    validate_editorial_pacing(synced_scenes)
-    report_editorial_metrics(synced_scenes)
-
-    # Concatenate all per-scene narration into a single full_narration.mp3
-    # so Remotion can play one continuous <Audio> track in sync with scenes.
-    audio_files = [ASSETS / f"{s.get('id', f'scene-{i+1}')}.mp3" for i, s in enumerate(synced_scenes)]
-    existing_audio = [str(a) for a in audio_files if a.exists()]
-    if existing_audio:
-        concat_list = BUILD_DIR / "audio_concat.txt"
-        with open(concat_list, "w") as f:
-            for af in existing_audio:
-                f.write(f"file '{af}'\n")
+    if voiceover_prebuilt():
+        VOICEOVER_MP3 = ROOT / "remotion-template" / "public" / "assets" / "voiceover.mp3"
+        if VOICEOVER_MP3.is_file():
+            log(f"Skipping build_audio.py — {VOICEOVER_MP3} already exists "
+                f"({VOICEOVER_MP3.stat().st_size} bytes); using pre-built voiceover.mp3")
+        else:
+            log("Skipping build_audio.py — SKIP_TTS=1; using pre-built voiceover.mp3")
+        # Make the pre-built merged narration available to the merge step.
         full_audio = ASSETS / "full_narration.mp3"
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-                "-i", str(concat_list), "-c", "copy", str(full_audio),
-            ],
-            check=True, capture_output=True,
-        )
-        log(f"Concatenated {len(existing_audio)} audio files -> {full_audio}")
-    else:
-        full_audio = None
-        log("No per-scene audio files found; skipping concatenation")
-
-    if full_audio:
+        if VOICEOVER_MP3.is_file():
+            if (not full_audio.exists()
+                    or full_audio.stat().st_size != VOICEOVER_MP3.stat().st_size):
+                shutil.copyfile(VOICEOVER_MP3, full_audio)
+                log(f"Copied {VOICEOVER_MP3.name} -> public/assets/full_narration.mp3 for merge step")
+        # Re-read manifest and recompute totalFrames from the pre-built voiceover.
+        manifest = json.loads(MANIFEST.read_text())
+        synced_scenes = manifest.get("scenes", [])
+        if not synced_scenes:
+            raise RuntimeError("Manifest has no scenes; refusing to create a blank render")
+        cursor = int(manifest.get("totalFrames") or 0)
+        if cursor == 0 and synced_scenes:
+            cursor = sum(int(s.get("durationInFrames", 0)) for s in synced_scenes)
+        # Frame-sync totalFrames to the actual voiceover duration (ffprobe).
+        if VOICEOVER_MP3.is_file():
+            try:
+                vo_dur = wav_duration(str(VOICEOVER_MP3))
+                vo_frames = max(1, int(round(vo_dur * manifest.get("fps", FPS))))
+                if vo_frames:
+                    cursor = vo_frames
+                    manifest["totalFrames"] = cursor
+                    MANIFEST.write_text(json.dumps(manifest, indent=2))
+                    log(f"Re-synced totalFrames to {cursor} from voiceover.mp3 ({vo_dur:.2f}s)")
+            except Exception as exc:
+                log(f"Could not probe voiceover.mp3 duration ({exc}); "
+                    f"keeping manifest totalFrames={cursor}")
+        validate_editorial_pacing(synced_scenes)
+        report_editorial_metrics(synced_scenes)
         full_audio = mix_soundtrack(full_audio, synced_scenes, cursor, manifest.get("fps", FPS))
+    else:
+        log("Generating audio via scripts/build_audio.py")
+        build_audio = ROOT / "scripts" / "build_audio.py"
+        res = subprocess.run(
+            [sys.executable, str(build_audio)],
+            capture_output=True, text=True,
+        )
+        if res.stdout:
+            print(res.stdout, end="")
+        if res.returncode != 0:
+            print(res.stderr, end="")
+            raise RuntimeError(f"build_audio.py failed (exit {res.returncode})")
+
+        # Re-read the audio-synced manifest.
+        manifest = json.loads(MANIFEST.read_text())
+        synced_scenes = manifest.get("scenes", [])
+        if not synced_scenes:
+            raise RuntimeError("Audio sync produced no scenes; refusing to create a blank render")
+        cursor = int(manifest.get("totalFrames") or 0)
+        if cursor == 0 and synced_scenes:
+            cursor = sum(int(s.get("durationInFrames", 0)) for s in synced_scenes)
+        validate_editorial_pacing(synced_scenes)
+        report_editorial_metrics(synced_scenes)
+
+        # Concatenate all per-scene narration into a single full_narration.mp3
+        # so Remotion can play one continuous <Audio> track in sync with scenes.
+        audio_files = [ASSETS / f"{s.get('id', f'scene-{i+1}')}.mp3" for i, s in enumerate(synced_scenes)]
+        existing_audio = [str(a) for a in audio_files if a.exists()]
+        if existing_audio:
+            concat_list = BUILD_DIR / "audio_concat.txt"
+            with open(concat_list, "w") as f:
+                for af in existing_audio:
+                    f.write(f"file '{af}'\n")
+            full_audio = ASSETS / "full_narration.mp3"
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+                    "-i", str(concat_list), "-c", "copy", str(full_audio),
+                ],
+                check=True, capture_output=True,
+            )
+            log(f"Concatenated {len(existing_audio)} audio files -> {full_audio}")
+        else:
+            full_audio = None
+            log("No per-scene audio files found; skipping concatenation")
+
+        if full_audio:
+            full_audio = mix_soundtrack(full_audio, synced_scenes, cursor, manifest.get("fps", FPS))
 
     synced_manifest = {
         **manifest,

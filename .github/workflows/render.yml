@@ -132,11 +132,25 @@ jobs:
             echo "LABEL=360p draft" >> $GITHUB_ENV
           fi
 
+      - name: Skip cloud TTS when pre-built voiceover.mp3 is present
+        shell: bash
+        run: |
+          if [ -f remotion-template/public/assets/voiceover.mp3 ]; then
+            echo "SKIP_TTS=1" >> $GITHUB_ENV
+            echo "voiceover.mp3 already present ($(wc -c < remotion-template/public/assets/voiceover.mp3) bytes) — skipping cloud edge-tts across all scenes"
+          else
+            echo "voiceover.mp3 not present; cloud edge-tts will run via build_audio.py"
+          fi
+        env:
+          CANVAS_WIDTH: ${{ steps.set-quality.outputs.canvas_width }}
+          CANVAS_HEIGHT: ${{ steps.set-quality.outputs.canvas_height }}
+
       - name: Prepare synced manifest (edge-tts audio + Wikimedia media)
         run: python scripts/cloud_pipeline.py prepare
         env:
           CANVAS_WIDTH: ${{ steps.set-quality.outputs.canvas_width }}
           CANVAS_HEIGHT: ${{ steps.set-quality.outputs.canvas_height }}
+          SKIP_TTS: ${{ env.SKIP_TTS }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
