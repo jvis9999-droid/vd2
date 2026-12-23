@@ -3669,10 +3669,10 @@
       "label": "DEEP-SEA OPERATION",
       "detail": "300 METERS BELOW SURFACE",
       "motion": "slowZoom",
-      "media_query": "cargo port aerial",
+      "media_query": "deep sea",
       "fallback_queries": [
-        "coastline aerial",
-        "city skyline aerial"
+        "underwater",
+        "ocean floor"
       ],
       "media": "media/scene_127.mp4",
       "poster": "media/scene_127_poster.jpg",
