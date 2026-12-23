@@ -284,7 +284,7 @@ jobs:
                       # 8 concurrent repos under GitHub's 20-job concurrency cap
           per = math.ceil(total_frames / chunks)
           start = chunk * per
-          end = min(start + per, total_frames)
+          end = min(start + per - 1, total_frames - 1)
           print(f"Chunk {chunk}: frames {start}-{end} of {total_frames}")
           with open('build/chunk_range.json', 'w') as f:
               json.dump({'chunk': chunk, 'chunks': chunks, 'startFrame': start, 'endFrame': end, 'totalFrames': total_frames}, f)
