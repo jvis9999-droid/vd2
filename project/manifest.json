@@ -580,6 +580,8 @@
         "steel chamber",
         "industrial vessel"
       ],
+      "left": {"label": "LIVING CHAMBER", "value": 3, "suffix": "m", "kind": "chamber", "x": 450, "y": 540, "w": 200, "h": 400},
+      "right": {"label": "CITY BUS", "value": 12, "suffix": "m", "kind": "bus", "x": 1470, "y": 540, "w": 260, "h": 130},
       "bottom_caption": false,
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
