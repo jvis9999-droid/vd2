@@ -2328,13 +2328,14 @@
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
       "detail": "300 METERS BELOW SURFACE",
-      "media_query": "city skyline aerial",
+      "media_query": "offshore oil rig north sea",
       "fallback_queries": [
-        "urban buildings",
-        "city street traffic"
+        "offshore oil platform",
+        "oil rig ocean",
+        "offshore platform"
       ],
-      "media": "media/scene_80.mp4",
-      "poster": "media/scene_80_poster.jpg",
+      "media": "media/scene_83.mp4",
+      "poster": "media/scene_83_poster.jpg",
       "media_source": "LOCAL ARCHIVE",
       "asset_id": "scene_80",
       "bottom_caption": false,
