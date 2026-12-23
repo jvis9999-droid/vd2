@@ -1170,6 +1170,41 @@ def download_media_candidate(candidate, index):
     return asset
 
 
+def _placeholder_video(index, scene, duration_sec):
+    """Generate a silent slate placeholder MP4 (+ poster) when no licensed
+    media can be found for a scene, so the QA draft can still complete instead
+    of aborting the whole render. Returns the asset dict or None."""
+    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    video = MEDIA_DIR / f"scene_{index:02d}.mp4"
+    poster = MEDIA_DIR / f"scene_{index:02d}_poster.jpg"
+    try:
+        subprocess.run([
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i",
+            f"color=c=0B0E14:{CANVAS_WIDTH}x{CANVAS_HEIGHT}:d={max(0.5, float(duration_sec))}",
+            "-vf",
+            "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
+            f"fontcolor=FACC15:fontsize=40:x=(w-text_w)/2:y=(h-text_h)/2:text='SCENE {index}':"
+            "borderw=4:bordercolor=000000",
+            "-r", "30", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28",
+            "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart",
+            str(video), "-hide_banner", "-loglevel", "error",
+        ], check=True, capture_output=True)
+        write_poster(video, poster)
+    except Exception as exc:
+        log(f"Placeholder video generation failed for scene {index} ({exc})")
+        return None
+    asset = {
+        "media": f"media/{video.name}",
+        "media_type": "video",
+        "media_source": "PLACEHOLDER (no licensed media found)",
+        "asset_id": f"placeholder_{index:03d}",
+    }
+    if poster.exists():
+        asset["poster"] = f"media/{poster.name}"
+    return asset
+
+
 def fetch_one_scene(index, scene, used_ids, used_urls, used_titles):
     """Select + download media for a single scene (runs inside one pool worker).
 
@@ -1261,6 +1296,21 @@ def fetch_one_scene(index, scene, used_ids, used_urls, used_titles):
                 used_ids.add(fallback.get("asset_id", ""))
             scene["media_query_used"] = "local archive"
             log(f"Scene {index}: local archive fallback for '{scene.get('media_query')}'")
+            return index, scene
+        # No licensed media found — render a placeholder slate so the QA
+        # draft can still complete instead of aborting the whole render.
+        duration_frames = int(scene.get("durationInFrames", 0) or 0)
+        duration_sec = duration_frames / float(FPS)
+        placeholder = _placeholder_video(index, scene, duration_sec)
+        if placeholder:
+            with _DOWNLOAD_LOCK:
+                scene.update(placeholder)
+                used_ids.add(placeholder.get("asset_id", ""))
+            scene["media_query_used"] = "placeholder"
+            log(
+                f"Scene {index}: no licensed media found for '{scene.get('media_query')}'; "
+                f"using placeholder slate"
+            )
             return index, scene
         raise RuntimeError(
             f"No licensed landscape media found for scene {scene.get('id', index)} "
