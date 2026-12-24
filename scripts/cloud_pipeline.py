@@ -511,27 +511,66 @@ def normalize_query_text(value):
 
 
 def auto_fallback_queries(query):
-    """Cleaner camera-literal retries when the primary query is weak/abstract."""
+    """Cleaner camera-literal retries when the primary query is weak/abstract.
+
+    Defaults follow this series (extreme logistics & engineering at sea), so a
+    failed query degrades to offshore / diving footage instead of city skylines.
+    """
     text = str(query or "").lower()
-    if any(term in text for term in ("reclaim", "island", "coast", "shore", "beach", "mangrove", "strait")):
-        return ["coastal land reclamation", "island construction aerial", "shoreline reclamation"]
+    if any(term in text for term in ("diver", "diving", "scuba", "helmet", "seabed",
+                                     "umbilical", "saturation", "heliox", "bell")):
+        return ["diver underwater seabed", "scuba diver ocean", "underwater equipment"]
+    if any(term in text for term in ("chamber", "habitat", "interior", "corridor",
+                                     "tunnel", "hatch", "bunk", "porthole")):
+        return ["submarine interior", "ship interior corridor", "metal corridor interior"]
+    if any(term in text for term in ("control", "monitor", "panel", "scrubber", "gas",
+                                     "helium", "oxygen", "cylinder", "gauge", "valve",
+                                     "pressure")):
+        return ["industrial control room", "pressure gauge dial", "gas cylinders industrial"]
+    if any(term in text for term in ("rig", "platform", "offshore", "pipeline",
+                                     "subsea", "drill")):
+        return ["offshore platform sea", "underwater pipeline", "drilling platform"]
+    if any(term in text for term in ("suit", "wetsuit", "hose", "manifold", "pump")):
+        return ["diver dry suit", "diving hose reel", "industrial hoses"]
+    if any(term in text for term in ("ship", "vessel", "deck", "port", "harbor",
+                                     "dock", "cargo")):
+        return ["offshore supply vessel", "ship deck crane", "cargo ship ocean"]
+    if any(term in text for term in ("kitchen", "chef", "food", "bread", "meal",
+                                     "cook")):
+        return ["chef cooking kitchen", "food tray meal", "bread baking oven"]
     if any(term in text for term in ("construction", "crane", "build", "tower", "site")):
         return ["construction site cranes", "high rise construction", "building site aerial"]
-    if any(term in text for term in ("office", "financial", "currency", "bank", "business")):
-        return ["financial district skyline", "modern office towers", "business district aerial"]
-    if any(term in text for term in ("apartment", "residential", "housing", "home", "condo")):
-        return ["waterfront apartment towers", "residential high rises", "empty apartment building"]
-    if any(term in text for term in ("government", "parliament", "ministry", "court", "legal")):
-        return ["government building exterior", "parliament building", "public institution building"]
-    if any(term in text for term in ("port", "ship", "dock", "harbor", "harbour", "sea")):
-        return ["cargo port aerial", "container ship harbor", "seaport docks"]
-    return ["city skyline aerial", "urban buildings", "city street traffic"]
+    if any(term in text for term in ("ocean", "sea", "wave", "coast", "shore", "water")):
+        return ["dark ocean waves", "rough sea surface", "open sea aerial"]
+    return ["offshore platform sea", "industrial control room", "diver underwater"]
 
 
 def derive_concrete_query(scene, tokens):
     """Build a filmable query from the narration when media_query is abstract."""
     subject = ""
-    if tokens & {"reclaim", "reclamation", "island", "islands"}:
+    if tokens & {"diver", "divers", "diving", "dive", "scuba", "helmet",
+                 "umbilical", "saturation", "heliox", "seabed", "mask"}:
+        subject = "diver underwater seabed"
+    elif tokens & {"suit", "wetsuit", "hose", "hoses", "manifold", "pump"}:
+        subject = "diving suit hoses"
+    elif tokens & {"chamber", "habitat", "bulkhead", "tunnel", "compartment",
+                   "bunk", "cabin", "porthole", "hatch", "lockers"}:
+        subject = "submarine interior"
+    elif tokens & {"helium", "oxygen", "nitrogen", "gas", "cylinder", "cylinders",
+                   "gauge", "gauges", "valve", "valves", "pressure", "scrubber"}:
+        subject = "industrial pressure gauges"
+    elif tokens & {"control", "monitor", "monitors", "alarm", "panel", "radar", "sonar"}:
+        subject = "industrial control room"
+    elif tokens & {"bell", "capsule"}:
+        subject = "diving bell underwater"
+    elif tokens & {"pipeline", "pipelines", "subsea", "offshore", "rig",
+                   "platform", "wellhead", "drilling"}:
+        subject = "offshore platform sea"
+    elif tokens & {"ship", "ships", "vessel", "deck", "crew"}:
+        subject = "offshore supply vessel"
+    elif tokens & {"bread", "food", "meal", "cooking", "chef", "kitchen", "galley"}:
+        subject = "kitchen cooking food"
+    elif tokens & {"reclaim", "reclamation", "island", "islands"}:
         subject = "land reclamation aerial"
     elif tokens & {"construction", "crane", "cranes", "build", "building", "site"}:
         subject = "construction site cranes"
@@ -542,11 +581,13 @@ def derive_concrete_query(scene, tokens):
     elif tokens & {"government", "parliament", "ministry", "court", "legal", "policy"}:
         subject = "government building exterior"
     elif tokens & {"coast", "coastal", "shore", "beach", "mangrove", "strait", "ocean", "sea"}:
-        subject = "coastal shoreline aerial"
-    elif tokens & {"port", "harbor", "harbour", "dock", "ship", "seaport"}:
+        subject = "dark ocean waves"
+    elif tokens & {"port", "harbor", "harbour", "dock", "seaport", "cargo"}:
         subject = "cargo port aerial"
     elif tokens & {"skyline", "city", "urban", "street", "traffic"}:
         subject = "city skyline aerial"
+    else:
+        subject = "offshore platform sea"
     location = media_tokens(scene.get("location", ""), scene.get("region", ""))
     coastal = tokens & {"reclaim", "reclamation", "island", "islands", "coast", "coastal", "shore"}
     if subject and coastal and location & {"johor", "malaysia", "malaysian"}:

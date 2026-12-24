@@ -124,7 +124,37 @@ PHYSICAL_TOKENS = {
 }
 
 # Concrete camera-literal subjects (topic -> filmable noun phrase).
+# Offshore / saturation-diving families come first: this series is about
+# extreme engineering at sea, so a beat mentioning "sea" or "ship" should
+# resolve to diving and offshore footage, never to a coastal aerial.
 SUBJECT_LADDER = (
+    (("diver", "divers", "diving", "dive", "scuba", "helmet", "umbilical",
+      "saturation", "heliox", "decompress", "decompression", "hyperbaric",
+      "seabed", "mask", "mouthpiece"), "diver underwater seabed"),
+    (("suit", "wetsuit", "neoprene", "hose", "hoses", "manifold",
+      "exchanger", "pump", "heated", "heating"), "diving suit hoses"),
+    (("chamber", "habitat", "bulkhead", "tunnel", "compartment", "bunk",
+      "cabin", "porthole", "hatch", "lockers", "corridor"), "submarine interior"),
+    (("helium", "oxygen", "nitrogen", "gas", "cylinder", "cylinders",
+      "gauge", "gauges", "valve", "valves", "pressure", "scrubber",
+      "analyzer"), "industrial pressure gauges"),
+    (("control", "monitor", "monitors", "alarm", "panel", "screen",
+      "radar", "sonar", "operator"), "industrial control room"),
+    (("bell", "capsule"), "diving bell underwater"),
+    (("pipeline", "pipelines", "subsea", "offshore", "rig", "platform",
+      "wellhead", "drill", "drilling"), "offshore platform sea"),
+    (("ship", "ships", "vessel", "deck", "crew", "thruster", "gangway"),
+     "offshore supply vessel"),
+    (("bubble", "bubbles", "soda", "carbon"), "bubbles underwater"),
+    (("bread", "food", "meal", "cooking", "chef", "kitchen", "galley",
+      "spice", "curry", "pasta", "steak", "taste"), "kitchen cooking food"),
+    (("ear", "infection", "bacteria", "fungi", "shower", "hygiene",
+      "antiseptic", "skin", "medical", "doctor"), "medical examination"),
+    (("clock", "schedule", "hours", "minutes", "weeks"), "clock closeup"),
+    (("rov", "robot", "submersible", "machine", "machinery", "tool",
+      "tools"), "underwater robot machine"),
+    (("ocean", "sea", "wave", "waves", "water", "depth", "deep", "dark",
+      "freezing", "cold"), "dark ocean waves"),
     (("reclaim", "reclamation", "dredger", "barge", "sand"), "coastal land reclamation"),
     (("construction", "crane", "cranes", "scaffolding", "concrete"), "construction site cranes"),
     (("apartment", "apartments", "condo", "condominium", "residential", "housing"), "waterfront apartment towers"),
@@ -171,6 +201,28 @@ CONCRETE_QUERY_TOKENS = {
     "skyline", "city", "construction", "parliament", "government", "temple",
     "mosque", "stadium", "station", "airport", "market", "traffic", "water",
     "sea", "strait", "causeway", "land", "vacant", "empty", "archival",
+    # Saturation-diving / offshore-engineering vocabulary (this series).
+    "ocean", "underwater", "waves", "diver", "divers", "diving", "dive",
+    "scuba", "helmet", "mask", "bell", "seabed", "subsea", "umbilical",
+    "hose", "hoses", "gauge", "gauges", "valve", "valves", "pressure",
+    "pipeline", "pipelines", "offshore", "rig", "platform", "chamber",
+    "cylinder", "cylinders", "tank", "tanks", "gas", "helium", "oxygen",
+    "nitrogen", "breathing", "bubbles", "deck", "vessel", "crew", "cabin",
+    "bunk", "porthole", "hatch", "radar", "sonar", "control", "monitor",
+    "monitors", "equipment", "machine", "robot", "kitchen", "food", "bread",
+    "medical", "doctor", "clock", "suit", "wetsuit", "crew", "corridor",
+    # Remaining filmable nouns used by the footage ladders (food, medical,
+    # control-room, interiors and open-sea beats).
+    "industrial", "pipe", "pipes", "tunnel", "submarine", "window", "metal",
+    "cooking", "flame", "pan", "pasta", "steak", "plate", "soda", "pouring",
+    "washing", "shower", "hospital", "examination", "digital", "counter",
+    "display", "screen", "screens", "scanner", "operator", "factory",
+    "meal", "meals", "tray", "trays", "chef", "galley", "taste", "beds",
+    "hours", "minutes", "weeks", "days", "schedule", "air", "surface",
+    "rough", "stormy", "night", "dark", "deep", "face", "gear", "gearing",
+    "reel", "cable", "welding", "bottles", "patient", "person", "checkup",
+    "capsule", "submersible", "sinking", "supply", "support", "drilling",
+    "people", "gangway", "rising", "room", "rooms",
 }
 STOPWORD_SET = {
     "the", "and", "of", "in", "at", "to", "a", "an", "for", "with", "on",
@@ -258,15 +310,31 @@ def _location_phrase(scene):
     return ""
 
 
+def _narration_tokens(scene):
+    """Tokens from the spoken words only (title/label are generic series text)."""
+    return _tokens(" ".join(
+        str(scene.get(key) or "") for key in ("sentence", "narration")
+    ))
+
+
 def subject_phrase(scene, tokens=None):
-    """Map narration tokens to a filmable 2-3 noun camera subject."""
+    """Map narration tokens to a filmable 2-3 noun camera subject.
+
+    Spoken narration wins over the scene title/label, so a beat about bread or
+    a control room is not pulled into the generic series family just because
+    the title says "SATURATION DIVING".
+    """
     tokens = tokens or _tokens(_beat_text(scene))
     if tokens & {"reclaim", "reclamation", "dredger", "barge"}:
         return "coastal land reclamation"
+    narration = _narration_tokens(scene)
+    for family, phrase in SUBJECT_LADDER:
+        if narration & set(family):
+            return phrase
     for family, phrase in SUBJECT_LADDER:
         if tokens & set(family):
             return phrase
-    return "city skyline aerial"
+    return "offshore platform sea"
 
 
 def derive_concrete_query(scene):
@@ -319,7 +387,8 @@ def plan_fallback_queries(scene, primary=None):
     for family, phrase in SUBJECT_LADDER:
         if tokens & set(family) and phrase != subject:
             ladder.append(phrase)
-    ladder.extend(["city skyline aerial", "urban buildings", "city street traffic"])
+    ladder.extend(["offshore platform sea", "industrial control room",
+                   "dark ocean waves"])
 
     chain = []
     primary_norm = " ".join(str(primary).lower().split())
@@ -333,7 +402,8 @@ def plan_fallback_queries(scene, primary=None):
         if len(chain) >= MAX_FALLBACK_QUERIES:
             break
     while len(chain) < MIN_FALLBACK_QUERIES:
-        for filler in ("city skyline aerial", "urban buildings", "city street traffic"):
+        for filler in ("offshore platform sea", "industrial control room",
+                       "dark ocean waves"):
             if filler not in chain and filler != primary_norm:
                 chain.append(filler)
                 break
