@@ -77,7 +77,7 @@ def api_keys():
     return keys
 
 
-def gemini_json(prompt, image_bytes, keys, tries=6):
+def gemini_json(prompt, image_bytes, keys, tries=12):
     """POST one sheet + prompt to Gemini, return parsed JSON (key rotation + backoff)."""
     body = {
         "contents": [{
@@ -101,7 +101,7 @@ def gemini_json(prompt, image_bytes, keys, tries=6):
             resp = requests.post(URL.format(MODEL, key), json=body, timeout=180)
             if resp.status_code == 429:
                 last = f"429 on key {(attempt % len(keys)) + 1}"
-                time.sleep(5 * (attempt + 1))
+                time.sleep(min(60, 20 + 10 * attempt))
                 continue
             resp.raise_for_status()
             text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
@@ -122,11 +122,12 @@ def font(size):
 
 
 def draft_video():
-    for name in ("DRAFT_1080p.mp4", "DRAFT_360p.mp4"):
-        p = OUT_DIR / name
-        if p.is_file() and p.stat().st_size > 0:
-            return p
-    return None
+    """Newest rendered draft on disk (1080p master or fresh 360p pass)."""
+    candidates = [OUT_DIR / "DRAFT_1080p.mp4", OUT_DIR / "DRAFT_360p.mp4"]
+    candidates = [p for p in candidates if p.is_file() and p.stat().st_size > 0]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda p: p.stat().st_mtime)
 
 
 def extract_frame(video, scene_idx, start, dur, dest):
@@ -147,13 +148,13 @@ def load_scenes():
     video = draft_video()
     if video:
         FRAME_DIR.mkdir(parents=True, exist_ok=True)
+        # Drop stills from a previous draft so this pass audits the new render.
+        for old in FRAME_DIR.glob("scene_*.jpg"):
+            old.unlink()
         log(f"auditing rendered frames from {video.name}")
     out = []
     for idx, scene in enumerate(manifest["scenes"], 1):
         if scene.get("component") in GRAPHIC_COMPONENTS or scene.get("media_type") == "graphic":
-            continue
-        media = str(scene.get("media") or "").strip()
-        if not media:
             continue
         still = FRAME_DIR / f"scene_{idx:02d}.jpg"
         if video and extract_frame(video, idx, int(scene.get("startFrame") or 0),
@@ -247,6 +248,31 @@ def prompt_for(chunk):
     return "\n".join(lines)
 
 
+def video_sig():
+    video = draft_video()
+    if not video:
+        return "none"
+    return f"{video.name}:{int(video.stat().st_mtime)}"
+
+
+def write_report(verdicts, sig, partial):
+    verdicts = sorted(verdicts, key=lambda v: v["index"])
+    counts = {}
+    for v in verdicts:
+        counts[v["verdict"]] = counts.get(v["verdict"], 0) + 1
+    report = {
+        "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "model": MODEL,
+        "video_sig": sig,
+        "partial": partial,
+        "total": len(verdicts),
+        "counts": counts,
+        "verdicts": verdicts,
+    }
+    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    return report
+
+
 def run(start=None, end=None):
     load_env()
     keys = api_keys()
@@ -255,9 +281,23 @@ def run(start=None, end=None):
     entries = load_scenes()
     if start or end:
         entries = [e for e in entries if (start or 1) <= e["index"] <= (end or 10**6)]
-    log(f"{len(entries)} media scenes to audit with {len(keys)} Gemini key(s)")
-    sheets = build_sheets(entries)
-    verdicts = []
+
+    # Resume: keep verdicts already collected for this same draft video, so a
+    # mid-run 429 never throws away completed sheets.
+    sig = video_sig()
+    prior = {}
+    if REPORT.is_file():
+        try:
+            old_report = json.loads(REPORT.read_text(encoding="utf-8"))
+            if old_report.get("video_sig") == sig:
+                prior = {v["id"]: v for v in old_report.get("verdicts", [])}
+        except Exception:  # noqa: BLE001
+            prior = {}
+    todo = [e for e in entries if e["id"] not in prior]
+    log(f"{len(entries)} media scenes to audit: {len(prior)} already done, "
+        f"{len(todo)} to go, {len(keys)} Gemini key(s)")
+    sheets = build_sheets(todo)
+    verdicts = list(prior.values())
     for sheet_no, (path, chunk) in enumerate(sheets, 1):
         log(f"sheet {sheet_no}/{len(sheets)} ({len(chunk)} panels)")
         data = gemini_json(prompt_for(chunk), path.read_bytes(), keys)
@@ -273,20 +313,11 @@ def run(start=None, end=None):
                 "verdict": v.get("verdict", "unknown"),
                 "fix_query": (v.get("fix_query") or "").strip(),
             })
+        write_report(verdicts, sig, partial=True)
         time.sleep(1)
 
-    counts = {}
-    for v in verdicts:
-        counts[v["verdict"]] = counts.get(v["verdict"], 0) + 1
-    report = {
-        "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "model": MODEL,
-        "total": len(verdicts),
-        "counts": counts,
-        "verdicts": verdicts,
-    }
-    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    log(f"counts: {counts}")
+    report = write_report(verdicts, sig, partial=False)
+    log(f"counts: {report['counts']}")
     log(f"report -> {REPORT}")
     print_report(report)
     return report

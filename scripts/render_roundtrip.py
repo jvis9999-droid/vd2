@@ -62,7 +62,8 @@ def gh(args, check=True, input_text=None, timeout=1800):
 
 def dispatch(quality):
     payload = base64.b64encode(gzip.compress(MANIFEST.read_bytes())).decode()
-    body = json.dumps({"inputs": {"manifest_gz_b64": payload, "quality": quality}})
+    body = json.dumps({"ref": "refs/heads/main",
+                       "inputs": {"manifest_gz_b64": payload, "quality": quality}})
     log(f"dispatching {WORKFLOW} quality={quality} "
         f"(manifest {MANIFEST.stat().st_size}B -> {len(payload)} b64 chars)")
     gh(["api", "--method", "POST", f"repos/{SLUG}/actions/workflows/{WORKFLOW}/dispatches",
@@ -97,14 +98,29 @@ def watch(run_id):
 
 def download(run_id):
     OUT.mkdir(parents=True, exist_ok=True)
-    args = ["run", "download", str(run_id), "-D", str(OUT), "--clobber"]
+    args = ["run", "download", str(run_id), "-D", str(OUT)]
     for name in ARTIFACTS:
         args.extend(["-n", name])
+    downloaded = True
     try:
         gh(args, timeout=1800)
         log(f"artifacts downloaded into {OUT}")
     except Exception as exc:  # noqa: BLE001
-        log(f"download reported: {exc}")
+        downloaded = False
+        log(f"download FAILED, keeping remote artifacts: {exc}")
+        return
+
+    # gh extracts each artifact into a same-named subfolder; flatten so the
+    # draft/video tools find DRAFT_360p.mp4 etc. at the top level.
+    for sub in list(OUT.iterdir()):
+        if sub.is_dir() and sub.name in ARTIFACTS:
+            for f in sub.iterdir():
+                target = OUT / f.name
+                if target.exists():
+                    target.unlink()
+                f.replace(target)
+            sub.rmdir()
+            log(f"flattened {sub.name}/ into {OUT}")
 
     # Remove remote artifacts immediately so Actions storage stays ~0 MB.
     try:
