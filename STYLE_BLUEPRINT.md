@@ -160,3 +160,39 @@ For each scene the pipeline fetches the **top 8 candidates per query** from Pexe
 - All scene audio/timing (`startFrame`, `end_frame`, `durationInFrames`) remains frozen during visual-only patches; only visual fields are re-rendered.
 
 **Build id:** Extreme Logistics & Engineering Documentary v1 (HUD telemetry + autonomous QA) — `project/manifest.json` is the single source of truth; no `.tsx` edits during production; render 100% via GitHub Actions (`./out/`).
+
+
+---
+
+## 10. REFERENCE VIDEO ANALYSIS
+
+```json
+{
+  "cut_cadence": {
+    "avg_duration_sec": 3.8,
+    "range_sec": [1.5, 12.0],
+    "rhythm": "variable"
+  },
+  "media_ratio": {
+    "real_footage_pct": 65,
+    "animation_pct": 25,
+    "overlay_pct": 10
+  },
+  "numeric_overlays": {
+    "style": "Bold sans-serif numerals in warm gold/yellow paired with compact white supporting text and dark backing plates for high contrast at sea.",
+    "examples": ["2013", "9 d", "159 d", "30 L/h", "≈ 4 m", "140°W", "159 d 16 h 58 min"],
+    "typography": "Heavy sans-serif, often bottom-left or bottom-right aligned, accompanied by small unit labels."
+  },
+  "map_graphics": {
+    "type": "Global satellite projection and regional coastal maps",
+    "style": "Curved red geodesic trajectory lines connecting departure and arrival circles, with dashed progression markers and red coordinate pins.",
+    "patterns": ["Zoom-in from global to regional", "Red curved arc tracing ocean route", "Circular target radius for ports and islands"]
+  },
+  "pacing_rules": {
+    "cuts_per_minute": 16,
+    "transitions": ["Hard cuts", "Smooth matches", "Split-screen comparisons", "Fade to dark"],
+    "buffer_pattern": "Alternates between dramatic real-world ocean footage and technical 3D cutout schematics or map animations every 15-30 seconds to maintain intellectual engagement."
+  },
+  "summary_guidelines": "This mini-documentary style relies on a brisk, variable cut cadence averaging under 4 seconds per shot to maintain viewer engagement through a narrative of endurance. Real-world archival and on-board footage (65%) is interspersed with 3D cutaway animations of the vessel's internal structure and mechanics (25%) and geographic map trajectories (10%). Numeric overlays use a distinct gold-and-white sans-serif badge system positioned consistently in the lower frame quadrants. Map graphics feature clean, curved red geodesic arcs tracking progress across ocean basins. Transitions are primarily hard cuts paired with authoritative narration, creating an immersive, high-information documentary rhythm."
+}
+```

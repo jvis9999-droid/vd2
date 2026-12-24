@@ -1,50 +1,44 @@
 import { useCallback, useEffect, useRef } from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { feature } from "topojson-client";
-import * as d3Geo from "d3-geo";
-import worldCountries from "../map-data/countries-50m";
 import { brand, clamp } from "../theme";
 
-const FOREST_CITY: [number, number] = [103.591, 1.336];
-const SINGAPORE: [number, number] = [103.819, 1.352];
-const JOHOR_CENTER: [number, number] = [103.750, 1.800];
-const MALAYSIA_CENTER: [number, number] = [102.500, 4.200];
+// North Sea satellite/bathymetric coordinates
+const NORTH_SEA_BEACON: [number, number] = [2.0, 58.0]; // 58°N 02°E - North Sea saturation diving location
 const MAP_WIDTH = 1920;
 const MAP_HEIGHT = 1080;
-const ISO3_TO_NUMERIC: Record<string, string> = { MYS: "458", SGP: "702" };
-const COUNTRIES = (
-  feature(worldCountries as any, (worldCountries as any).objects.countries) as any
-).features as any[];
 
-// Real geographic silhouette paths (simplified SVG paths, lat/lng pairs).
-// Coordinates are [longitude, latitude] pairs that trace each territory's outline.
-const MALAYSIA_PENINSULAR: [number, number][] = [
-  [100.300, 6.500], [100.100, 6.000], [100.050, 5.600], [100.200, 5.100],
-  [100.900, 4.700], [101.500, 4.100], [101.900, 3.700], [102.300, 3.300],
-  [102.700, 3.000], [103.100, 2.700], [103.500, 2.500], [103.800, 2.300],
-  [104.100, 2.100], [104.500, 1.900], [104.900, 1.800], [105.300, 1.700],
-  [105.600, 1.600], [105.800, 1.500], [105.900, 1.400], [106.000, 1.300],
-  [105.900, 1.200], [105.700, 1.100], [105.500, 1.000], [105.200, 0.900],
-  [104.900, 0.800], [104.500, 0.700], [104.000, 0.900], [103.600, 1.100],
-  [103.400, 1.300], [103.200, 1.450], [102.800, 1.500], [102.300, 1.400],
-  [101.900, 1.400], [101.500, 1.500], [101.000, 1.800], [100.500, 2.500],
-  [100.300, 3.200], [100.200, 4.000], [100.400, 4.700], [100.700, 5.300],
-  [100.900, 5.900], [100.800, 6.400], [100.500, 6.700], [100.300, 6.500],
+// North Sea coastline outline (simplified major landmasses around the North Sea)
+const UK_OUTLINE: [number, number][] = [
+  [-5.5, 50.0], [-5.0, 51.5], [-4.5, 52.5], [-3.0, 53.5], [-3.5, 54.5],
+  [-5.0, 55.5], [-5.5, 56.5], [-5.0, 57.5], [-3.5, 58.5], [-2.0, 57.5],
+  [-1.0, 54.5], [0.5, 53.5], [1.5, 52.5], [1.0, 51.5], [0.0, 51.0],
+  [-1.5, 50.5], [-3.0, 50.0], [-5.5, 50.0],
 ];
 
-// Johor state outline (southern Malay Peninsula, around Forest City / Iskandar Puteri)
-const JOHOR_OUTLINE: [number, number][] = [
-  [102.700, 1.900], [103.000, 1.700], [103.400, 1.500], [103.800, 1.350],
-  [104.200, 1.250], [104.400, 1.350], [104.500, 1.550], [104.300, 1.850],
-  [104.100, 2.200], [103.700, 2.500], [103.300, 2.700], [102.900, 2.800],
-  [102.600, 2.600], [102.500, 2.300], [102.700, 1.900],
+const NORWAY_OUTLINE: [number, number][] = [
+  [5.0, 58.0], [5.5, 59.0], [6.0, 60.0], [6.5, 61.0], [7.0, 62.0],
+  [7.5, 61.0], [7.0, 60.0], [6.5, 59.0], [6.0, 58.0], [5.5, 57.5],
+  [5.0, 58.0],
 ];
 
-// Singapore island outline (simplified)
-const SINGAPORE_OUTLINE: [number, number][] = [
-  [103.600, 1.460], [103.750, 1.440], [103.900, 1.420], [104.000, 1.400],
-  [104.050, 1.350], [104.000, 1.280], [103.900, 1.240], [103.750, 1.220],
-  [103.650, 1.240], [103.550, 1.280], [103.500, 1.350], [103.600, 1.460],
+const DENMARK_OUTLINE: [number, number][] = [
+  [8.0, 55.0], [8.5, 55.5], [9.5, 56.0], [10.5, 56.5], [10.0, 57.5],
+  [9.0, 57.5], [8.5, 57.0], [8.0, 56.0], [8.0, 55.0],
+];
+
+const NETHERLANDS_OUTLINE: [number, number][] = [
+  [3.5, 51.5], [4.5, 52.0], [5.5, 52.5], [6.5, 53.0], [7.0, 53.5],
+  [6.5, 52.5], [5.5, 52.0], [4.5, 51.5], [3.5, 51.5],
+];
+
+// North Sea bathymetric contours (depth shading zones)
+const BATHYMETRIC_CONTOURS: [number, number][][] = [
+  // 100m contour (shallow shelf)
+  [[1.0, 54.0], [2.5, 55.0], [4.0, 56.0], [5.0, 57.0], [5.5, 58.0]],
+  // 200m contour (mid shelf)
+  [[0.5, 53.5], [2.0, 54.5], [3.5, 55.5], [4.5, 56.5], [5.0, 57.5], [5.2, 58.5]],
+  // 300m contour (North Sea center - our diving depth)
+  [[0.0, 53.0], [1.5, 54.0], [3.0, 55.0], [4.0, 56.0], [4.5, 57.0], [4.8, 58.0], [5.0, 59.0]],
 ];
 
 // Simple mercator projection for lat/lng -> canvas pixels (no WebGL dependency)
@@ -90,22 +84,22 @@ type MapProps = {
 
 export const SilhouetteTerritoryMap = ({
   mode = "beacon",
-  location = "FOREST CITY, JOHOR",
-  region = "JOHOR STRAIT",
-  fromLabel = "FOREST CITY",
-  toLabel = "SINGAPORE",
-  distance = "",
-  relationship = "INTERNATIONAL BORDER",
-  lat,
-  lng,
-  centerLat,
-  centerLng,
-  iso3 = "MYS",
+  location = "NORWEGIAN SECTOR / NORTH SEA",
+  region = "NORTH SEA",
+  fromLabel = "NORTH SEA",
+  toLabel = "SATURATION DIVE SITE",
+  distance = "300 METERS DEPTH",
+  relationship = "58°N 02°E",
+  lat = 58.0,
+  lng = 2.0,
+  centerLat = 58.0,
+  centerLng = 2.0,
+  iso3 = "NOR",
 }: MapProps) => {
   const frame = useCurrentFrame();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const target: [number, number] = [lng ?? FOREST_CITY[0], lat ?? FOREST_CITY[1]];
+  const target: [number, number] = [lng ?? NORTH_SEA_BEACON[0], lat ?? NORTH_SEA_BEACON[1]];
 
   const drawSilhouettePath = (ctx: CanvasRenderingContext2D, points: [number, number][]) => {
     if (!points.length) return;
@@ -118,100 +112,89 @@ export const SilhouetteTerritoryMap = ({
     ctx.closePath();
   };
 
+  const drawBathymetricContours = (ctx: CanvasRenderingContext2D) => {
+    // Draw depth contour lines as subtle blue-gray shading
+    BATHYMETRIC_CONTOURS.forEach((contour, idx) => {
+      const pts = fitPathToBox(contour, [200, 200, 1500, 700]);
+      ctx.beginPath();
+      if (pts.length > 0) {
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i][0], pts[i][1]);
+        }
+        ctx.strokeStyle = idx === 2 ? "rgba(100,150,200,.35)" : "rgba(80,120,170,.25)"; // 300m contour is slightly brighter
+        ctx.lineWidth = idx === 2 ? 3 : 2;
+        ctx.setLineDash(idx === 2 ? [12, 8] : [6, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    });
+  };
+
   const drawLandmass = (ctx: CanvasRenderingContext2D, mode: string) => {
-    // Real geographic silhouettes (vector paths fitted to canvas regions).
-    if (mode === "country") {
-      // Peninsular Malaysia silhouette, centered-left.
-      const pts = fitPathToBox(MALAYSIA_PENINSULAR, [200, 500, 900, 420]);
-      drawSilhouettePath(ctx, pts);
-      ctx.fillStyle = "#334155";
-      ctx.fill();
-      ctx.strokeStyle = brand.cyan;
-      ctx.lineWidth = 5;
-      ctx.shadowColor = "rgba(0,210,255,.45)";
-      ctx.shadowBlur = 16;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      return;
-    }
-
-    if (mode === "beacon") {
-      // Johor state outline, centered on the Johor Strait / Forest City area.
-      const pts = fitPathToBox(JOHOR_OUTLINE, [450, 420, 700, 380]);
-      drawSilhouettePath(ctx, pts);
-      ctx.fillStyle = "#334155";
-      ctx.fill();
-      ctx.strokeStyle = brand.cyan;
-      ctx.lineWidth = 5;
-      ctx.shadowColor = "rgba(0,210,255,.45)";
-      ctx.shadowBlur = 16;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      // Singapore beacon marker (small silhouette to the south-east).
-      const sgPts = fitPathToBox(SINGAPORE_OUTLINE, [1080, 700, 260, 160]);
-      drawSilhouettePath(ctx, sgPts);
-      ctx.fillStyle = "#475569";
-      ctx.fill();
-      ctx.strokeStyle = brand.cyan;
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      return;
-    }
-
-    if (mode === "route") {
-      // Johor silhouette (origin) + Singapore silhouette (destination).
-      const johorPts = fitPathToBox(JOHOR_OUTLINE, [350, 450, 560, 340]);
-      drawSilhouettePath(ctx, johorPts);
-      ctx.fillStyle = "#334155";
-      ctx.fill();
-      ctx.strokeStyle = brand.cyan;
-      ctx.lineWidth = 5;
-      ctx.shadowColor = "rgba(0,210,255,.45)";
-      ctx.shadowBlur = 16;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      const sgPts = fitPathToBox(SINGAPORE_OUTLINE, [1050, 560, 320, 200]);
-      drawSilhouettePath(ctx, sgPts);
-      ctx.fillStyle = "#334155";
-      ctx.fill();
-      ctx.strokeStyle = brand.cyan;
-      ctx.lineWidth = 5;
-      ctx.shadowColor = "rgba(0,210,255,.45)";
-      ctx.shadowBlur = 16;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      return;
-    }
-
-    // Default fallback: Johor silhouette.
-    const pts = fitPathToBox(JOHOR_OUTLINE, [450, 420, 700, 380]);
-    drawSilhouettePath(ctx, pts);
-    ctx.fillStyle = "#334155";
+    // North Sea satellite view - draw surrounding landmasses with dark blue-gray fill
+    // UK
+    const ukPts = fitPathToBox(UK_OUTLINE, [100, 100, 500, 800]);
+    drawSilhouettePath(ctx, ukPts);
+    ctx.fillStyle = "#1a2332";
     ctx.fill();
-    ctx.strokeStyle = brand.cyan;
-    ctx.lineWidth = 5;
-    ctx.shadowColor = "rgba(0,210,255,.45)";
-    ctx.shadowBlur = 16;
+    ctx.strokeStyle = "rgba(100,150,200,.3)";
+    ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.shadowBlur = 0;
+
+    // Norway
+    const norwayPts = fitPathToBox(NORWAY_OUTLINE, [1400, 50, 300, 400]);
+    drawSilhouettePath(ctx, norwayPts);
+    ctx.fillStyle = "#1a2332";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(100,150,200,.3)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Denmark
+    const denmarkPts = fitPathToBox(DENMARK_OUTLINE, [1200, 550, 200, 250]);
+    drawSilhouettePath(ctx, denmarkPts);
+    ctx.fillStyle = "#1a2332";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(100,150,200,.3)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Netherlands
+    const nlPts = fitPathToBox(NETHERLANDS_OUTLINE, [500, 650, 250, 180]);
+    drawSilhouettePath(ctx, nlPts);
+    ctx.fillStyle = "#1a2332";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(100,150,200,.3)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Add bathymetric depth contours
+    drawBathymetricContours(ctx);
   };
 
   const drawBeacon = (ctx: CanvasRenderingContext2D, p: [number, number]) => {
-    const pulse = interpolate(frame % 60, [0, 30, 60], [0.85, 1.55, 0.85], clamp);
+    // Pulsing red locator ring (Section 10 style - red trajectory with locator circles)
+    const pulse = interpolate(frame % 60, [0, 30, 60], [0.85, 1.65, 0.85], clamp);
     ctx.beginPath();
-    ctx.arc(p[0], p[1], 32 * pulse, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(0,210,255,.25)";
+    ctx.arc(p[0], p[1], 38 * pulse, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,77,77,.2)"; // Safety Red - pulsing outer ring
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(p[0], p[1], 11, 0, Math.PI * 2);
-    ctx.fillStyle = brand.cyan;
+    ctx.arc(p[0], p[1], 14, 0, Math.PI * 2);
+    ctx.fillStyle = "#FF4D4D"; // Safety Red solid core
+    ctx.fill();
+    // Red coordinate pin
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF";
     ctx.fill();
   };
 
   const drawRouteArc = (ctx: CanvasRenderingContext2D, p1: [number, number], p2: [number, number]) => {
+    // Section 10 curved red geodesic trajectory lines with dashed progression markers
     const reveal = interpolate(frame, [0, 45], [0, 1], clamp);
-    const mid: [number, number] = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 - 150];
+    const mid: [number, number] = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 - 120];
     const end: [number, number] = [
       (1 - reveal) * (1 - reveal) * p1[0] + 2 * (1 - reveal) * reveal * mid[0] + reveal * reveal * p2[0],
       (1 - reveal) * (1 - reveal) * p1[1] + 2 * (1 - reveal) * reveal * mid[1] + reveal * reveal * p2[1],
@@ -219,19 +202,23 @@ export const SilhouetteTerritoryMap = ({
     ctx.beginPath();
     ctx.moveTo(p1[0], p1[1]);
     ctx.quadraticCurveTo(mid[0], mid[1], end[0], end[1]);
-    ctx.strokeStyle = brand.cyan;
-    ctx.lineWidth = 8;
-    ctx.setLineDash([34, 24]);
-    ctx.lineDashOffset = -frame * 2;
-    ctx.shadowColor = brand.cyan;
-    ctx.shadowBlur = 22;
+    ctx.strokeStyle = "#FF4D4D"; // Safety Red curved geodesic
+    ctx.lineWidth = 6;
+    ctx.setLineDash([28, 18]);
+    ctx.lineDashOffset = -frame * 1.8;
+    ctx.shadowColor = "rgba(255,77,77,.5)";
+    ctx.shadowBlur = 16;
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.shadowBlur = 0;
+    // Red destination circle marker
     ctx.beginPath();
-    ctx.arc(p2[0], p2[1], 12, 0, Math.PI * 2);
-    ctx.fillStyle = brand.cyan;
+    ctx.arc(p2[0], p2[1], 10, 0, Math.PI * 2);
+    ctx.fillStyle = "#FF4D4D";
     ctx.fill();
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 2;
+    ctx.stroke();
   };
 
   const drawOverlay = useCallback(() => {
@@ -245,45 +232,15 @@ export const SilhouetteTerritoryMap = ({
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
-    if (mode === "country") {
-      const targetCountry = COUNTRIES.find(
-        (country) => String(country.id) === (ISO3_TO_NUMERIC[iso3] || iso3),
-      ) || COUNTRIES.find((country) => country.properties?.name === location);
-      if (!targetCountry) throw new Error(`world-atlas country not found: ${iso3}`);
+    // North Sea bathymetric satellite view for all modes
+    // Draw dark ocean background
+    const gradient = ctx.createLinearGradient(0, 0, 0, MAP_HEIGHT);
+    gradient.addColorStop(0, "#0a1018");
+    gradient.addColorStop(0.5, "#0d1420");
+    gradient.addColorStop(1, "#0a1018");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, MAP_WIDTH, MAP_HEIGHT);
 
-      const projection = d3Geo.geoMercator().fitExtent(
-        [[150, 270], [MAP_WIDTH - 150, MAP_HEIGHT - 100]],
-        targetCountry,
-      );
-      const path = d3Geo.geoPath(projection, ctx);
-      ctx.beginPath();
-      path(targetCountry);
-      ctx.fillStyle = "#334155";
-      ctx.fill();
-      ctx.strokeStyle = brand.cyan;
-      ctx.lineWidth = 6;
-      ctx.shadowColor = "rgba(0,210,255,.42)";
-      ctx.shadowBlur = 18;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      const centroid = projection(d3Geo.geoCentroid(targetCountry));
-      if (centroid) {
-        const pulse = interpolate(frame % 60, [0, 30, 60], [0.85, 1.4, 0.85], clamp);
-        ctx.beginPath();
-        ctx.arc(centroid[0], centroid[1], 30 * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(0,210,255,.22)";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(centroid[0], centroid[1], 10, 0, Math.PI * 2);
-        ctx.fillStyle = brand.cyan;
-        ctx.fill();
-      }
-      return;
-    }
-
-    // Beacon / route modes — vector coastline silhouettes fitted to the canvas
-    // box so no blank/placeholder map ever renders (no external tile dependency).
     drawLandmass(ctx, mode);
 
     const [cx, cy] = mercator(target[0], target[1]);
@@ -291,11 +248,12 @@ export const SilhouetteTerritoryMap = ({
     drawBeacon(ctx, p1);
 
     if (mode === "route") {
-      const [sx, sy] = mercator(SINGAPORE[0], SINGAPORE[1]);
-      const p2: [number, number] = [sx, sy];
-      drawRouteArc(ctx, p1, p2);
+      // North Sea route: from support vessel location to saturation dive site
+      const routeStart: [number, number] = mercator(2.5, 57.0);
+      const p2: [number, number] = [cx, cy];
+      drawRouteArc(ctx, routeStart, p2);
     }
-  }, [frame, mode, iso3, location, target[0], target[1]]);
+  }, [frame, mode, target[0], target[1]]);
 
   useEffect(() => {
     drawOverlay();
@@ -315,7 +273,7 @@ export const SilhouetteTerritoryMap = ({
         {relationship ? <div style={{ marginTop: 4, color: "rgba(248,250,252,.82)", fontSize: 21, fontWeight: 800 }}>{relationship}</div> : null}
       </div>
       <div style={{ position: "absolute", zIndex: 20, left: 24, bottom: 20, color: "rgba(248,250,252,.72)", background: "rgba(11,14,20,.78)", padding: "7px 10px", fontSize: 17, fontWeight: 700 }}>
-        {mode === "country" ? "NATURAL EARTH / WORLD ATLAS" : "CARTOGRAPHY / JOHOR STRAIT"}
+        {mode === "country" ? "BATHYMETRIC / NORTH SEA" : "SATELLITE / NORTH SEA"}
       </div>
     </div>
   );

@@ -121,41 +121,55 @@ export const ScaleComparisonOverlay = ({
 }: Props) => {
   const frame = useCurrentFrame();
   const reveal = interpolate(frame, [0, duration], [0, 1], clamp);
-  const scale = interpolate(frame, [0, duration * 0.5], [0.6, 1], clamp);
+  const scale = interpolate(frame, [0, duration * 0.5], [0.85, 1], clamp);
 
   const badge = (spec: SilhouetteSpec, x: number, y: number) => {
     const value = interpolate(frame, [0, duration], [0, spec.value], clamp);
     const formatted = value.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-    const color = spec.kind === "chamber" || spec.kind === "vessel" ? brand.cyan : brand.white;
+    // Section 10: warm gold/amber for primary objects, white for reference objects
+    const color = spec.kind === "chamber" || spec.kind === "vessel" ? "#F59E0B" : brand.white;
     return (
       <g key={`badge-${spec.label}`} transform={`translate(${x},${y})`} opacity={reveal}>
-        <rect x="-90" y="10" width="150" height="42" fill="rgba(11,14,20,.85)" rx="6" stroke={color} strokeWidth="2" />
-        <text x="0" y="36" fill={color} fontFamily={brand.font} fontSize="26" fontWeight="900" textAnchor="middle" letterSpacing="1">
+        <rect x="-95" y="12" width="160" height="48" fill="rgba(11,14,20,.92)" rx="8" stroke={color} strokeWidth="2" />
+        <text x="0" y="40" fill={color} fontFamily={brand.font} fontSize="32" fontWeight="900" textAnchor="middle" letterSpacing="1" style={{ fontVariantNumeric: "tabular-nums" }}>
           {formatted}{spec.suffix}
         </text>
-        <text x="0" y="60" fill={brand.muted} fontFamily={brand.font} fontSize="17" fontWeight="800" textAnchor="middle" letterSpacing="2">
+        <text x="0" y="64" fill={brand.muted} fontFamily={brand.font} fontSize="16" fontWeight="800" textAnchor="middle" letterSpacing="2">
           {spec.label}
         </text>
       </g>
     );
   };
 
+  // Crisp white dimension bracket helper (Section 10 style)
+  const dimensionBracket = (x: number, y: number, h: number) => (
+    <g key={`dim-${x}`}>
+      <line x1={x - 20} y1={y - h/2} x2={x - 20} y2={y + h/2} stroke={brand.white} strokeWidth="3" />
+      <line x1={x - 30} y1={y - h/2} x2={x - 10} y2={y - h/2} stroke={brand.white} strokeWidth="3" />
+      <line x1={x - 30} y1={y + h/2} x2={x - 10} y2={y + h/2} stroke={brand.white} strokeWidth="3" />
+    </g>
+  );
+
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: brand.obsidian, color: brand.white, fontFamily: brand.font }}>
       <div style={{ position: "absolute", inset: 0, ...cadGrid }} />
-      <div style={{ position: "absolute", top: 56, left: 72, color: brand.cyan, fontSize: 26, fontWeight: 900, letterSpacing: 5, textTransform: "uppercase" }}>{title}</div>
+      <div style={{ position: "absolute", top: 56, left: 72, color: "#F59E0B", fontSize: 28, fontWeight: 900, letterSpacing: 5, textTransform: "uppercase", textShadow: "0 3px 14px rgba(0,0,0,.95)" }}>{title}</div>
       <svg viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: reveal, transform: `scale(${scale})`, transformOrigin: "center" }}>
+        {/* Solid high-contrast silhouettes with dimension brackets */}
         <g transform={`translate(${left.x},${left.y}) scale(${scale})`}>
           {drawSilhouette(left.kind, 0, 0, left.w, left.h)}
+          {dimensionBracket(left.x - left.w/2 - 40, left.y, left.h)}
         </g>
         <g transform={`translate(${right.x},${right.y}) scale(${scale})`}>
           {drawSilhouette(right.kind, 0, 0, right.w, right.h)}
+          {dimensionBracket(right.x - right.w/2 - 40, right.y, right.h)}
         </g>
-        {badge(left, left.x, left.y + left.h / 2 + 70)}
-        {badge(right, right.x, right.y + right.h / 2 + 70)}
+        {/* Bottom-aligned gold/white numeric badges */}
+        {badge(left, left.x, left.y + left.h / 2 + 90)}
+        {badge(right, right.x, right.y + right.h / 2 + 90)}
       </svg>
-      <div style={{ position: "absolute", bottom: 86, left: 72, right: 72, color: brand.muted, fontSize: 21, fontWeight: 800, letterSpacing: 2, textAlign: "center", textTransform: "uppercase", opacity: reveal }}>
-        EXTREME CHAMBER / VESSEL vs FAMILIAR OBJECT — UNIVERSAL SCALE BADGE
+      <div style={{ position: "absolute", bottom: 96, left: 72, right: 72, color: brand.muted, fontSize: 20, fontWeight: 800, letterSpacing: 3, textAlign: "center", textTransform: "uppercase", opacity: reveal }}>
+        EXTREME CHAMBER / VESSEL vs FAMILIAR OBJECT — SCALE COMPARISON
       </div>
     </div>
   );
