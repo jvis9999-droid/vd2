@@ -76,7 +76,8 @@
       "lng": 2,
       "centerLat": 58,
       "centerLng": 2,
-      "numeric_badge": "300 m"
+      "numeric_badge": "300 m",
+      "fallback_queries": []
     },
     {
       "id": "scene-2",
@@ -93,11 +94,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "underwater pipeline",
+      "media_query": "map Johor Strait seabed bathymetry",
       "fallback_queries": [
-        "dark ocean waves",
-        "stormy sea aerial",
-        "ocean night"
+        "map Johor Strait seabed bathymetry",
+        "map Johor Strait seabed bathymetry close up",
+        "map Johor Strait seabed bathymetry wide shot"
       ],
       "media": "",
       "poster": "",
@@ -108,7 +109,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-2.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-3",
@@ -123,11 +125,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "pressure gauge dial",
+      "media_query": "map Johor Strait seabed bathymetry",
       "fallback_queries": [
-        "pressure gauge underwater",
-        "industrial valves pipes",
-        "gas meter closeup"
+        "map Johor Strait seabed bathymetry",
+        "map Johor Strait seabed bathymetry close up",
+        "map Johor Strait seabed bathymetry wide shot"
       ],
       "media": "",
       "poster": "",
@@ -139,7 +141,8 @@
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-3.vtt",
       "media_query_used": "",
-      "numeric_badge": "31 bar"
+      "numeric_badge": "31 bar",
+      "media_path": null
     },
     {
       "id": "scene-4",
@@ -165,7 +168,14 @@
       "routing_confidence": 0.6,
       "motion": "slowZoom",
       "timestampFile": "public\\assets\\scene-4.vtt",
-      "numeric_badge": "4°C"
+      "numeric_badge": "4°C",
+      "fallback_queries": [
+        "map Johor Strait seabed bathymetry",
+        "map Johor Strait seabed bathymetry close up",
+        "map Johor Strait seabed bathymetry wide shot"
+      ],
+      "media_query": "map Johor Strait seabed bathymetry",
+      "media_path": null
     },
     {
       "id": "scene-5",
@@ -180,10 +190,10 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "diver helmet headlamp",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "diver helmet underwater",
-        "diving mask diver",
+        "scuba diver underwater",
         "scuba diver close"
       ],
       "media": "",
@@ -214,9 +224,9 @@
       "motion": "slowZoom",
       "media_query": "industrial valves pipes",
       "fallback_queries": [
-        "diver umbilical hose",
-        "diving hose reel",
-        "industrial hoses"
+        "scuba diver underwater",
+        "scuba diver underwater",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -249,7 +259,8 @@
       "routing_confidence": 0.72,
       "motion": "slowZoom",
       "timestampFile": "public\\assets\\scene-7.vtt",
-      "numeric_badge": "300 m"
+      "numeric_badge": "300 m",
+      "fallback_queries": []
     },
     {
       "id": "scene-8",
@@ -268,9 +279,9 @@
       "motion": "slowZoom",
       "media_query": "diver underwater seabed",
       "fallback_queries": [
-        "hot water suit",
+        "underwater ocean scene",
         "diver dry suit",
-        "scuba wetsuit diver"
+        "scuba diver underwater"
       ],
       "media": "",
       "poster": "",
@@ -300,8 +311,8 @@
       "motion": "slowZoom",
       "media_query": "welding gas bottles",
       "fallback_queries": [
-        "heliox gas cylinders",
-        "gas cylinders industrial",
+        "underwater ocean scene",
+        "underwater ocean scene",
         "industrial gas tanks"
       ],
       "media": "",
@@ -362,7 +373,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver looking up",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "scuba diver underwater",
         "diver working seabed",
@@ -402,7 +413,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-12.vtt"
+      "timestampFile": "public\\assets\\scene-12.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-13",
@@ -422,7 +434,7 @@
       "media_query": "bubbles rising underwater",
       "fallback_queries": [
         "bubbles underwater",
-        "air bubbles rising",
+        "underwater ocean scene",
         "underwater bubbles stream"
       ],
       "media": "",
@@ -453,9 +465,9 @@
       "motion": "slowZoom",
       "media_query": "bubbles underwater",
       "fallback_queries": [
-        "air bubbles rising",
+        "underwater ocean scene",
         "underwater bubbles stream",
-        "water bubbles surface"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -518,8 +530,8 @@
       "media_query": "offshore supply vessel",
       "fallback_queries": [
         "ship deck crane",
-        "cargo ship ocean",
-        "support vessel sea"
+        "offshore supply ship",
+        "offshore supply ship"
       ],
       "media": "",
       "poster": "",
@@ -545,11 +557,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "offshore saturation diving support vessel",
       "fallback_queries": [
-        "saturation diving habitat",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "offshore saturation diving support vessel",
+        "offshore saturation diving support vessel close up",
+        "offshore saturation diving support vessel wide shot"
       ],
       "media": "",
       "poster": "",
@@ -560,7 +572,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-17.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-18",
@@ -575,11 +588,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "offshore saturation diving support vessel",
       "fallback_queries": [
-        "dark ocean waves",
-        "stormy sea aerial",
-        "ocean night"
+        "offshore saturation diving support vessel",
+        "offshore saturation diving support vessel close up",
+        "offshore saturation diving support vessel wide shot"
       ],
       "media": "",
       "poster": "",
@@ -590,7 +603,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-18.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-19",
@@ -611,8 +625,8 @@
       "media_query": "saturation diving chamber",
       "fallback_queries": [
         "pressure chamber interior",
-        "steel chamber",
-        "industrial vessel"
+        "underwater ocean scene",
+        "offshore supply ship"
       ],
       "left": {
         "label": "LIVING CHAMBER",
@@ -659,7 +673,7 @@
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial valves pipes",
-        "gas meter closeup",
+        "underwater ocean scene",
         "industrial pressure gauge"
       ],
       "media": "",
@@ -686,11 +700,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "clock closeup ticking",
+      "media_query": "saturation diving habitat living quarters interior",
       "fallback_queries": [
-        "digital counter display",
-        "time lapse clock",
-        "control room screens"
+        "saturation diving habitat living quarters interior",
+        "saturation diving habitat living quarters interior close up",
+        "saturation diving habitat living quarters interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -701,7 +715,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-21.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-22",
@@ -718,11 +733,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving habitat living quarters interior",
       "fallback_queries": [
-        "scuba diver underwater",
-        "diver working seabed",
-        "underwater diver ocean"
+        "saturation diving habitat living quarters interior",
+        "saturation diving habitat living quarters interior close up",
+        "saturation diving habitat living quarters interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -733,7 +748,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-22.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-23",
@@ -750,11 +766,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "offshore oil platform",
+      "media_query": "saturation diving habitat living quarters interior",
       "fallback_queries": [
-        "oil rig ocean",
-        "drilling platform sea",
-        "offshore platform aerial"
+        "saturation diving habitat living quarters interior",
+        "saturation diving habitat living quarters interior close up",
+        "saturation diving habitat living quarters interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -765,7 +781,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-23.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-24",
@@ -786,7 +803,7 @@
       "fallback_queries": [
         "diver working seabed",
         "underwater diver ocean",
-        "scuba diving"
+        "scuba diver underwater"
       ],
       "media": "",
       "poster": "",
@@ -822,7 +839,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-25.vtt"
+      "timestampFile": "public\\assets\\scene-25.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-26",
@@ -841,9 +859,9 @@
       "motion": "slowZoom",
       "media_query": "diver decompression stop",
       "fallback_queries": [
-        "clock closeup ticking",
-        "digital counter display",
-        "time lapse clock"
+        "underwater ocean scene",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -873,7 +891,7 @@
       "fallback_queries": [
         "dark ocean waves",
         "stormy sea aerial",
-        "ocean night"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -909,7 +927,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-28.vtt"
+      "timestampFile": "public\\assets\\scene-28.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-29",
@@ -926,11 +945,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "pressure gauge dial",
+      "media_query": "underwater pressure gauge close up",
       "fallback_queries": [
-        "industrial valves pipes",
-        "gas meter closeup",
-        "industrial pressure gauge"
+        "underwater pressure gauge close up",
+        "underwater pressure gauge close up close up",
+        "underwater pressure gauge close up wide shot"
       ],
       "media": "",
       "poster": "",
@@ -941,7 +960,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.72,
       "timestampFile": "public\\assets\\scene-29.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-30",
@@ -958,11 +978,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "underwater pressure gauge close up",
       "fallback_queries": [
-        "hyperbaric chamber living",
-        "control room monitors",
-        "industrial control panel"
+        "underwater pressure gauge close up",
+        "underwater pressure gauge close up close up",
+        "underwater pressure gauge close up wide shot"
       ],
       "media": "",
       "poster": "",
@@ -973,7 +993,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-30.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-31",
@@ -994,7 +1015,7 @@
       "fallback_queries": [
         "diver working seabed",
         "underwater diver ocean",
-        "scuba diving"
+        "scuba diver underwater"
       ],
       "media": "",
       "poster": "",
@@ -1025,8 +1046,8 @@
       "media_query": "offshore supply vessel",
       "fallback_queries": [
         "ship deck crane",
-        "cargo ship ocean",
-        "support vessel sea"
+        "offshore supply ship",
+        "offshore supply ship"
       ],
       "media": "",
       "poster": "",
@@ -1058,7 +1079,7 @@
       "fallback_queries": [
         "diver working seabed",
         "underwater diver ocean",
-        "scuba diving"
+        "scuba diver underwater"
       ],
       "media": "",
       "poster": "",
@@ -1129,7 +1150,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-35.vtt"
+      "timestampFile": "public\\assets\\scene-35.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-36",
@@ -1178,9 +1200,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "clock closeup ticking",
-        "digital counter display",
-        "time lapse clock"
+        "underwater ocean scene",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1212,8 +1234,8 @@
       "media_query": "dark ocean waves",
       "fallback_queries": [
         "stormy sea aerial",
-        "ocean night",
-        "rough sea surface"
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1243,9 +1265,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "offshore supply ship",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1276,8 +1298,8 @@
       "media_query": "submarine interior",
       "fallback_queries": [
         "pressure chamber bulkhead",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "offshore supply ship",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1307,9 +1329,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "offshore supply ship",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1340,8 +1362,8 @@
       "media_query": "submarine interior",
       "fallback_queries": [
         "hyperbaric habitat interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "offshore supply ship",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1371,9 +1393,9 @@
       "motion": "slowZoom",
       "media_query": "doctor examination patient",
       "fallback_queries": [
-        "medical examination",
+        "underwater ocean scene",
         "submarine interior",
-        "ship interior corridor"
+        "offshore supply ship"
       ],
       "media": "",
       "poster": "",
@@ -1410,7 +1432,14 @@
       "lat": 58,
       "lng": 2,
       "centerLat": 58,
-      "centerLng": 2
+      "centerLng": 2,
+      "fallback_queries": [
+        "saturation diver medical checkup",
+        "saturation diver medical checkup close up",
+        "saturation diver medical checkup wide shot"
+      ],
+      "media_query": "saturation diver medical checkup",
+      "media_path": null
     },
     {
       "id": "scene-45",
@@ -1427,11 +1456,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving deck layout",
       "fallback_queries": [
-        "medical lock pressure",
-        "bread baking oven",
-        "food tray meal"
+        "saturation diving deck layout",
+        "saturation diving deck layout close up",
+        "saturation diving deck layout wide shot"
       ],
       "media": "",
       "poster": "",
@@ -1442,7 +1471,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-45.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-46",
@@ -1459,11 +1489,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "hyperbaric chamber pressure monitoring",
       "fallback_queries": [
-        "saturation diving hatch",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "hyperbaric chamber pressure monitoring",
+        "hyperbaric chamber pressure monitoring close up",
+        "hyperbaric chamber pressure monitoring wide shot"
       ],
       "media": "",
       "poster": "",
@@ -1474,7 +1504,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-46.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-47",
@@ -1501,7 +1532,14 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-47.vtt"
+      "timestampFile": "public\\assets\\scene-47.vtt",
+      "fallback_queries": [
+        "hyperbaric chamber pressure monitoring",
+        "hyperbaric chamber pressure monitoring close up",
+        "hyperbaric chamber pressure monitoring wide shot"
+      ],
+      "media_query": "hyperbaric chamber pressure monitoring",
+      "media_path": null
     },
     {
       "id": "scene-48",
@@ -1520,9 +1558,9 @@
       "motion": "slowZoom",
       "media_query": "chef cooking kitchen",
       "fallback_queries": [
-        "restaurant kitchen cooking",
-        "food preparation kitchen",
-        "cooking flame pan"
+        "underwater ocean scene",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1585,8 +1623,8 @@
       "media_query": "submarine interior",
       "fallback_queries": [
         "bread baking oven",
-        "food tray meal",
-        "pasta steak plate"
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1614,11 +1652,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "pressure gauge valve",
+      "media_query": "offshore diving support vessel deck",
       "fallback_queries": [
-        "submarine interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "offshore diving support vessel deck",
+        "offshore diving support vessel deck close up",
+        "offshore diving support vessel deck wide shot"
       ],
       "media": "",
       "poster": "",
@@ -1629,7 +1667,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-51.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-52",
@@ -1646,11 +1685,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "offshore diving support vessel deck",
       "fallback_queries": [
-        "diver opening inner",
-        "submarine interior",
-        "ship interior corridor"
+        "offshore diving support vessel deck",
+        "offshore diving support vessel deck close up",
+        "offshore diving support vessel deck wide shot"
       ],
       "media": "",
       "poster": "",
@@ -1661,7 +1700,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-52.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-53",
@@ -1682,7 +1722,7 @@
       "fallback_queries": [
         "diver working seabed",
         "underwater diver ocean",
-        "scuba diving"
+        "scuba diver underwater"
       ],
       "media": "",
       "poster": "",
@@ -1774,11 +1814,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "offshore supply vessel",
+      "media_query": "supply ship ocean",
       "fallback_queries": [
-        "crane lowering diving",
-        "diving bell underwater",
-        "submersible descending underwater"
+        "offshore vessel",
+        "underwater ocean scene",
+        "offshore supply ship"
       ],
       "media": "",
       "poster": "",
@@ -1789,7 +1829,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.72,
       "timestampFile": "public\\assets\\scene-56.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": "media/scene_56.mp4"
     },
     {
       "id": "scene-57",
@@ -1815,7 +1856,8 @@
       "lat": 58,
       "lng": 2,
       "centerLat": 58,
-      "centerLng": 2
+      "centerLng": 2,
+      "fallback_queries": []
     },
     {
       "id": "scene-58",
@@ -1832,9 +1874,9 @@
       "motion": "slowZoom",
       "media_query": "pressure gauge dial",
       "fallback_queries": [
-        "depth gauge 300",
+        "underwater ocean scene",
         "industrial valves pipes",
-        "gas meter closeup"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -1862,10 +1904,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diving support ship",
+      "media_query": "saturation diving control room panel",
       "fallback_queries": [
-        "ship deck ocean",
-        "offshore ship deck"
+        "saturation diving control room panel",
+        "saturation diving control room panel close up",
+        "saturation diving control room panel wide shot"
       ],
       "media": "media/scene_59.jpg",
       "poster": "media/scene_59_poster.jpg",
@@ -1875,7 +1918,8 @@
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
-      "timestampFile": "public\\assets\\scene-59.vtt"
+      "timestampFile": "public\\assets\\scene-59.vtt",
+      "media_path": null
     },
     {
       "id": "scene-60",
@@ -1892,11 +1936,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "commercial diver underwater seabed",
       "fallback_queries": [
-        "diving bell underwater",
-        "submersible descending underwater",
-        "underwater capsule sinking"
+        "commercial diver underwater seabed",
+        "commercial diver underwater seabed close up",
+        "commercial diver underwater seabed wide shot"
       ],
       "media": "",
       "poster": "",
@@ -1907,7 +1951,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-60.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-61",
@@ -1924,11 +1969,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diving bell underwater",
+      "media_query": "commercial diver underwater seabed",
       "fallback_queries": [
-        "submersible descending underwater",
-        "underwater capsule sinking",
-        "diving equipment underwater"
+        "commercial diver underwater seabed",
+        "commercial diver underwater seabed close up",
+        "commercial diver underwater seabed wide shot"
       ],
       "media": "",
       "poster": "",
@@ -1939,7 +1984,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-61.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-62",
@@ -1964,7 +2010,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.72,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-62.vtt"
+      "timestampFile": "public\\assets\\scene-62.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-63",
@@ -2053,7 +2100,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-65.vtt"
+      "timestampFile": "public\\assets\\scene-65.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-66",
@@ -2070,9 +2118,9 @@
       "motion": "slowZoom",
       "media_query": "welding gas bottles",
       "fallback_queries": [
-        "gas cylinders industrial",
+        "underwater ocean scene",
         "industrial gas tanks",
-        "compressed gas cylinders"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -2101,7 +2149,7 @@
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial valves pipes",
-        "gas meter closeup",
+        "underwater ocean scene",
         "industrial pressure gauge"
       ],
       "media": "",
@@ -2130,11 +2178,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "welding gas bottles",
+      "media_query": "saturation diving control room monitors",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "compressed gas cylinders"
+        "saturation diving control room monitors",
+        "saturation diving control room monitors close up",
+        "saturation diving control room monitors wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2145,7 +2193,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-68.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-69",
@@ -2170,7 +2219,14 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-69.vtt"
+      "timestampFile": "public\\assets\\scene-69.vtt",
+      "fallback_queries": [
+        "saturation diving control room monitors",
+        "saturation diving control room monitors close up",
+        "saturation diving control room monitors wide shot"
+      ],
+      "media_query": "saturation diving control room monitors",
+      "media_path": null
     },
     {
       "id": "scene-70",
@@ -2187,11 +2243,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "welding gas bottles",
+      "media_query": "saturation diving control room monitors",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "compressed gas cylinders"
+        "saturation diving control room monitors",
+        "saturation diving control room monitors close up",
+        "saturation diving control room monitors wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2202,7 +2258,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-70.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-71",
@@ -2220,8 +2277,8 @@
       "media_query": "dark ocean waves",
       "fallback_queries": [
         "stormy sea aerial",
-        "ocean night",
-        "rough sea surface"
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -2256,7 +2313,8 @@
       "beat_type": "thesis",
       "routed_component": "ThesisStatementCard",
       "routing_confidence": 0.7,
-      "timestampFile": "public\\assets\\scene-72.vtt"
+      "timestampFile": "public\\assets\\scene-72.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-73",
@@ -2274,7 +2332,7 @@
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial valves pipes",
-        "gas meter closeup",
+        "underwater ocean scene",
         "industrial pressure gauge"
       ],
       "media": "",
@@ -2305,9 +2363,9 @@
       "motion": "slowZoom",
       "media_query": "welding gas bottles",
       "fallback_queries": [
-        "gas cylinders industrial",
+        "underwater ocean scene",
         "industrial gas tanks",
-        "compressed gas cylinders"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -2343,7 +2401,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-75.vtt"
+      "timestampFile": "public\\assets\\scene-75.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-76",
@@ -2360,11 +2419,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "gas cylinders industrial",
+      "media_query": "industrial gas bottles welding",
       "fallback_queries": [
-        "industrial gas tanks",
-        "welding gas bottles",
-        "compressed gas cylinders"
+        "industrial gas bottles welding",
+        "industrial gas bottles welding close up",
+        "industrial gas bottles welding wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2375,7 +2434,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-76.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-77",
@@ -2392,11 +2452,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver helmet drowning",
+      "media_query": "industrial gas bottles welding",
       "fallback_queries": [
-        "diver helmet underwater",
-        "diving mask diver",
-        "scuba diver close"
+        "industrial gas bottles welding",
+        "industrial gas bottles welding close up",
+        "industrial gas bottles welding wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2407,7 +2467,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-77.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-78",
@@ -2432,7 +2493,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-78.vtt"
+      "timestampFile": "public\\assets\\scene-78.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-79",
@@ -2451,9 +2513,9 @@
       "motion": "slowZoom",
       "media_query": "welding gas bottles",
       "fallback_queries": [
-        "gas cylinders industrial",
+        "underwater ocean scene",
         "industrial gas tanks",
-        "compressed gas cylinders"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -2481,8 +2543,8 @@
       "motion": "slowZoom",
       "media_query": "welding gas bottles",
       "fallback_queries": [
-        "heliox gas cylinder",
-        "gas cylinders industrial",
+        "underwater ocean scene",
+        "underwater ocean scene",
         "industrial gas tanks"
       ],
       "media": "",
@@ -2520,7 +2582,14 @@
       "routed_component": "PunchInStatCounter",
       "routing_confidence": 0.85,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-81.vtt"
+      "timestampFile": "public\\assets\\scene-81.vtt",
+      "fallback_queries": [
+        "deep sea pressure gauge dial underwater",
+        "deep sea pressure gauge dial underwater close up",
+        "deep sea pressure gauge dial underwater wide shot"
+      ],
+      "media_query": "deep sea pressure gauge dial underwater",
+      "media_path": null
     },
     {
       "id": "scene-82",
@@ -2535,11 +2604,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "diver breathing mask",
+      "media_query": "saturation diver in chamber medical checkup",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "welding gas bottles"
+        "saturation diver in chamber medical checkup",
+        "saturation diver in chamber medical checkup close up",
+        "saturation diver in chamber medical checkup wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2550,7 +2619,8 @@
       "routed_component": "PunchInStatCounter",
       "routing_confidence": 0.85,
       "timestampFile": "public\\assets\\scene-82.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-83",
@@ -2567,11 +2637,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "welding gas bottles",
+      "media_query": "saturation diver in chamber medical checkup",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "compressed gas cylinders"
+        "saturation diver in chamber medical checkup",
+        "saturation diver in chamber medical checkup close up",
+        "saturation diver in chamber medical checkup wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2582,7 +2652,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-83.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-84",
@@ -2634,8 +2705,8 @@
       "media_query": "submarine interior",
       "fallback_queries": [
         "hyperbaric chamber interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "offshore supply ship",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -2665,7 +2736,7 @@
       "motion": "slowZoom",
       "media_query": "doctor examination patient",
       "fallback_queries": [
-        "diver talking helmet",
+        "scuba diver underwater",
         "scuba diver underwater",
         "diver working seabed"
       ],
@@ -2703,7 +2774,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-87.vtt"
+      "timestampFile": "public\\assets\\scene-87.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-88",
@@ -2720,11 +2792,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "pressure gauge dial",
+      "media_query": "digital pressure readout control room monitor",
       "fallback_queries": [
-        "industrial pressure gauges",
-        "gas cylinders industrial",
-        "industrial gas tanks"
+        "digital pressure readout control room monitor",
+        "digital pressure readout control room monitor close up",
+        "digital pressure readout control room monitor wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2735,7 +2807,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-88.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-89",
@@ -2752,11 +2825,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "scuba diver underwater",
+      "media_query": "digital pressure readout control room monitor",
       "fallback_queries": [
-        "diver working seabed",
-        "underwater diver ocean",
-        "scuba diving"
+        "digital pressure readout control room monitor",
+        "digital pressure readout control room monitor close up",
+        "digital pressure readout control room monitor wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2767,7 +2840,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-89.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-90",
@@ -2818,9 +2892,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "offshore supply ship",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -2884,7 +2958,7 @@
       "fallback_queries": [
         "pressure gauge needle",
         "industrial valves pipes",
-        "gas meter closeup"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -2920,7 +2994,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-94.vtt"
+      "timestampFile": "public\\assets\\scene-94.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-95",
@@ -2937,11 +3012,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "saturation diving depth gauge close up",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "welding gas bottles"
+        "saturation diving depth gauge close up",
+        "saturation diving depth gauge close up close up",
+        "saturation diving depth gauge close up wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2952,7 +3027,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-95.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-96",
@@ -2967,11 +3043,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "clock closeup ticking",
+      "media_query": "saturation diving depth gauge close up",
       "fallback_queries": [
-        "digital counter display",
-        "time lapse clock",
-        "control room screens"
+        "saturation diving depth gauge close up",
+        "saturation diving depth gauge close up close up",
+        "saturation diving depth gauge close up wide shot"
       ],
       "media": "",
       "poster": "",
@@ -2982,7 +3058,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-96.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-97",
@@ -2999,11 +3076,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "hyperbaric chamber interior life support systems",
       "fallback_queries": [
-        "saturation diving bell",
-        "scuba diver underwater",
-        "diver working seabed"
+        "hyperbaric chamber interior life support systems",
+        "hyperbaric chamber interior life support systems close up",
+        "hyperbaric chamber interior life support systems wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3014,7 +3091,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-97.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-98",
@@ -3031,11 +3109,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "welding gas bottles",
+      "media_query": "hyperbaric chamber interior life support systems",
       "fallback_queries": [
-        "helium gas cylinders",
-        "gas cylinders industrial",
-        "industrial gas tanks"
+        "hyperbaric chamber interior life support systems",
+        "hyperbaric chamber interior life support systems close up",
+        "hyperbaric chamber interior life support systems wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3046,7 +3124,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-98.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-99",
@@ -3063,11 +3142,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "scuba diver underwater",
+      "media_query": "hyperbaric chamber interior life support systems",
       "fallback_queries": [
-        "diver working seabed",
-        "underwater diver ocean",
-        "scuba diving"
+        "hyperbaric chamber interior life support systems",
+        "hyperbaric chamber interior life support systems close up",
+        "hyperbaric chamber interior life support systems wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3078,7 +3157,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-99.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-100",
@@ -3103,7 +3183,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-100.vtt"
+      "timestampFile": "public\\assets\\scene-100.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-101",
@@ -3118,11 +3199,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "pressure gauge dial",
+      "media_query": "offshore diving support vessel on surface",
       "fallback_queries": [
-        "industrial pressure gauges",
-        "diver dry suit",
-        "scuba wetsuit diver"
+        "offshore diving support vessel on surface",
+        "offshore diving support vessel on surface close up",
+        "offshore diving support vessel on surface wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3133,7 +3214,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-101.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-102",
@@ -3148,11 +3230,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "offshore diving support vessel on surface",
       "fallback_queries": [
-        "hyperbaric chamber interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "offshore diving support vessel on surface",
+        "offshore diving support vessel on surface close up",
+        "offshore diving support vessel on surface wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3163,7 +3245,8 @@
       "routed_component": "PunchInStatCounter",
       "routing_confidence": 0.85,
       "timestampFile": "public\\assets\\scene-102.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-103",
@@ -3180,11 +3263,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "offshore diving support vessel on surface",
       "fallback_queries": [
-        "diver dry suit",
-        "scuba wetsuit diver",
-        "diving suit equipment"
+        "offshore diving support vessel on surface",
+        "offshore diving support vessel on surface close up",
+        "offshore diving support vessel on surface wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3195,7 +3278,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-103.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-104",
@@ -3220,7 +3304,14 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-104.vtt"
+      "timestampFile": "public\\assets\\scene-104.vtt",
+      "fallback_queries": [
+        "offshore saturation diving complex deck",
+        "offshore saturation diving complex deck close up",
+        "offshore saturation diving complex deck wide shot"
+      ],
+      "media_query": "offshore saturation diving complex deck",
+      "media_path": null
     },
     {
       "id": "scene-105",
@@ -3237,11 +3328,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "offshore saturation diving complex deck",
       "fallback_queries": [
-        "diver shivering",
-        "diver dry suit",
-        "scuba wetsuit diver"
+        "offshore saturation diving complex deck",
+        "offshore saturation diving complex deck close up",
+        "offshore saturation diving complex deck wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3252,7 +3343,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-105.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-106",
@@ -3269,11 +3361,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "offshore saturation diving complex deck",
       "fallback_queries": [
-        "life support machinery",
-        "diver dry suit",
-        "scuba wetsuit diver"
+        "offshore saturation diving complex deck",
+        "offshore saturation diving complex deck close up",
+        "offshore saturation diving complex deck wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3284,7 +3376,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-106.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-107",
@@ -3309,7 +3402,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-107.vtt"
+      "timestampFile": "public\\assets\\scene-107.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-108",
@@ -3357,11 +3451,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "north sea waves",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "dark ocean waves",
         "stormy sea aerial",
-        "ocean night"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -3397,7 +3491,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-110.vtt"
+      "timestampFile": "public\\assets\\scene-110.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-111",
@@ -3414,11 +3509,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "gas cylinders industrial",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "industrial gas tanks",
         "welding gas bottles",
-        "compressed gas cylinders"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -3447,7 +3542,7 @@
       "media_query": "diver underwater seabed",
       "fallback_queries": [
         "diver dry suit",
-        "scuba wetsuit diver",
+        "scuba diver underwater",
         "diving suit equipment"
       ],
       "media": "",
@@ -3476,11 +3571,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "offshore support vessel deck",
       "fallback_queries": [
-        "hot water suit",
-        "diving bell underwater",
-        "submersible descending underwater"
+        "offshore support vessel deck",
+        "offshore support vessel deck close up",
+        "offshore support vessel deck wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3491,7 +3586,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-113.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-114",
@@ -3508,11 +3604,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "saturation diving control panel",
       "fallback_queries": [
-        "diver dry suit",
-        "scuba wetsuit diver",
-        "diving suit equipment"
+        "saturation diving control panel",
+        "saturation diving control panel close up",
+        "saturation diving control panel wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3523,7 +3619,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-114.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-115",
@@ -3540,10 +3637,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diving support ship",
+      "media_query": "saturation diving control panel",
       "fallback_queries": [
-        "ship deck ocean",
-        "offshore ship deck"
+        "saturation diving control panel",
+        "saturation diving control panel close up",
+        "saturation diving control panel wide shot"
       ],
       "media": "media/scene_115.jpg",
       "poster": "media/scene_115_poster.jpg",
@@ -3553,7 +3651,8 @@
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.72,
-      "timestampFile": "public\\assets\\scene-115.vtt"
+      "timestampFile": "public\\assets\\scene-115.vtt",
+      "media_path": null
     },
     {
       "id": "scene-116",
@@ -3567,14 +3666,20 @@
       "transition": "wipe",
       "bottom_captions": false,
       "cutaway_prompt": "Cutaway of a thick multi-core umbilical hose showing internal tubes for hot water, breathing gas, and communications running from ship to diver",
-      "media_path": "assets/cutaways/02_umbilical_hose_cutaway.png",
+      "media_path": null,
       "title": "CUTAWAY DIAGRAM",
       "bottom_caption": false,
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-116.vtt"
+      "timestampFile": "public\\assets\\scene-116.vtt",
+      "fallback_queries": [
+        "underwater decompression chamber",
+        "underwater decompression chamber close up",
+        "underwater decompression chamber wide shot"
+      ],
+      "media_query": "underwater decompression chamber"
     },
     {
       "id": "scene-117",
@@ -3591,11 +3696,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "underwater decompression chamber",
       "fallback_queries": [
-        "diver dry suit",
-        "scuba wetsuit diver",
-        "diving suit equipment"
+        "underwater decompression chamber",
+        "underwater decompression chamber close up",
+        "underwater decompression chamber wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3606,7 +3711,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-117.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-118",
@@ -3623,11 +3729,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "commercial diving support vessel",
       "fallback_queries": [
-        "hot water suit",
-        "diver dry suit",
-        "scuba wetsuit diver"
+        "commercial diving support vessel",
+        "commercial diving support vessel close up",
+        "commercial diving support vessel wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3638,7 +3744,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-118.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-119",
@@ -3652,14 +3759,20 @@
       "transition": "dissolve",
       "bottom_captions": false,
       "cutaway_prompt": "Cutaway of a saturated living chamber interior showing bunk beds, wet pot, and medical lock compartments",
-      "media_path": "assets/cutaways/03_chamber_interior_cutaway.png",
+      "media_path": null,
       "title": "CUTAWAY DIAGRAM",
       "bottom_caption": false,
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-119.vtt"
+      "timestampFile": "public\\assets\\scene-119.vtt",
+      "fallback_queries": [
+        "saturation diving bell launch",
+        "saturation diving bell launch close up",
+        "saturation diving bell launch wide shot"
+      ],
+      "media_query": "saturation diving bell launch"
     },
     {
       "id": "scene-120",
@@ -3676,11 +3789,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "pressure gauge dial",
+      "media_query": "saturation diving bell launch",
       "fallback_queries": [
-        "industrial valves pipes",
-        "gas meter closeup",
-        "industrial pressure gauge"
+        "saturation diving bell launch",
+        "saturation diving bell launch close up",
+        "saturation diving bell launch wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3691,7 +3804,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-120.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-121",
@@ -3708,11 +3822,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "dark ocean waves",
+      "media_query": "saturation diving bell launch",
       "fallback_queries": [
-        "stormy sea aerial",
-        "ocean night",
-        "rough sea surface"
+        "saturation diving bell launch",
+        "saturation diving bell launch close up",
+        "saturation diving bell launch wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3723,7 +3837,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-121.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-122",
@@ -3744,7 +3859,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-122.vtt"
+      "timestampFile": "public\\assets\\scene-122.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-123",
@@ -3761,11 +3877,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver breathing bubbles",
+      "media_query": "saturation control room monitors",
       "fallback_queries": [
-        "diving bell underwater",
-        "submersible descending underwater",
-        "underwater capsule sinking"
+        "saturation control room monitors",
+        "saturation control room monitors close up",
+        "saturation control room monitors wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3776,7 +3892,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-123.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-124",
@@ -3793,11 +3910,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver umbilical heat",
+      "media_query": "saturation control room monitors",
       "fallback_queries": [
-        "diving hose reel",
-        "industrial hoses",
-        "cable reel ship"
+        "saturation control room monitors",
+        "saturation control room monitors close up",
+        "saturation control room monitors wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3808,7 +3925,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-124.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-125",
@@ -3825,11 +3943,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "hyperbaric chamber interior",
       "fallback_queries": [
-        "saturation diver helmet",
-        "gas cylinders industrial",
-        "industrial gas tanks"
+        "hyperbaric chamber interior",
+        "hyperbaric chamber interior close up",
+        "hyperbaric chamber interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3840,7 +3958,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-125.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-126",
@@ -3857,11 +3976,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "underwater pipeline",
+      "media_query": "commercial diver helmet surface",
       "fallback_queries": [
-        "subsea pipeline",
-        "industrial pipeline pipes",
-        "pipeline construction"
+        "commercial diver helmet surface",
+        "commercial diver helmet surface close up",
+        "commercial diver helmet surface wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3872,7 +3991,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-126.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-127",
@@ -3889,11 +4009,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "ship hot water",
+      "media_query": "commercial diver helmet surface",
       "fallback_queries": [
-        "diving hose reel",
-        "industrial hoses",
-        "cable reel ship"
+        "commercial diver helmet surface",
+        "commercial diver helmet surface close up",
+        "commercial diver helmet surface wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3904,7 +4024,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.72,
       "timestampFile": "public\\assets\\scene-127.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-128",
@@ -3921,10 +4042,10 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "clock closeup ticking",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "digital counter display",
-        "time lapse clock",
+        "underwater ocean scene",
+        "underwater ocean scene",
         "control room screens"
       ],
       "media": "",
@@ -3953,11 +4074,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "saturation diving gas gauges",
       "fallback_queries": [
-        "diver umbilical diving",
-        "diving bell underwater",
-        "submersible descending underwater"
+        "saturation diving gas gauges",
+        "saturation diving gas gauges close up",
+        "saturation diving gas gauges wide shot"
       ],
       "media": "",
       "poster": "",
@@ -3968,7 +4089,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-129.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-130",
@@ -3985,11 +4107,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "dark ocean waves",
+      "media_query": "saturation diving gas gauges",
       "fallback_queries": [
-        "stormy sea aerial",
-        "ocean night",
-        "rough sea surface"
+        "saturation diving gas gauges",
+        "saturation diving gas gauges close up",
+        "saturation diving gas gauges wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4000,7 +4122,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-130.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-131",
@@ -4014,14 +4137,20 @@
       "transition": "snap",
       "bottom_captions": false,
       "cutaway_prompt": "Cutaway of a diving bell with its open bottom hatch showing pressure equalization with the surrounding seawater",
-      "media_path": "assets/cutaways/05_diving_bell_bottom_hatch.png",
+      "media_path": null,
       "title": "CUTAWAY DIAGRAM",
       "bottom_caption": false,
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-131.vtt"
+      "timestampFile": "public\\assets\\scene-131.vtt",
+      "fallback_queries": [
+        "saturation diving gas gauges",
+        "saturation diving gas gauges close up",
+        "saturation diving gas gauges wide shot"
+      ],
+      "media_query": "saturation diving gas gauges"
     },
     {
       "id": "scene-132",
@@ -4041,7 +4170,7 @@
       "media_query": "welding gas bottles",
       "fallback_queries": [
         "diving bell gas",
-        "gas cylinders industrial",
+        "underwater ocean scene",
         "industrial gas tanks"
       ],
       "media": "",
@@ -4102,9 +4231,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "saturation chamber interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "underwater ocean scene",
+        "offshore supply ship",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -4132,11 +4261,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "clock closeup ticking",
+      "media_query": "diver underwater seabed",
       "fallback_queries": [
-        "digital counter display",
-        "time lapse clock",
-        "control room screens"
+        "diver underwater seabed",
+        "diver underwater seabed close up",
+        "diver underwater seabed wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4147,7 +4276,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-135.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-136",
@@ -4164,11 +4294,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "saturation diving team",
+      "media_query": "diver underwater seabed",
       "fallback_queries": [
-        "scuba diver underwater",
-        "diver working seabed",
-        "underwater diver ocean"
+        "diver underwater seabed",
+        "diver underwater seabed close up",
+        "diver underwater seabed wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4179,7 +4309,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-136.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-137",
@@ -4193,14 +4324,20 @@
       "transition": "snap",
       "bottom_captions": false,
       "cutaway_prompt": "Cutaway of an open-flow hot-water suit with helmet heat exchanger showing heated seawater circulating through tubes",
-      "media_path": "assets/cutaways/06_hot_water_suit_flow.png",
+      "media_path": null,
       "title": "CUTAWAY DIAGRAM",
       "bottom_caption": false,
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-137.vtt"
+      "timestampFile": "public\\assets\\scene-137.vtt",
+      "fallback_queries": [
+        "diver underwater seabed",
+        "diver underwater seabed close up",
+        "diver underwater seabed wide shot"
+      ],
+      "media_query": "diver underwater seabed"
     },
     {
       "id": "scene-138",
@@ -4249,7 +4386,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver exiting diving",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "diving bell underwater",
         "submersible descending underwater",
@@ -4296,7 +4433,14 @@
       "routed_component": "TelemetryCurveAndGauge",
       "routing_confidence": 0.85,
       "timestampFile": "public\\assets\\scene-140.vtt",
-      "numeric_badge": "10–12 d"
+      "numeric_badge": "10–12 d",
+      "fallback_queries": [
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
+      ],
+      "media_query": "saturation diving team",
+      "media_path": null
     },
     {
       "id": "scene-141",
@@ -4313,11 +4457,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "industrial control panel",
-        "operator control room",
-        "factory control room"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4328,7 +4472,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-141.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-142",
@@ -4345,11 +4490,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "hyperbaric chamber interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4360,7 +4505,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-142.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-143",
@@ -4385,7 +4531,14 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-143.vtt"
+      "timestampFile": "public\\assets\\scene-143.vtt",
+      "fallback_queries": [
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
+      ],
+      "media_query": "underwater ocean scene",
+      "media_path": null
     },
     {
       "id": "scene-144",
@@ -4400,11 +4553,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "saturation habitat interior",
-        "gas cylinders industrial",
-        "industrial gas tanks"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4415,7 +4568,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-144.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-145",
@@ -4432,11 +4586,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "scuba diver underwater",
-        "diver working seabed",
-        "underwater diver ocean"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4447,7 +4601,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-145.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-146",
@@ -4466,8 +4621,8 @@
       "motion": "slowZoom",
       "media_query": "diver underwater seabed",
       "fallback_queries": [
-        "diver breathing mask",
-        "gas cylinders industrial",
+        "scuba diver underwater",
+        "underwater ocean scene",
         "industrial gas tanks"
       ],
       "media": "",
@@ -4504,7 +4659,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-147.vtt"
+      "timestampFile": "public\\assets\\scene-147.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-148",
@@ -4523,9 +4679,9 @@
       "motion": "slowZoom",
       "media_query": "bread baking oven",
       "fallback_queries": [
-        "food tray meal",
-        "pasta steak plate",
-        "soda pouring"
+        "underwater ocean scene",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -4553,11 +4709,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "bubbles underwater",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "air bubbles rising",
-        "underwater bubbles stream",
-        "water bubbles surface"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4568,7 +4724,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-149.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-150",
@@ -4585,11 +4742,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "bubbles underwater",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "air bubbles rising",
-        "underwater bubbles stream",
-        "water bubbles surface"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4600,7 +4757,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-150.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-151",
@@ -4617,11 +4775,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "chef cooking kitchen",
+      "media_query": "diver underwater seabed",
       "fallback_queries": [
-        "bread baking oven",
-        "food tray meal",
-        "pasta steak plate"
+        "diver underwater seabed",
+        "diver underwater seabed close up",
+        "diver underwater seabed wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4632,7 +4790,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-151.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-152",
@@ -4649,11 +4808,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "pressure gauge dial",
+      "media_query": "submarine interior",
       "fallback_queries": [
-        "industrial valves pipes",
-        "gas meter closeup",
-        "industrial pressure gauge"
+        "submarine interior",
+        "submarine interior close up",
+        "submarine interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4664,7 +4823,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-152.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-153",
@@ -4681,11 +4841,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "chef cooking kitchen",
+      "media_query": "submarine interior",
       "fallback_queries": [
-        "restaurant kitchen cooking",
-        "food preparation kitchen",
-        "cooking flame pan"
+        "submarine interior",
+        "submarine interior close up",
+        "submarine interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4696,7 +4856,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.72,
       "timestampFile": "public\\assets\\scene-153.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-154",
@@ -4713,11 +4874,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "bread baking oven",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "food tray meal",
-        "pasta steak plate",
-        "soda pouring"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4728,7 +4889,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-154.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-155",
@@ -4743,11 +4905,11 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "media_query": "chef cooking kitchen",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "restaurant kitchen cooking",
-        "food preparation kitchen",
-        "cooking flame pan"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4758,7 +4920,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-155.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-156",
@@ -4775,11 +4938,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "hyperbaric chamber interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4790,7 +4953,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-156.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-157",
@@ -4804,14 +4968,20 @@
       "transition": "snap",
       "bottom_captions": false,
       "cutaway_prompt": "Cutaway of a soda-lime CO2 scrubber and oxygen recycling loop showing gas circulation and carbon dioxide removal",
-      "media_path": "assets/cutaways/07_life_support_scrubber_loop.png",
+      "media_path": null,
       "title": "CUTAWAY DIAGRAM",
       "bottom_caption": false,
       "beat_type": "statistic",
       "routed_component": "PunchInStatCounter",
       "routing_confidence": 0.85,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-157.vtt"
+      "timestampFile": "public\\assets\\scene-157.vtt",
+      "fallback_queries": [
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
+      ],
+      "media_query": "saturation diving team"
     },
     {
       "id": "scene-158",
@@ -4828,11 +4998,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "welding gas bottles",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "compressed gas cylinders"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4843,7 +5013,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-158.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-159",
@@ -4860,11 +5031,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "saturation diving system",
-        "diving support ship",
-        "ship deck ocean"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4874,7 +5045,8 @@
       "beat_type": "physical-evidence",
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
-      "timestampFile": "public\\assets\\scene-159.vtt"
+      "timestampFile": "public\\assets\\scene-159.vtt",
+      "media_path": null
     },
     {
       "id": "scene-160",
@@ -4891,11 +5063,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "doctor examination patient",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "diver skin infection",
-        "medical checkup examination",
-        "person washing shower"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4906,7 +5078,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-160.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-161",
@@ -4923,11 +5096,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "doctor examination patient",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "medical checkup examination",
-        "person washing shower",
-        "hospital examination room"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4938,7 +5111,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-161.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-162",
@@ -4955,11 +5129,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving team",
       "fallback_queries": [
-        "saturation diver shower",
-        "doctor examination patient",
-        "medical checkup examination"
+        "saturation diving team",
+        "saturation diving team close up",
+        "saturation diving team wide shot"
       ],
       "media": "",
       "poster": "",
@@ -4970,7 +5144,8 @@
       "routed_component": "PunchInStatCounter",
       "routing_confidence": 0.85,
       "timestampFile": "public\\assets\\scene-162.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-163",
@@ -4987,11 +5162,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver ear drops",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "doctor examination patient",
-        "medical checkup examination",
-        "person washing shower"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5002,7 +5177,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-163.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-164",
@@ -5019,11 +5195,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "industrial control panel",
-        "operator control room",
-        "factory control room"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5034,7 +5210,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-164.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-165",
@@ -5051,11 +5228,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "industrial control panel",
-        "operator control room",
-        "factory control room"
+        "underwater ocean scene",
+        "underwater ocean scene close up",
+        "underwater ocean scene wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5066,7 +5243,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-165.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-166",
@@ -5083,11 +5261,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving control room monitors",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "saturation diving control room monitors",
+        "saturation diving control room monitors close up",
+        "saturation diving control room monitors wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5098,7 +5276,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-166.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-167",
@@ -5115,11 +5294,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "bubbles underwater",
+      "media_query": "saturation diving control room monitors",
       "fallback_queries": [
-        "air bubbles rising",
-        "underwater bubbles stream",
-        "water bubbles surface"
+        "saturation diving control room monitors",
+        "saturation diving control room monitors close up",
+        "saturation diving control room monitors wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5130,7 +5309,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-167.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-168",
@@ -5147,11 +5327,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "oxygen analyzer display",
+      "media_query": "saturation diving control room monitors",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "welding gas bottles"
+        "saturation diving control room monitors",
+        "saturation diving control room monitors close up",
+        "saturation diving control room monitors wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5162,7 +5342,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-168.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-169",
@@ -5179,10 +5360,10 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "co2 monitor alarm",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "bubbles underwater",
-        "air bubbles rising",
+        "underwater ocean scene",
         "underwater bubbles stream"
       ],
       "media": "",
@@ -5254,7 +5435,14 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-171.vtt"
+      "timestampFile": "public\\assets\\scene-171.vtt",
+      "fallback_queries": [
+        "saturation diving hyperbaric chamber interior",
+        "saturation diving hyperbaric chamber interior close up",
+        "saturation diving hyperbaric chamber interior wide shot"
+      ],
+      "media_query": "saturation diving hyperbaric chamber interior",
+      "media_path": null
     },
     {
       "id": "scene-172",
@@ -5271,11 +5459,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "ship porthole window",
+      "media_query": "offshore support vessel aerial view",
       "fallback_queries": [
-        "round window ocean",
-        "submarine window",
-        "boat window sea"
+        "offshore support vessel aerial view",
+        "offshore support vessel aerial view close up",
+        "offshore support vessel aerial view wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5286,7 +5474,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-172.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-173",
@@ -5303,11 +5492,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "offshore supply vessel",
+      "media_query": "offshore support vessel aerial view",
       "fallback_queries": [
-        "ship deck crane",
-        "cargo ship ocean",
-        "support vessel sea"
+        "offshore support vessel aerial view",
+        "offshore support vessel aerial view close up",
+        "offshore support vessel aerial view wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5318,7 +5507,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.72,
       "timestampFile": "public\\assets\\scene-173.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-174",
@@ -5335,11 +5525,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "underwater pipeline",
+      "media_query": "offshore support vessel aerial view",
       "fallback_queries": [
-        "underwater pipeline repair",
-        "subsea pipeline",
-        "industrial pipeline pipes"
+        "offshore support vessel aerial view",
+        "offshore support vessel aerial view close up",
+        "offshore support vessel aerial view wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5350,7 +5540,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-174.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-175",
@@ -5378,7 +5569,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-175.vtt"
+      "timestampFile": "public\\assets\\scene-175.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-176",
@@ -5397,9 +5589,9 @@
       "motion": "slowZoom",
       "media_query": "welding gas bottles",
       "fallback_queries": [
-        "gas cylinders industrial",
+        "underwater ocean scene",
         "industrial gas tanks",
-        "compressed gas cylinders"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -5463,7 +5655,7 @@
       "fallback_queries": [
         "decompression chamber gauge",
         "bubbles underwater",
-        "air bubbles rising"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -5502,7 +5694,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-179.vtt"
+      "timestampFile": "public\\assets\\scene-179.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-180",
@@ -5519,7 +5712,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "saturation technician control",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "control room monitors",
         "industrial control panel",
@@ -5551,11 +5744,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "pressure gauge dial",
+      "media_query": "saturation diver operating manifold valves",
       "fallback_queries": [
-        "industrial valves pipes",
-        "gas meter closeup",
-        "industrial pressure gauge"
+        "saturation diver operating manifold valves",
+        "saturation diver operating manifold valves close up",
+        "saturation diver operating manifold valves wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5566,7 +5759,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-181.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-182",
@@ -5591,7 +5785,14 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-182.vtt"
+      "timestampFile": "public\\assets\\scene-182.vtt",
+      "fallback_queries": [
+        "saturation diver operating manifold valves",
+        "saturation diver operating manifold valves close up",
+        "saturation diver operating manifold valves wide shot"
+      ],
+      "media_query": "saturation diver operating manifold valves",
+      "media_path": null
     },
     {
       "id": "scene-183",
@@ -5610,9 +5811,9 @@
       "motion": "slowZoom",
       "media_query": "offshore supply vessel",
       "fallback_queries": [
-        "clock closeup ticking",
-        "digital counter display",
-        "time lapse clock"
+        "underwater ocean scene",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -5640,11 +5841,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver reading book",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "clock closeup ticking",
-        "digital counter display",
-        "time lapse clock"
+        "underwater ocean scene",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -5672,11 +5873,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "ship porthole window",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
-        "round window ocean",
+        "underwater ocean scene",
         "submarine window",
-        "boat window sea"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -5706,9 +5907,9 @@
       "motion": "slowZoom",
       "media_query": "doctor examination patient",
       "fallback_queries": [
-        "diver stretching joints",
-        "clock closeup ticking",
-        "digital counter display"
+        "scuba diver underwater",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -5739,7 +5940,7 @@
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial valves pipes",
-        "gas meter closeup",
+        "underwater ocean scene",
         "industrial pressure gauge"
       ],
       "media": "",
@@ -5771,8 +5972,8 @@
       "media_query": "control room monitors",
       "fallback_queries": [
         "submarine interior",
-        "ship interior corridor",
-        "industrial pipe tunnel"
+        "offshore supply ship",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -5800,11 +6001,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "saturation diving bell interior compartment",
       "fallback_queries": [
-        "industrial control panel",
-        "operator control room",
-        "factory control room"
+        "saturation diving bell interior compartment",
+        "saturation diving bell interior compartment close up",
+        "saturation diving bell interior compartment wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5815,7 +6016,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-189.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-190",
@@ -5832,11 +6034,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "welding gas bottles",
+      "media_query": "saturation diving bell interior compartment",
       "fallback_queries": [
-        "gas cylinders industrial",
-        "industrial gas tanks",
-        "compressed gas cylinders"
+        "saturation diving bell interior compartment",
+        "saturation diving bell interior compartment close up",
+        "saturation diving bell interior compartment wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5847,7 +6049,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-190.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-191",
@@ -5864,11 +6067,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "doctor examination patient",
+      "media_query": "saturation diving bell interior compartment",
       "fallback_queries": [
-        "scuba diver underwater",
-        "diver working seabed",
-        "underwater diver ocean"
+        "saturation diving bell interior compartment",
+        "saturation diving bell interior compartment close up",
+        "saturation diving bell interior compartment wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5879,7 +6082,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-191.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-192",
@@ -5896,11 +6100,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "doctor examination patient",
+      "media_query": "saturation diver underwater tool operation",
       "fallback_queries": [
-        "scuba diver underwater",
-        "diver working seabed",
-        "underwater diver ocean"
+        "saturation diver underwater tool operation",
+        "saturation diver underwater tool operation close up",
+        "saturation diver underwater tool operation wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5911,7 +6115,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-192.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-193",
@@ -5928,11 +6133,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "saturation diver underwater tool operation",
       "fallback_queries": [
-        "industrial control panel",
-        "operator control room",
-        "factory control room"
+        "saturation diver underwater tool operation",
+        "saturation diver underwater tool operation close up",
+        "saturation diver underwater tool operation wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5943,7 +6148,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-193.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-194",
@@ -5960,11 +6166,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "industrial valves pipes",
+      "media_query": "saturation diver underwater tool operation",
       "fallback_queries": [
-        "scuba diver underwater",
-        "diver working seabed",
-        "underwater diver ocean"
+        "saturation diver underwater tool operation",
+        "saturation diver underwater tool operation close up",
+        "saturation diver underwater tool operation wide shot"
       ],
       "media": "",
       "poster": "",
@@ -5975,7 +6181,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-194.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-195",
@@ -5996,7 +6203,7 @@
       "fallback_queries": [
         "dark ocean waves",
         "stormy sea aerial",
-        "ocean night"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -6025,11 +6232,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver underwater seabed",
+      "media_query": "offshore supply vessel deck",
       "fallback_queries": [
-        "diving bell underwater",
-        "submersible descending underwater",
-        "underwater capsule sinking"
+        "offshore supply vessel deck",
+        "offshore supply vessel deck close up",
+        "offshore supply vessel deck wide shot"
       ],
       "media": "",
       "poster": "",
@@ -6040,7 +6247,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-196.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-197",
@@ -6066,7 +6274,14 @@
       "routing_confidence": 0.6,
       "motion": "slowZoom",
       "timestampFile": "public\\assets\\scene-197.vtt",
-      "numeric_badge": "31 bar"
+      "numeric_badge": "31 bar",
+      "fallback_queries": [
+        "offshore supply vessel deck",
+        "offshore supply vessel deck close up",
+        "offshore supply vessel deck wide shot"
+      ],
+      "media_query": "offshore supply vessel deck",
+      "media_path": null
     },
     {
       "id": "scene-198",
@@ -6083,11 +6298,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "gas cylinders industrial",
+      "media_query": "underwater ocean scene",
       "fallback_queries": [
         "industrial gas tanks",
         "welding gas bottles",
-        "compressed gas cylinders"
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -6117,9 +6332,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "offshore supply ship",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -6147,11 +6362,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving chamber interior",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "saturation diving chamber interior",
+        "saturation diving chamber interior close up",
+        "saturation diving chamber interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -6162,7 +6377,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-200.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-201",
@@ -6179,11 +6395,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "submarine interior",
+      "media_query": "saturation diving chamber interior",
       "fallback_queries": [
-        "scuba diver underwater",
-        "diver working seabed",
-        "underwater diver ocean"
+        "saturation diving chamber interior",
+        "saturation diving chamber interior close up",
+        "saturation diving chamber interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -6194,7 +6410,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-201.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-202",
@@ -6211,11 +6428,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "saturation diving chamber interior",
       "fallback_queries": [
-        "industrial control panel",
-        "operator control room",
-        "factory control room"
+        "saturation diving chamber interior",
+        "saturation diving chamber interior close up",
+        "saturation diving chamber interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -6226,7 +6443,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-202.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-203",
@@ -6243,11 +6461,11 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "control room monitors",
+      "media_query": "saturation diving chamber interior",
       "fallback_queries": [
-        "industrial control panel",
-        "operator control room",
-        "factory control room"
+        "saturation diving chamber interior",
+        "saturation diving chamber interior close up",
+        "saturation diving chamber interior wide shot"
       ],
       "media": "",
       "poster": "",
@@ -6258,7 +6476,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-203.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "media_path": null
     },
     {
       "id": "scene-204",
@@ -6277,9 +6496,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "offshore supply ship",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -6309,9 +6528,9 @@
       "motion": "slowZoom",
       "media_query": "submarine interior",
       "fallback_queries": [
-        "ship interior corridor",
-        "industrial pipe tunnel",
-        "metal corridor interior"
+        "offshore supply ship",
+        "underwater ocean scene",
+        "underwater ocean scene"
       ],
       "media": "",
       "poster": "",
@@ -6350,7 +6569,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-206.vtt"
+      "timestampFile": "public\\assets\\scene-206.vtt",
+      "fallback_queries": []
     },
     {
       "id": "scene-207",
@@ -6370,8 +6590,8 @@
       "media_query": "offshore supply vessel",
       "fallback_queries": [
         "ship deck crane",
-        "cargo ship ocean",
-        "support vessel sea"
+        "offshore supply ship",
+        "offshore supply ship"
       ],
       "media": "",
       "poster": "",

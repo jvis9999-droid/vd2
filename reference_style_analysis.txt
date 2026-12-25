@@ -1,0 +1,105 @@
+Here is an exhaustive, frame-by-frame visual breakdown of the documentary video style:
+
+---
+
+### Frame 1: Sunset Ocean Rowing Shot
+1. **Color Grading:** Deep twilight palette. Deep indigo-blue sea (`#1a2634`), burnt orange/amber horizon (`#d67a48`), slate grey sky (`#4a5568`). Low-to-moderate contrast, muted saturation for a melancholic, dramatic dusk atmosphere.
+2. **Typography:** None present.
+3. **Infographics:** None present.
+4. **B-ROLL Selection:** Medium-wide tracking shot from water level, following an ocean-rowing boat moving right. Handheld stabilization feel with gentle rolling wave motion.
+5. **Transitions:** Standard hard cut from previous scene.
+6. **Text Overlays:** None present.
+7. **Pacing:** Estimated 3.5 seconds; slower, contemplative rhythm.
+8. **Camera Motion:** Locked-off or gimbal-stabilized tracking shot matching the speed of the vessel; subtle pitch roll matching wave swells.
+
+---
+
+### Frame 2: Open Sea Cargo Ship Encounter
+1. **Color Grading:** Bright daylight. Vivid cobalt blue ocean (`#144077`), clear cerulean sky (`#4da6ff`), fluffy white cumulus clouds (`#ffffff`). Moderate contrast, high natural saturation.
+2. **Typography:** None present.
+3. **Infographics:** None present.
+4. **B-ROLL Selection:** Low-angle point-of-view from the stern of a small rowboat looking out toward a massive commercial cargo tanker in the far distance. 
+5. **Transitions:** Hard cut.
+6. **Text Overlays:** None present.
+7. **Pacing:** Estimated 3.0 seconds; steady narrative progression.
+8. **Camera Motion:** Gentle bobbing motion from surface waves, fixed focal length.
+
+---
+
+### Frame 3: Bow Storage Compartment Close-Up
+1. **Color Grading:** Neutral daylight. Clean white fiberglass deck (`#f2f4f5`), metallic silver storage pouches (`#c0c0c0`), crisp blue water backdrop. High contrast, clean editorial look.
+2. **Typography:** None present.
+3. **Infographics:** None present.
+4. **B-ROLL Selection:** Close-up/macro product-style deck shot panning across open watertight hatches revealing sealed silver rations and fresh water jugs.
+6. **Text Overlays:** None present.
+7. **Pacing:** Estimated 2.5 seconds; punchy, detail-oriented cut.
+8. **Camera Motion:** Smooth, controlled handheld pan from left to right across the bow hatch.
+
+---
+
+### Frame 4: Carbon Fiber Hull Texture
+1. **Color Grading:** Dark cinematic framing. Monochromatic carbon weave pattern (`#1b1c1e` and `#e0e0e0`), warm wood-trim accent (`#a65c2b`). High contrast vignette framing.
+2. **Typography:** None present.
+3. **Infographics:** None present.
+4. **B-ROLL Selection:** Extreme close-up macro texture shot of glossy black carbon fiber weave reflecting a bright pinpoint light source. Framed within a centered letterbox/vignette container.
+5. **Transitions:** Hard cut with dark background framing.
+6. **Text Overlays:** None present.
+7. **Pacing:** Estimated 2.0 seconds; fast montage style emphasizing engineering details.
+8. **Camera Motion:** Static macro shot with shimmering reflection movement across the surface.
+
+---
+
+### Frame 5: Top-Down CAD/Schematic Boat Render
+1. **Color Grading:** Dark charcoal studio backdrop (`#1e2124`). Vibrant red hull accents (`#cc2929`), clean white interior decking (`#f5f7f8`), natural wood sliding seat (`#d9822b`). High contrast technical presentation style.
+2. **Typography:** None present.
+3. **Infographics:** 3D orthographic blueprint/render of the rowing vessel viewed from a direct top-down perspective against a dark gradient studio floor.
+4. **B-ROLL Selection:** Clean CGI product render/turnaround.
+5. **Transitions:** Hard cut.
+6. **Text Overlays:** None present.
+7. **Pacing:** Estimated 3.0 seconds.
+8. **Camera Motion:** Static overhead orthographic view.
+
+---
+
+### Frame 6: Coastal Sea Navigation Shot
+1. **Color Grading:** Overcast daylight. Muted teal-grey ocean (`#335166`), pale grey-blue sky (`#8fa4b3`). Moderate-low contrast, desaturated documentary aesthetic.
+2. **Typography:** None present.
+3. **Infographics:** None present.
+4. **B-ROLL Selection:** Side-profile tracking shot of the white vessel cutting through choppy coastal waters under an overcast sky.
+5. **Transitions:** Hard cut.
+6. **Text Overlays:** None present.
+7. **Pacing:** Estimated 3.0 seconds.
+8. **Camera Motion:** Water-level panning shot moving parallel to the boat.
+
+---
+
+### Frame 7: Beach Land Dry Dock
+1. **Color Grading:** Natural overcast daylight. Sandy brown shore (`#8c7b63`), dull silver-grey water (`#6c7a89`), crisp white hull (`#ffffff`). Balanced natural contrast.
+2. **Typography:** None present.
+3. **Infographics:** None present.
+4. **B-ROLL Selection:** Static establishing shot of a white rowing shell resting on a pebble/sand beach next to four black sculling oars with red-tipped blades.
+5. **Transitions:** Hard cut.
+6. **Text Overlays:** None present.
+7. **Pacing:** Estimated 2.5 seconds.
+8. **Camera Motion:** Completely static, locked-off tripod shot.
+
+---
+
+### Frame 8: Open Ocean Fog & Elapsed Time Overlay
+1. **Color Grading:** Desaturated foggy greyscale. Pale misty atmosphere (`#b0b5bd`), dark murky water surface (`#424850`). Framed inside a bordered video window with a solid dark charcoal surround (`#282c33`).
+2. **Typography:** Bold sans-serif numerals. Primary number `"8"` in bright amber-yellow (`#ffb703`), lowercase `"d"` in crisp white (`#ffffff`). Clean, modern digital interface font.
+3. **Infographics:** Minimalist timeline counter aligned vertically in the lower-left negative space.
+4. **B-ROLL Selection:** Wide archival documentary footage of a small boat lost in dense fog.
+5. **Transitions:** Hard cut.
+6. **Text Overlays:** `"8 d"` placed vertically in the bottom-left margin outside the video container.
+7. **Pacing:** Estimated 3.5 seconds.
+8. **Camera Motion:** Static archival clip inside a framed presentation matte.
+
+---
+
+### OVERALL VISUAL IDENTITY SUMMARY
+
+* **Backgrounds:** Alternates between dark charcoal studio backdrops (`#1a1d20`) for technical/graphic segments and natural, desaturated outdoor environments for B-roll.
+* **Accent Colors:** Electric amber-yellow (`#ffb703`) for data callouts/counters and industrial red (`#cc2929`) for hardware highlights.
+* **Framing Motif:** Frequent use of bordered, letterboxed video frames centered on a dark canvas to create a polished, documentary-essay presentation feel.
+* **Typography Style:** Clean, high-legibility modern sans-serif fonts paired with high-contrast numerical counters.
