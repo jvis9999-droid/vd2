@@ -56,6 +56,7 @@ BUILD_DIR = ROOT / "build"
 BUILD_IMG_DIR = ROOT / "public" / "build"
 ASSETS = ROOT / "public" / "assets"
 MEDIA_DIR = ROOT / "remotion-template" / "public" / "media"
+SCRIPTS = ROOT / "scripts"
 
 FPS = 30
 WORDS_LIMIT = 18
@@ -1976,6 +1977,30 @@ def render_pipeline(manifest_path: Path, quality: str = "360p", no_wait: bool = 
             log(f"Render completed successfully! Downloading artifacts to {out_dir}...")
             subprocess.run(["gh", "run", "download", run_id, "-D", str(out_dir), "--clobber"], capture_output=True)
             log(f"Artifacts downloaded to {out_dir}/")
+            
+            # Run Gemini Vision QA on qa_grid.jpg after 360p draft download
+            qa_grid_path = out_dir / "qa_grid.jpg"
+            if quality == "360p" and qa_grid_path.exists():
+                log(f"Running Gemini Vision QA on {qa_grid_path}...")
+                gemini_worker = SCRIPTS / "gemini_worker.py"
+                if gemini_worker.exists():
+                    audit_res = subprocess.run(
+                        [sys.executable, str(gemini_worker), "audit-image", 
+                         "--image", str(qa_grid_path),
+                         "--sentence", "Verify all frames match saturation diving/offshore/industrial topics"],
+                        cwd=str(ROOT),
+                        capture_output=True,
+                        text=True,
+                    )
+                    if audit_res.stdout:
+                        log(f"Gemini QA output:\n{audit_res.stdout[:500]}")
+                    if audit_res.returncode != 0:
+                        log(f"Gemini QA warning (exit {audit_res.returncode})")
+                else:
+                    log("gemini_worker.py not found; skipping QA")
+            else:
+                log("Skipping Gemini QA (not 360p or qa_grid.jpg not found)")
+            
             notify_windows(True, "vd2 Cloud Render Complete — Ready in out/")
             return 0
         else:

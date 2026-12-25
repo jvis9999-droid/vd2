@@ -253,16 +253,18 @@ def main():
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     scenes = manifest.get("scenes", [])
     
-    print(f"[audit] Found {len(scenes)} scenes. Starting audit...")
+    print(f"[audit] Found {len(scenes)} scenes. Starting full Gemini Vision B-Roll audit...")
     
     media_dir = ROOT / "remotion-template" / "public" / "media"
     audited = 0
     rejected = 0
     replaced = 0
+    missing_files = []
     
-    for scene in scenes:
-        scene_id = scene.get("id", "unknown")
-        scene_num = scene_id.split("-")[-1] if "-" in scene_id else "0"
+    # Scan ALL scenes, including missing files
+    for idx, scene in enumerate(scenes, 1):
+        scene_id = scene.get("id", f"scene-{idx}")
+        scene_num = scene_id.split("-")[-1] if "-" in scene_id else str(idx)
         media_path_str = scene.get("media", "")
         
         # Only audit .mp4 videos
@@ -276,7 +278,8 @@ def main():
             media_path = ROOT / media_path_str
         
         if not media_path.exists():
-            print(f"[audit] {scene_id}: media file not found, skipping")
+            missing_files.append(scene_id)
+            print(f"[audit] {scene_id}: media file not found: {media_path}")
             continue
         
         print(f"[audit] Checking {scene_id}: {media_path.name}")
@@ -289,7 +292,10 @@ def main():
             tmp_path.unlink(missing_ok=True)
             continue
         
-        # Inspect with Gemini
+        # Inspect with Gemini (with progress every 10 scenes)
+        if (audited + 1) % 10 == 0:
+            print(f"[audit] Progress: {audited + 1} scenes audited...")
+        
         sentence = scene.get("sentence", "")
         is_relevant, reason = inspect_with_gemini(tmp_path, sentence)
         
@@ -324,14 +330,20 @@ def main():
         else:
             print(f"[audit] ✓ {scene_id} OK: {reason}")
     
+    # Report missing files
+    if missing_files:
+        print(f"\n[audit] WARNING: {len(missing_files)} missing media file(s):")
+        for scene_id in missing_files:
+            print(f"[audit]   - {scene_id}")
+    
     # Save updated manifest
     if replaced > 0:
         MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"[audit] Updated manifest with {replaced} replacement(s)")
+        print(f"\n[audit] Updated manifest with {replaced} replacement(s)")
     else:
-        print(f"[audit] No replacements needed")
+        print(f"\n[audit] No replacements needed")
     
-    print(f"[audit] Done: {audited} audited, {rejected} rejected, {replaced} replaced")
+    print(f"\n[audit] DONE: {audited} audited, {rejected} rejected, {replaced} replaced, {len(missing_files)} missing files")
 
 
 if __name__ == "__main__":

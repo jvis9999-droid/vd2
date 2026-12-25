@@ -32,10 +32,10 @@
       "location": "NORTH SEA",
       "region": "NORTH SEA",
       "mode": "route",
-      "lat": 57.0,
-      "lng": 1.0,
-      "centerLat": 57.0,
-      "centerLng": 1.0,
+      "lat": 57,
+      "lng": 1,
+      "centerLat": 57,
+      "centerLng": 1,
       "distance": "SUPPORT SHIP ─── 300 M ─── SEABED",
       "relationship": "300 METERS DEEP",
       "sentence": "North Sea. Three hundred meters below the surface."
@@ -72,10 +72,10 @@
       "timestampFile": "public\\assets\\scene-1.vtt",
       "location": "NORWEGIAN SECTOR / NORTH SEA",
       "region": "NORTH SEA",
-      "lat": 58.0,
-      "lng": 2.0,
-      "centerLat": 58.0,
-      "centerLng": 2.0,
+      "lat": 58,
+      "lng": 2,
+      "centerLat": 58,
+      "centerLng": 2,
       "numeric_badge": "300 m"
     },
     {
@@ -123,7 +123,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "pressure gauge underwater",
@@ -181,8 +180,7 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
-      "media_query": "diver helmet headlamp beam",
+      "media_query": "diver helmet headlamp",
       "fallback_queries": [
         "diver helmet underwater",
         "diving mask diver",
@@ -332,7 +330,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "deep sea diver kneeling",
+      "media_query": "deep sea diver",
       "fallback_queries": [
         "scuba diver underwater",
         "diver working seabed",
@@ -364,7 +362,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver looking up surface",
+      "media_query": "diver looking up",
       "fallback_queries": [
         "scuba diver underwater",
         "diver working seabed",
@@ -547,7 +545,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "submarine interior",
       "fallback_queries": [
         "saturation diving habitat",
@@ -578,7 +575,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "submarine interior",
       "fallback_queries": [
         "dark ocean waves",
@@ -660,7 +656,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial valves pipes",
@@ -691,7 +686,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "clock closeup ticking",
       "fallback_queries": [
         "digital counter display",
@@ -875,7 +869,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "underwater pipeline",
       "fallback_queries": [
         "dark ocean waves",
@@ -1183,7 +1176,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "submarine interior",
       "fallback_queries": [
         "clock closeup ticking",
@@ -1199,7 +1191,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-37.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "numeric_badge": "28 d"
     },
     {
       "id": "scene-38",
@@ -1414,10 +1407,10 @@
       "timestampFile": "public\\assets\\scene-44.vtt",
       "location": "NORWEGIAN SECTOR / NORTH SEA",
       "region": "NORTH SEA",
-      "lat": 58.0,
-      "lng": 2.0,
-      "centerLat": 58.0,
-      "centerLng": 2.0
+      "lat": 58,
+      "lng": 2,
+      "centerLat": 58,
+      "centerLng": 2
     },
     {
       "id": "scene-45",
@@ -1819,10 +1812,10 @@
       "timestampFile": "public\\assets\\scene-57.vtt",
       "location": "NORWEGIAN SECTOR / NORTH SEA",
       "region": "NORTH SEA",
-      "lat": 58.0,
-      "lng": 2.0,
-      "centerLat": 58.0,
-      "centerLng": 2.0
+      "lat": 58,
+      "lng": 2,
+      "centerLat": 58,
+      "centerLng": 2
     },
     {
       "id": "scene-58",
@@ -1837,7 +1830,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "depth gauge 300",
@@ -2076,7 +2068,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "welding gas bottles",
       "fallback_queries": [
         "gas cylinders industrial",
@@ -2107,7 +2098,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial valves pipes",
@@ -2227,7 +2217,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "dark ocean waves",
       "fallback_queries": [
         "stormy sea aerial",
@@ -2282,7 +2271,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial valves pipes",
@@ -2326,9 +2314,9 @@
       "media_source": "RE-FETCH PENDING",
       "asset_id": "scene_74",
       "bottom_caption": false,
-      "beat_type": "statistic",
-      "routed_component": "PunchInStatCounter",
-      "routing_confidence": 0.85,
+      "beat_type": "thesis",
+      "routed_component": "ThesisStatementCard",
+      "routing_confidence": 0.7,
       "timestampFile": "public\\assets\\scene-74.vtt",
       "media_query_used": ""
     },
@@ -2491,7 +2479,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "welding gas bottles",
       "fallback_queries": [
         "heliox gas cylinder",
@@ -2548,7 +2535,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "diver breathing mask",
       "fallback_queries": [
         "gas cylinders industrial",
@@ -2981,7 +2967,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "clock closeup ticking",
       "fallback_queries": [
         "digital counter display",
@@ -3133,7 +3118,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "pressure gauge dial",
       "fallback_queries": [
         "industrial pressure gauges",
@@ -3164,7 +3148,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "submarine interior",
       "fallback_queries": [
         "hyperbaric chamber interior",
@@ -3374,7 +3357,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "north sea waves",
       "fallback_queries": [
         "dark ocean waves",
@@ -3462,7 +3444,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "diver underwater seabed",
       "fallback_queries": [
         "diver dry suit",
@@ -3706,9 +3687,9 @@
       "media_source": "RE-FETCH PENDING",
       "asset_id": "scene_120",
       "bottom_caption": false,
-      "beat_type": "statistic",
-      "routed_component": "PunchInStatCounter",
-      "routing_confidence": 0.85,
+      "beat_type": "physical-evidence",
+      "routed_component": "TranslucentZoneOverlay",
+      "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-120.vtt",
       "media_query_used": ""
     },
@@ -3812,7 +3793,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver umbilical heat exchanger",
+      "media_query": "diver umbilical heat",
       "fallback_queries": [
         "diving hose reel",
         "industrial hoses",
@@ -3908,7 +3889,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "ship hot water pump",
+      "media_query": "ship hot water",
       "fallback_queries": [
         "diving hose reel",
         "industrial hoses",
@@ -4087,7 +4068,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "diver underwater seabed",
       "fallback_queries": [
         "diving bell underwater",
@@ -4269,7 +4249,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "diver exiting diving bell",
+      "media_query": "diver exiting diving",
       "fallback_queries": [
         "diving bell underwater",
         "submersible descending underwater",
@@ -4316,7 +4296,7 @@
       "routed_component": "TelemetryCurveAndGauge",
       "routing_confidence": 0.85,
       "timestampFile": "public\\assets\\scene-140.vtt",
-      "numeric_badge": "10-12 d"
+      "numeric_badge": "10–12 d"
     },
     {
       "id": "scene-141",
@@ -4420,7 +4400,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "submarine interior",
       "fallback_queries": [
         "saturation habitat interior",
@@ -4764,7 +4743,6 @@
       "bottom_captions": false,
       "title": "SATURATION DIVING",
       "motion": "slowZoom",
-      "detail": "300 METERS BELOW SURFACE",
       "media_query": "chef cooking kitchen",
       "fallback_queries": [
         "restaurant kitchen cooking",
@@ -4861,9 +4839,9 @@
       "media_source": "RE-FETCH PENDING",
       "asset_id": "scene_158",
       "bottom_caption": false,
-      "beat_type": "statistic",
-      "routed_component": "PunchInStatCounter",
-      "routing_confidence": 0.85,
+      "beat_type": "physical-evidence",
+      "routed_component": "TranslucentZoneOverlay",
+      "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-158.vtt",
       "media_query_used": ""
     },
@@ -5201,7 +5179,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "CO2 monitor alarm",
+      "media_query": "co2 monitor alarm",
       "fallback_queries": [
         "bubbles underwater",
         "air bubbles rising",
@@ -5541,7 +5519,7 @@
       "label": null,
       "detail": null,
       "motion": "slowZoom",
-      "media_query": "saturation technician control panel",
+      "media_query": "saturation technician control",
       "fallback_queries": [
         "control room monitors",
         "industrial control panel",
@@ -6029,7 +6007,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "timestampFile": "public\\assets\\scene-195.vtt",
-      "media_query_used": ""
+      "media_query_used": "",
+      "numeric_badge": "Nov 1983"
     },
     {
       "id": "scene-196",
@@ -6086,7 +6065,8 @@
       "routed_component": "TranslucentZoneOverlay",
       "routing_confidence": 0.6,
       "motion": "slowZoom",
-      "timestampFile": "public\\assets\\scene-197.vtt"
+      "timestampFile": "public\\assets\\scene-197.vtt",
+      "numeric_badge": "31 bar"
     },
     {
       "id": "scene-198",
@@ -6439,14 +6419,14 @@
   ],
   "beat_routing": {
     "geographic": 3,
-    "physical-evidence": 190,
-    "statistic": 13,
-    "thesis": 2
+    "physical-evidence": 192,
+    "statistic": 10,
+    "thesis": 3
   },
   "routing_metrics": {
     "scenes": 208,
     "graphics": 39,
-    "graphic_share": 0.20122252069513732,
+    "graphic_share": 0.19842662134751385,
     "graphic_count_share": 0.1875,
     "map_share": 0.014966284743161012,
     "map_count": 3,

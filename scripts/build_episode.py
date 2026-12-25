@@ -108,6 +108,37 @@ def fetch_stock_media(manifest_path: Path) -> int:
     return 0
 
 
+def run_gemini_media_audit(manifest_path: Path) -> int:
+    """Run Gemini Vision B-Roll audit on all .mp4 media files.
+    
+    Extracts midpoint frame from every .mp4, inspects via Gemini against topic
+    whitelist, rejects off-topic clips, and searches for replacements.
+    """
+    log("Running Gemini Vision B-Roll audit...")
+    audit_script = SCRIPTS / "audit_media_with_gemini.py"
+    if not audit_script.exists():
+        log(f"Audit script not found: {audit_script}; skipping")
+        return 0
+    
+    res = subprocess.run(
+        [sys.executable, str(audit_script)],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    if res.stdout:
+        print(res.stdout, end="")
+    if res.stderr:
+        print(res.stderr, end="")
+    
+    if res.returncode != 0:
+        log(f"Gemini media audit failed (exit {res.returncode})")
+        return res.returncode
+    
+    log("Gemini media audit complete")
+    return 0
+
+
 def typecheck_and_bundle(frames: str | None) -> int:
     if frames:
         os.environ["EPISODE_FRAMES"] = frames
@@ -171,7 +202,11 @@ def main() -> int:
     rc = fetch_stock_media(manifest_path)
     status = max(status, rc)
 
-    # 4) Type check + bundle
+    # 4) Gemini Vision B-Roll Audit (before bundling)
+    rc = run_gemini_media_audit(manifest_path)
+    status = max(status, rc)
+
+    # 5) Type check + bundle
     rc = typecheck_and_bundle(args.frames)
     status = max(status, rc)
 

@@ -238,6 +238,25 @@ Each pass MUST:
 - Partial frame-range renders are dispatched via `render.yml` with an optional `frames` input (e.g. `5700-5880`). When `frames` is blank, the full timeline renders by default.
 - All scene audio/timing (`startFrame`, `end_frame`, `durationInFrames`) remains frozen during visual-only patches; only visual fields are re-rendered.
 
+## ORCHESTRATOR RULE — Gemini Worker is mandatory for ALL vision & image tasks
+Any active chat model (`Qwen`, `Kimi`, `GLM`, `Nemotron`) acts as the **code/shell orchestrator** and MUST invoke `python scripts/gemini_worker.py` for all:
+- **Video analysis** (`analyze-video`): never read `.mp4` into chat context.
+- **B-roll / QA image audits** (`audit-image`): never read `.jpg`/`.png` into chat context.
+- **Script & manifest planning** (`generate-text`): delegate all creative text generation to Gemini.
+- **Cutaway / illustration generation** (`generate-image`): 15s timeout with `gemini-3.1-flash-lite-image`, falling back to procedural Pillow rendering.
+- **Never render `1080p` before user sign-off on `360p`.**
+
+```bash
+# Video analysis (extracts frames, sends to Gemini Vision)
+python scripts/gemini_worker.py analyze-video --video out/DRAFT_360p.mp4 --prompt "..."
+# B-roll audit
+python scripts/gemini_worker.py audit-image --image out/qa_grid.jpg --sentence "..."
+# Text generation
+python scripts/gemini_worker.py generate-text --prompt "..." --json
+# Image generation (cutaway style)
+python scripts/gemini_worker.py generate-image --prompt "..." --cutaway --output assets/cutaways/01_foo.png
+```
+
 ## Git credentials (avoid the account-selector popup)
 - `GITHUB_TOKEN` is **not** in `.env`; it comes from Git Credential Manager. To stop Windows Git Credential Manager popups on push:
   - `git config credential.helper ""` (locally, disables the popup)
